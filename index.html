@@ -1131,23 +1131,6 @@
         font-weight: 700 !important;
         display: inline !important;
       }
-      .col-turngewand {
-        font-size: 0.82rem !important;
-        color: #9f1239 !important;
-        background: #fff1f2 !important;
-        border-left: 3px solid #e11d48 !important;
-        padding: 8px 10px !important;
-        border-radius: 4px !important;
-        width: 100% !important;
-        display: block !important;
-        box-sizing: border-box !important;
-      }
-      .col-turngewand::before {
-        content: "Turngewand-Vermerk: " !important;
-        font-weight: 700 !important;
-        color: #881337 !important;
-        display: inline !important;
-      }
 
       .sp-footer-grid {
         grid-template-columns: 1fr !important;
@@ -1213,17 +1196,6 @@
         flex-direction: column !important;
         align-items: flex-start !important;
         gap: 8px !important;
-      }
-
-      /* Tab 7: Turngewand Tracker Mobile */
-      .tg-grid {
-        grid-template-columns: 1fr !important;
-      }
-      .tg-class-btn {
-        flex: 1 1 calc(50% - 6px) !important;
-        padding: 8px 10px !important;
-        font-size: 0.90rem !important;
-        justify-content: center !important;
       }
 
       /* Mobile Bottom Navigation Bar */
@@ -1300,7 +1272,7 @@
       .col-hinweis::before { display: none !important; }
       .sp-footer-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; margin-top: 6px !important; padding: 6px !important; }
     }
-      /* --- PWA, MOBILE & TURNGEWAND TRACKER STYLES --- */
+      /* --- PWA & MOBILE STYLES --- */
     .save-pill {
       display: inline-flex;
       align-items: center;
@@ -1314,92 +1286,6 @@
     .save-pill.saved { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
     .save-pill.saving { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .save-pill.error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-
-    /* Turngewand column in tables */
-    .col-turngewand {
-      width: 140px;
-      color: #9f1239;
-      font-size: 0.82rem;
-      background: #fff1f2;
-      border-left: 1px dashed #fecdd3;
-    }
-    .col-turngewand.editable:focus {
-      outline: 2px solid #e11d48;
-      background: #ffe4e6;
-    }
-
-    /* Turngewand Tracker UI */
-    .tg-grid {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 1.5rem;
-    }
-    .tg-class-nav {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 1.2rem;
-      flex-wrap: wrap;
-    }
-    .tg-class-btn {
-      background: white;
-      border: 2px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #334155;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.15s ease;
-    }
-    .tg-class-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary-dark);
-      background: #f0f9ff;
-    }
-    .tg-class-btn.active {
-      background: #002B49;
-      border-color: #002B49;
-      color: white;
-      box-shadow: var(--shadow);
-    }
-    .tg-class-btn .tg-badge {
-      background: #e11d48;
-      color: white;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 10px;
-      font-weight: 800;
-    }
-    .tg-card-item {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: box-shadow 0.15s;
-    }
-    .tg-card-item:hover {
-      box-shadow: var(--shadow);
-      border-color: #cbd5e1;
-    }
-    .tg-count-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px 9px;
-      border-radius: 14px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-    .tg-count-1 { background: #fef3c7; color: #92400e; }
-    .tg-count-2 { background: #fed7aa; color: #9a3412; }
-    .tg-count-alert { background: #fee2e2; color: #991b1b; animation: pulse 2s infinite; }
 
     /* Mobile Bottom Navigation Bar */
     .mobile-bottom-nav {
@@ -2226,7 +2112,7 @@
       .phase-table td.col-inhalt::before { content: "Ablauf"; }
       .phase-table td.col-org::before { content: "Organisation & Material"; }
       .phase-table td.col-hinweis::before { content: "Hinweis"; }
-      .phase-table td.col-turngewand::before { content: "Turngewand"; }
+      .phase-table td
     }
     @media (max-width: 520px) {
       .more-filters-panel,
@@ -2259,6 +2145,317 @@
       .phase-table tr { display: table-row !important; }
       .phase-table td { display: table-cell !important; }
       .phase-table td::before { display: none !important; }
+    }
+
+  
+    /* =====================================================================
+       V12: PLAIN AREA LIST, MOBILE 2-STEP FLOW, 5-COL SHEET & POLISH
+       ===================================================================== */
+    .ideas-layout {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .area-sidebar {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0.75rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 92px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .area-search-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 0.65rem;
+      position: sticky;
+      top: -12px;
+      background: #ffffff;
+      padding-top: 2px;
+      padding-bottom: 6px;
+      z-index: 2;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .area-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .area-search-input:focus {
+      outline: none;
+      border-color: #0f172a;
+      background: #ffffff;
+    }
+    .area-rand-mobile {
+      display: none;
+      flex-shrink: 0;
+      height: 36px;
+    }
+
+    .area-list-group {
+      margin-bottom: 0.7rem;
+    }
+    .area-list-group:last-child {
+      margin-bottom: 0;
+    }
+    .area-group-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      padding: 4px 10px 3px 10px;
+    }
+    .area-item {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s, color 0.12s;
+    }
+    .area-item:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .area-item.active {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .area-item-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .area-item-count {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .area-item.active .area-item-count {
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .area-chevron {
+      display: none;
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .ideas-main {
+      min-width: 0;
+    }
+    .ideas-main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+    .ideas-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .ideas-active-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ideas-active-heading h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .ideas-count-txt {
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .ideas-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mobile-back-btn {
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .ideas-subfilters {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .mini-pills {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mini-pills::-webkit-scrollbar { display: none; }
+    .mini-pill {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s;
+    }
+    .mini-pill:hover {
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    .mini-pill.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    .mini-age-select {
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    /* Highlight card currently inside CURRENT_LESSON */
+    .exercise-card.in-lesson {
+      border-color: #7dd3fc;
+      background: #f0f9ff;
+    }
+    .btn-in-lesson {
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
+      border: 1px solid #bae6fd !important;
+    }
+    .btn-in-lesson:hover {
+      background: #bae6fd !important;
+    }
+
+    /* Clickable Toast */
+    #toast {
+      cursor: pointer;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    /* 5-Column Balanced Lesson Table (Desktop + Print) */
+    @media (min-width: 901px) {
+      .phase-table .col-zeit { width: 9% !important; }
+      .phase-table .col-ziel { width: 21% !important; }
+      .phase-table .col-inhalt { width: 34% !important; }
+      .phase-table .col-org { width: 19% !important; }
+      .phase-table .col-hinweis { width: 17% !important; }
+    }
+
+    /* Mobile 2-Step Area List Flow */
+    @media (max-width: 900px) {
+      .ideas-layout {
+        display: block;
+      }
+      .area-sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding: 0.65rem;
+      }
+      .area-search-row {
+        position: static;
+        border-bottom: 1px solid #f1f5f9;
+        margin-bottom: 0.5rem;
+      }
+      .area-rand-mobile {
+        display: inline-flex;
+      }
+      .area-item {
+        padding: 11px 12px;
+        font-size: 0.94rem;
+        border-bottom: 1px solid #f8fafc;
+        border-radius: 8px;
+      }
+      .area-item.active {
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      .area-item.active .area-item-count {
+        color: #64748b;
+      }
+      .area-chevron {
+        display: inline-block;
+      }
+      .ideas-main {
+        display: none;
+      }
+      .ideas-layout.mobile-showing-results .area-sidebar {
+        display: none;
+      }
+      .ideas-layout.mobile-showing-results .ideas-main {
+        display: block;
+        animation: fadeIn 0.15s ease;
+      }
+      .mobile-back-btn {
+        display: inline-flex;
+      }
+      .ideas-active-heading h2 {
+        font-size: 1.08rem;
+      }
+      .ideas-header-actions {
+        width: 100%;
+      }
+    }
+    @media print {
+      .phase-table .col-zeit { width: 9% !important; }
+      .phase-table .col-ziel { width: 21% !important; }
+      .phase-table .col-inhalt { width: 34% !important; }
+      .phase-table .col-org { width: 19% !important; }
+      .phase-table .col-hinweis { width: 17% !important; }
+      #toast { display: none !important; }
     }
 
   </style>
@@ -2297,10 +2494,6 @@
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>Stunde</span>
       </button>
-      <button class="nav-btn" onclick="switchTab('turngewand')">
-        <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-        <span>Turngewand</span>
-      </button>
       <button class="nav-btn" onclick="switchTab('tools')">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <span>Tools</span>
@@ -2321,112 +2514,66 @@
     <!-- ============================================================= -->
     <!-- TAB 1: IDEEN (SCHLICHT, DURCHMISCHT & SCHNELL)                 -->
     <!-- ============================================================= -->
+    <!-- TAB 1: IDEEN (SCHLICHTE BEREICHS-LISTE + ÜBUNGEN)              -->
+    <!-- ============================================================= -->
     <div id="tab-database" class="tab-content active">
+      <div class="ideas-layout" id="ideas-layout">
 
-      <div class="ideas-toolbar no-print">
-        <!-- Row 1: Search + Shuffle + Random -->
-        <div class="ideas-search-row">
-          <div class="ideas-search-wrap">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="db-search-input" class="ideas-search-input" placeholder="Spiel, Sportart oder Material suchen..." oninput="filterDatabase()">
+        <!-- Linke Spalte (Desktop) / Startansicht (Mobile): Schlichte Liste -->
+        <aside class="area-sidebar no-print" id="area-sidebar">
+          <div class="area-search-row">
+            <input type="text" id="db-search-input" class="area-search-input" placeholder="Suchen..." oninput="onAreaSearchInput()">
+            <button type="button" class="btn btn-primary btn-sm area-rand-mobile" onclick="pickRandomSchwellenGame(true)" title="Zufallsspiel">Zufall</button>
           </div>
-          <div class="ideas-action-btns">
-            <button type="button" class="btn btn-outline" onclick="shuffleDatabase()" title="Reihenfolge neu mischen">
-              <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-              <span>Neu mischen</span>
-            </button>
-            <button type="button" class="btn btn-primary" onclick="pickRandomSchwellenGame()" title="Ein zufälliges Spiel vorschlagen">
-              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>Zufallsspiel</span>
-            </button>
-          </div>
-        </div>
+          <div id="area-list-container" class="area-list-container"></div>
+        </aside>
 
-        <!-- Row 2: Single Clean Scrollable Pill Bar -->
-        <div class="filter-pills-row" id="schwellen-pills-bar">
-          <button type="button" class="calm-pill active" data-schwellen="all" onclick="setSchwellenFilter('all')">Alle</button>
-          <button type="button" class="calm-pill" data-schwellen="favorites" onclick="setSchwellenFilter('favorites')">Merkliste<span id="fav-count-pill" class="fav-count-pill" style="display:none;">0</span></button>
-          <button type="button" class="calm-pill" data-schwellen="insta_hit" onclick="setSchwellenFilter('insta_hit')">Instagram &amp; Trends</button>
-          <button type="button" class="calm-pill" data-schwellen="neu_1klasse" onclick="setSchwellenFilter('neu_1klasse')">1. Klasse</button>
-          <button type="button" class="calm-pill" data-schwellen="null_material" onclick="setSchwellenFilter('null_material')">Ohne Material</button>
-          <button type="button" class="calm-pill" data-schwellen="huetchen_reifen" onclick="setSchwellenFilter('huetchen_reifen')">H&uuml;tchen &amp; Reifen</button>
-          <button type="button" class="calm-pill" data-schwellen="baelle" onclick="setSchwellenFilter('baelle')">B&auml;lle</button>
-          <button type="button" class="calm-pill" data-schwellen="high_intensity" onclick="setSchwellenFilter('high_intensity')">Auspowern</button>
-          <button type="button" class="calm-pill" data-schwellen="kooperation" onclick="setSchwellenFilter('kooperation')">Teamwork</button>
-        </div>
-
-        <!-- Row 3: Count + Collapsible Filter Toggle + View Toggle -->
-        <div class="ideas-status-row">
-          <div class="ideas-count-text">
-            <strong id="db-count-badge">0</strong> &Uuml;bungen &amp; Spiele
-          </div>
-          <div class="ideas-controls-right">
-            <button type="button" class="btn btn-outline btn-sm" id="btn-more-filters" onclick="toggleMoreFilters()">
-              <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-              <span>Filter</span>
-            </button>
-            <div class="view-toggle-wrap">
-              <button type="button" id="view-mode-cards" class="view-mode-btn active" onclick="setDbViewMode('cards')">Karten</button>
-              <button type="button" id="view-mode-table" class="view-mode-btn" onclick="setDbViewMode('table')">Tabelle</button>
+        <!-- Rechte Spalte (Desktop) / Ergebnisansicht (Mobile) -->
+        <section class="ideas-main" id="ideas-main">
+          <div class="ideas-main-header no-print">
+            <div class="ideas-title-wrap">
+              <button type="button" class="btn btn-outline btn-sm mobile-back-btn" onclick="showMobileAreaList()">&larr; Bereiche</button>
+              <div class="ideas-active-heading">
+                <h2 id="active-area-title">Alle &Uuml;bungen</h2>
+                <span class="ideas-count-txt"><span id="db-count-badge">0</span> &Uuml;bungen</span>
+              </div>
+            </div>
+            <div class="ideas-header-actions">
+              <button type="button" class="btn btn-accent btn-sm" onclick="rollLessonFromActiveArea()">Stunde dazu</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="pickRandomSchwellenGame(false)">Zufall</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="shuffleDatabase()">Mischen</button>
+              <div class="view-toggle-wrap">
+                <button type="button" id="view-mode-cards" class="view-mode-btn active" onclick="setDbViewMode('cards')">Karten</button>
+                <button type="button" id="view-mode-table" class="view-mode-btn" onclick="setDbViewMode('table')">Liste</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Collapsible Extra Filters (Closed by default) -->
-        <div class="more-filters-panel" id="more-filters-panel">
-          <div class="form-group">
-            <label for="db-cat-select">Bereich</label>
-            <select id="db-cat-select" class="form-control" onchange="onCategorySelectChange()">
-              <option value="all">Alle Bereiche</option>
-              <option value="leichtathletik">Leichtathletik</option>
-              <option value="ball">Gro&szlig;e Sportspiele</option>
-              <option value="spiele">Kleine Spiele &amp; Fangen</option>
-              <option value="motorik">Koordination &amp; Motorik</option>
-              <option value="fitness">Kraft &amp; Kondition</option>
-              <option value="turnen">Ger&auml;tturnen &amp; Akrobatik</option>
-              <option value="kampfklettern">Zweikampf &amp; Klettern</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="db-subcat-select">Sportart / Thema</label>
-            <select id="db-subcat-select" class="form-control" onchange="filterDatabase()">
-              <option value="all">Alle Themen</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="db-phase-select">Phase</label>
-            <select id="db-phase-select" class="form-control" onchange="filterDatabase()">
-              <option value="all">Alle Phasen</option>
-              <option value="warmup">Warm-up</option>
-              <option value="main1">Hauptteil Technik</option>
-              <option value="main2">Hauptteil Spiel</option>
-              <option value="cool">Ausklang</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="db-age-select">Altersstufe</label>
-            <select id="db-age-select" class="form-control" onchange="filterDatabase()">
+          <div class="ideas-subfilters no-print">
+            <div class="mini-pills" id="phase-pills-bar" role="group" aria-label="Phase">
+              <button type="button" class="mini-pill active" data-phase="all" onclick="setPhaseFilter('all')">Alle Phasen</button>
+              <button type="button" class="mini-pill" data-phase="warmup" onclick="setPhaseFilter('warmup')">Warm-up</button>
+              <button type="button" class="mini-pill" data-phase="main1" onclick="setPhaseFilter('main1')">Technik</button>
+              <button type="button" class="mini-pill" data-phase="main2" onclick="setPhaseFilter('main2')">Spiel</button>
+              <button type="button" class="mini-pill" data-phase="cool" onclick="setPhaseFilter('cool')">Ausklang</button>
+            </div>
+            <select id="db-age-select" class="mini-age-select" onchange="filterDatabase()" aria-label="Altersstufe">
               <option value="all">Alle Stufen</option>
-              <option value="unterstufe">Unterstufe (1.&ndash;4. Kl.)</option>
-              <option value="oberstufe">Oberstufe (5.&ndash;8. Kl.)</option>
+              <option value="unterstufe">Unterstufe</option>
+              <option value="oberstufe">Oberstufe</option>
             </select>
           </div>
-          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="resetDbFilter()">Filter zur&uuml;cksetzen</button>
-          </div>
-        </div>
+
+          <!-- Schließbare Zufallsvorschlag-Karte -->
+          <div id="random-spotlight" class="random-spotlight no-print"></div>
+
+          <!-- Ergebnisse -->
+          <div class="db-results-grid" id="db-results-container"></div>
+        </section>
+
       </div>
-
-      <!-- Dismissible Random Spotlight Card -->
-      <div id="random-spotlight" class="random-spotlight no-print"></div>
-
-      <!-- Results Grid / Table -->
-      <div class="db-results-grid" id="db-results-container"></div>
     </div>
 
-
-    <!-- ============================================================= -->
-    <!-- TAB 2: STUNDE (DYNAMISCHER WÜRFEL & STUNDENBILD)               -->
     <!-- ============================================================= -->
     <div id="tab-editor" class="tab-content">
 
@@ -2575,6 +2722,7 @@
             </div>
             <div style="display: flex; gap: 8px; align-items: center;">
               <span style="font-size: 0.85rem; font-weight: 600;" id="hdr-time-warmup">10-12 min</span>
+              <button type="button" class="btn btn-outline btn-sm no-print" onclick="openExerciseModal('warmup')">W&auml;hlen</button>
               <button class="btn btn-outline btn-sm no-print" onclick="replacePhaseExercise('warmup')">
                 <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                 <span>Tauschen</span>
@@ -2590,7 +2738,6 @@
                   <th class="col-inhalt">Inhalte / &Uuml;bungs- &amp; Spielform</th>
                   <th class="col-org">Organisation, Raum &amp; Ger&auml;te</th>
                   <th class="col-hinweis">Didaktisch-methodische Hinweise</th>
-                  <th class="col-turngewand">Turngewand nicht dabei</th>
                 </tr>
               </thead>
               <tbody id="tbody-warmup">
@@ -2609,6 +2756,7 @@
             </div>
             <div style="display: flex; gap: 8px; align-items: center;">
               <span style="font-size: 0.85rem; font-weight: 600;" id="hdr-time-main1">15-18 min</span>
+              <button type="button" class="btn btn-outline btn-sm no-print" onclick="openExerciseModal('main1')">W&auml;hlen</button>
               <button class="btn btn-outline btn-sm no-print" onclick="replacePhaseExercise('main1')">
                 <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                 <span>Tauschen</span>
@@ -2624,7 +2772,6 @@
                   <th class="col-inhalt">Inhalte / &Uuml;bungs- &amp; Spielform</th>
                   <th class="col-org">Organisation, Raum &amp; Ger&auml;te</th>
                   <th class="col-hinweis">Didaktisch-methodische Hinweise</th>
-                  <th class="col-turngewand">Turngewand nicht dabei</th>
                 </tr>
               </thead>
               <tbody id="tbody-main1">
@@ -2643,6 +2790,7 @@
             </div>
             <div style="display: flex; gap: 8px; align-items: center;">
               <span style="font-size: 0.85rem; font-weight: 600;" id="hdr-time-main2">15-18 min</span>
+              <button type="button" class="btn btn-outline btn-sm no-print" onclick="openExerciseModal('main2')">W&auml;hlen</button>
               <button class="btn btn-outline btn-sm no-print" onclick="replacePhaseExercise('main2')">
                 <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                 <span>Tauschen</span>
@@ -2658,7 +2806,6 @@
                   <th class="col-inhalt">Inhalte / &Uuml;bungs- &amp; Spielform</th>
                   <th class="col-org">Organisation, Raum &amp; Ger&auml;te</th>
                   <th class="col-hinweis">Didaktisch-methodische Hinweise</th>
-                  <th class="col-turngewand">Turngewand nicht dabei</th>
                 </tr>
               </thead>
               <tbody id="tbody-main2">
@@ -2677,6 +2824,7 @@
             </div>
             <div style="display: flex; gap: 8px; align-items: center;">
               <span style="font-size: 0.85rem; font-weight: 600;" id="hdr-time-cool">5-8 min</span>
+              <button type="button" class="btn btn-outline btn-sm no-print" onclick="openExerciseModal('cool')">W&auml;hlen</button>
               <button class="btn btn-outline btn-sm no-print" onclick="replacePhaseExercise('cool')">
                 <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                 <span>Tauschen</span>
@@ -2692,7 +2840,6 @@
                   <th class="col-inhalt">Inhalte / &Uuml;bungs- &amp; Spielform</th>
                   <th class="col-org">Organisation, Raum &amp; Ger&auml;te</th>
                   <th class="col-hinweis">Didaktisch-methodische Hinweise</th>
-                  <th class="col-turngewand">Turngewand nicht dabei</th>
                 </tr>
               </thead>
               <tbody id="tbody-cool">
@@ -2853,10 +3000,6 @@
       </div>
     </div>
 
-
-    <!-- ============================================================= -->
-    <!-- TAB 6: CLOUD-ARCHIV                                           -->
-
       <div id="subtab-tests" class="tools-subpanel">
       <div class="card">
         <div class="card-header">
@@ -2996,10 +3139,6 @@
       </div>
     </div>
 
-
-    <!-- ============================================================= -->
-    <!-- TAB 5: LIVE HALLEN-TOOLS & TIMER                              -->
-
       <div id="subtab-saved" class="tools-subpanel">
         <div class="card">
           <div class="card-header" style="flex-wrap: wrap; gap: 8px;">
@@ -3035,150 +3174,6 @@
       </div>
     </div>
 
-
-    <div id="tab-turngewand" class="tab-content">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
-              <svg style="width: 24px; height: 24px; color: #e11d48;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-              <span>Turngewand- &amp; Anwesenheits-Tracker</span>
-            </div>
-            <div class="card-subtitle">Digitale Erfassung f&uuml;r Mag. Florian Tintel &ndash; Sacre Coeur Wien</div>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn btn-secondary btn-sm" onclick="transferTurngewandToLesson()">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span>Ins aktuelle Stundenbild &uuml;bernehmen</span>
-            </button>
-            <button class="btn btn-primary btn-sm" onclick="openWebUntisModal()" style="font-weight: 600;">
-              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-              <span> Aus WebUntis importieren</span>
-            </button>
-            <button class="btn btn-outline btn-sm" onclick="copyTurngewandList()">
-              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Liste kopieren (WebUntis)</span>
-            </button>
-          </div>
-            <button class="btn btn-outline btn-sm" onclick="exportTurngewandCsv()" title="Als Excel / CSV Tabelle exportieren">
-              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Excel / CSV</span>
-            </button>
-            <span class="save-pill saved no-print" style="font-size: 0.72rem; padding: 4px 8px;">&#10003; Permanent gespeichert</span>
-        </div>
-
-        <!-- Klassen-Umschalter -->
-        <div class="tg-class-nav">
-          <button class="tg-class-btn active" id="tg-btn-3ce_3de" onclick="switchTurngewandClass('3ce_3de')">
-            <span>3ce / 3de</span>
-            <span class="tg-badge" id="tg-badge-3ce_3de">0</span>
-          </button>
-          <button class="tg-class-btn" id="tg-btn-4B" onclick="switchTurngewandClass('4B')">
-            <span>4B</span>
-            <span class="tg-badge" id="tg-badge-4B">0</span>
-          </button>
-          <button class="tg-class-btn" id="tg-btn-1A" onclick="switchTurngewandClass('1A')">
-            <span>1A</span>
-            <span class="tg-badge" id="tg-badge-1A">0</span>
-          </button>
-          <button class="tg-class-btn" id="tg-btn-2C" onclick="switchTurngewandClass('2C')">
-            <span>2C</span>
-            <span class="tg-badge" id="tg-badge-2C">0</span>
-          </button>
-        </div>
-
-        <!-- 2-Spalten Layout: Eingabe links, Uebersicht/Liste rechts -->
-        <div class="tg-grid">
-          <!-- Linke Spalte: Schnelleingabe -->
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem;">
-            <h3 style="font-size: 1rem; color: #0f172a; margin-bottom: 1rem; display: flex; align-items: center; gap: 6px;">
-              <svg style="width: 18px; height: 18px; color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-              Neuen Vermerk eintragen (<span id="tg-active-class-title">3ce / 3de</span>)
-            </h3>
-
-            <div class="form-group">
-              <label>Sch&uuml;lerin / Sch&uuml;ler Name:</label>
-              <input type="text" id="tg-input-name" class="form-control" placeholder="z. B. Max Mustermann" list="tg-student-suggestions" autocomplete="off">
-              <datalist id="tg-student-suggestions"></datalist>
-            </div>
-
-            <div class="form-group">
-              <label>Datum:</label>
-              <input type="date" id="tg-input-date" class="form-control">
-            </div>
-
-            <div class="form-group">
-              <label>Art des Vermerks / Grund:</label>
-              <select id="tg-input-reason" class="form-control">
-                <option value="Turngewand vergessen (kein Zeug)" selected>Turngewand vergessen (kein Zeug)</option>
-                <option value="Turnschuhe vergessen (Hallenschuhe)">Turnschuhe vergessen (Hallenschuhe)</option>
-                <option value="Schmuck / Uhr nicht abgelegt">Schmuck / Uhr nicht abgelegt</option>
-                <option value="Unentschuldigt versp&auml;tet / gefehlt">Unentschuldigt gefehlt / versp&auml;tet</option>
-                <option value="Schonung / Verletzt (mit Best&auml;tigung)">Schonung / Krank (mit Best&auml;tigung)</option>
-                <option value="Aktive Mitarbeit verweigert / Disziplin">Aktive Mitarbeit verweigert / Disziplin</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label>Ersatzaufgabe / Notiz:</label>
-              <input type="text" id="tg-input-note" class="form-control" placeholder="z. B. Schiedsrichter, Protokoll, Hallenhelfer">
-            </div>
-
-            <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" onclick="addTurngewandEntry()">
-              <span>+ Vermerk speichern</span>
-            </button>
-
-            <!-- WebUntis Klassenliste & Schnellauswahl -->
-            <div style="margin-top: 1.25rem; padding: 0.85rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 6px;">
-                <div style="font-weight: 700; color: #002B49; display: flex; align-items: center; gap: 6px; font-size: 0.88rem;">
-                  <svg style="width: 16px; height: 16px; color: #0284c7;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  <span id="tg-roster-title">Klassenliste &amp; Schnellauswahl</span>
-                </div>
-                <button class="btn btn-outline btn-sm" onclick="openWebUntisModal()" style="font-size: 0.72rem; padding: 2px 6px;">
-                  <span> WebUntis Liste</span>
-                </button>
-              </div>
-              <div id="tg-roster-container"></div>
-            </div>
-          </div>
-
-          <!-- Rechte Spalte: Kumulierte Uebersicht & Historie -->
-          <div>
-            <!-- Status & Statistik-Karten -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;">
-              <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; text-align: center;">
-                <div style="font-size: 0.75rem; color: #64748b; font-weight: 600;">Gesamt-Vermerke</div>
-                <div style="font-size: 1.4rem; font-weight: 800; color: #0f172a;" id="tg-stat-total">0</div>
-              </div>
-              <div style="background: #fefce8; border: 1px solid #fef08a; border-radius: 8px; padding: 10px; text-align: center;">
-                <div style="font-size: 0.75rem; color: #854d0e; font-weight: 600;">1. Verwarnung (1x)</div>
-                <div style="font-size: 1.4rem; font-weight: 800; color: #a16207;" id="tg-stat-warn1">0</div>
-              </div>
-              <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 10px; text-align: center;">
-                <div style="font-size: 0.75rem; color: #9a3412; font-weight: 600;">2. Verwarnung (2x)</div>
-                <div style="font-size: 1.4rem; font-weight: 800; color: #c2410c;" id="tg-stat-warn2">0</div>
-              </div>
-              <div style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px; padding: 10px; text-align: center;">
-                <div style="font-size: 0.75rem; color: #9f1239; font-weight: 600;">3+ (Elternbrief!)</div>
-                <div style="font-size: 1.4rem; font-weight: 800; color: #e11d48;" id="tg-stat-warn3">0</div>
-              </div>
-            </div>
-
-            <!-- Suchfeld -->
-            <div style="margin-bottom: 1rem; display: flex; gap: 8px;">
-              <input type="text" id="tg-search" class="form-control" placeholder="Sch&uuml;ler in dieser Klasse suchen..." oninput="renderTurngewandView()">
-              <button class="btn btn-outline btn-sm" onclick="document.getElementById('tg-search').value=''; renderTurngewandView();">Reset</button>
-            </div>
-
-            <!-- Liste der Schueler -->
-            <div id="tg-student-list" style="max-height: 520px; overflow-y: auto;">
-              <!-- Dynamisch gerendert -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </main>
 
   <!-- Toast Pop-Up -->
@@ -3200,7 +3195,7 @@
           <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           <span>Aktuelle Stunde als neue Vorlage speichern</span>
         </button>
-        <button class="btn btn-outline btn-sm" style="flex: 1;" onclick="exportOneDriveSyncData()" title="Alle Stunden und Turngewand-Vermerke fuer OneDrive sichern">
+        <button class="btn btn-outline btn-sm" style="flex: 1;" onclick="exportOneDriveSyncData()" title="Alle Stunden als JSON-Backup sichern">
           <span>Backup exportieren</span>
         </button>
         <label class="btn btn-outline btn-sm" style="flex: 1; cursor: pointer; margin: 0; text-align: center; display: inline-flex; justify-content: center; align-items: center;" title="Daten aus OneDrive wiederherstellen">
@@ -3278,10 +3273,6 @@
     <button type="button" class="mob-nav-item" onclick="switchTab('editor')">
       <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
       <span>Stunde</span>
-    </button>
-    <button type="button" class="mob-nav-item" onclick="switchTab('turngewand')">
-      <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-      <span>Turngewand</span>
     </button>
     <button type="button" class="mob-nav-item" onclick="switchTab('tools')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -11858,21 +11849,13 @@
         halle: "Ganzer Turnsaal",
         thema: "Leichtathletik-Dreikampf: Laufen, Springen & Werfen",
         ziel: "Schulung der Fu\u00DFgelenksarbeit, Absprungdynamik und Wurfbeschleunigung im Stationenbetrieb",
-        cloudRef: "Leichtathletik / Dreikampf & Lauf-ABC",
-        turngewandKlasse: "3ce / 3de",
-        turngewandNotiz: "Keine Vermerke"
+        cloudRef: "Leichtathletik / Dreikampf & Lauf-ABC"
       },
       phases: {
         warmup: EXERCISE_DATABASE.find(e => e.id === 'la_w_lauf_abc'),
         main1: EXERCISE_DATABASE.find(e => e.id === 'la_m1_zonenweitsprung'),
         main2: EXERCISE_DATABASE.find(e => e.id === 'la_m2_rundenstaffel'),
         cool: EXERCISE_DATABASE.find(e => e.id === 'la_c_auslaufen_puls')
-      },
-      turngewand: {
-        'tbody-warmup': '',
-        'tbody-main1': '',
-        'tbody-main2': '',
-        'tbody-cool': ''
       }
     };
 
@@ -11880,7 +11863,6 @@
        3. NAVIGATION & TAB MANAGEMENT
        ===================================================================== */
         function switchTab(tabId) {
-      // Backwards-compatible aliases
       if (tabId === 'generator') tabId = 'editor';
       let toolsSubtab = null;
       if (tabId === 'tests') { tabId = 'tools'; toolsSubtab = 'tests'; }
@@ -11909,9 +11891,11 @@
       } else if (tabId === 'tools') {
         renderSavedLessonsList();
       }
-      if (tabId === 'database') renderDatabase(false);
+      if (tabId === 'database') {
+        renderAreaList();
+        renderDatabase(false);
+      }
       if (tabId === 'editor') renderCurrentLessonToUI();
-      if (tabId === 'turngewand') renderTurngewandView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -11926,17 +11910,18 @@
       if (subId === 'tests') calcKlugFit();
     }
 
-    function showToast(msg) {
+    function showToast(msg, onClickFn) {
       const toast = document.getElementById('toast');
       if (!toast) return;
       toast.innerText = msg;
+      toast.onclick = typeof onClickFn === 'function' ? () => { toast.style.display = 'none'; onClickFn(); } : () => { toast.style.display = 'none'; };
       toast.style.display = 'block';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2800);
+      window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, onClickFn ? 4000 : 2800);
     }
 
     /* =====================================================================
-       4. DYNAMISCHER STUNDEN-WÜRFEL & ANTI-WIEDERHOLUNG
+       4. BEREICHS-KATALOG (EINE QUELLE FÜR IDEEN & STUNDEN-WÜRFEL)
        ===================================================================== */
     const CAT_DISPLAY_NAMES = {
       leichtathletik: 'Leichtathletik',
@@ -11965,50 +11950,113 @@
       cool: 'Ausklang'
     };
 
-    const SUBCAT_DISPLAY_NAMES = {
-      sprint: 'Sprint & Staffel',
-      sprung: 'Weit- & Hochsprung',
-      wurf: 'Wurf & Stoß',
-      ausdauer: 'Ausdauer & Lauf',
-      basketball: 'Basketball',
-      handball: 'Handball',
-      fussball: 'Fußball & Futsal',
-      volleyball: 'Volleyball',
-      hockey: 'Floorball & Hockey',
-      spikeball: 'Spikeball / Roundnet',
-      tchoukball: 'Tchoukball',
-      pickleball: 'Pickleball & Racket',
-      badminton: 'Badminton',
-      frisbee: 'Frisbee',
-      flagfootball: 'Flag Football',
-      ringtennis: 'Ringtennis',
-      fangen: 'Fang- & Laufspiele',
-      abwurf: 'Abwurf- & Völkerball',
-      burnergames: 'Burner Games',
-      teamspiel: 'Kooperation & Team',
-      differenzierung: 'Differenzierung',
-      orientierung: 'Orientierung',
-      reaktion: 'Reaktion',
-      rhythmus: 'Rhythmus',
-      gleichgewicht: 'Gleichgewicht',
-      kopplung: 'Kopplung',
-      umstellung: 'Umstellung',
-      beweglichkeit: 'Beweglichkeit',
-      koordination_allg: 'Koordination allgemein',
-      zirkel: 'Zirkel, Tabata & HIIT',
-      agility: 'Agility & Schnelligkeit',
-      medizinball: 'Medizinball & Kraft',
-      turn10: 'Gerätturnen (Turn10)',
-      boden: 'Bodenturnen',
-      akrobatik: 'Akrobatik',
-      parkour: 'Parkour & Hindernis',
-      parcours: 'Parcours & Stationen',
-      kampf: 'Ringen & Zweikampf',
-      zweikampf: 'Zweikampf',
-      klettern: 'Klettern & Bouldern',
-      tanz: 'Tanz & Bewegung'
-    };
+    const IDEA_GROUPS = [
+      {
+        title: 'Schnellwahl',
+        items: [
+          { id: 'all', label: 'Alle Übungen', parentCat: null, match: () => true },
+          { id: 'favorites', label: 'Merkliste', parentCat: null, alwaysShow: true, match: (ex) => FAVORITE_IDS.has(ex.id) },
+          { id: 'insta_hit', label: 'Instagram & Trends', parentCat: null, match: (ex) => (ex.tags || []).includes('insta_hit') || (ex.ref || '').toLowerCase().includes('instagram') || (ex.ref || '').toLowerCase().includes('tiktok') },
+          { id: 'neu_1klasse', label: '1. Klasse Gym', parentCat: 'spiele', match: (ex) => (ex.tags || []).includes('neu_1klasse') },
+          { id: 'null_material', label: 'Ohne Material', parentCat: null, match: (ex) => { const m = (ex.material || '').toLowerCase(); return (ex.tags || []).includes('null_material') || m.includes('ohne') || m.includes('keine') || m.includes('0 min') || m.includes('linie') || m.includes('körper'); } },
+          { id: 'huetchen_reifen', label: 'Hütchen & Reifen', parentCat: null, match: (ex) => { const m = (ex.material || '').toLowerCase(); return (ex.tags || []).includes('huetchen_reifen') || m.includes('hütchen') || m.includes('pylon') || m.includes('reifen') || m.includes('markier') || m.includes('slalomstange') || m.includes('bändchen'); } },
+          { id: 'high_intensity', label: 'Auspowern & HIIT', parentCat: 'fitness', match: (ex) => { const t = (ex.title || '').toLowerCase(); const d = (ex.desc || '').toLowerCase(); return (ex.tags || []).includes('high_intensity') || ex.category === 'fitness' || ex.subcat === 'zirkel' || ex.subcat === 'burnergames' || ex.subcat === 'ausdauer' || t.includes('biathlon') || t.includes('tabata') || t.includes('hiit') || t.includes('hyrox') || d.includes('puls') || d.includes('intensiv'); } },
+          { id: 'kooperation', label: 'Teamwork & Kooperation', parentCat: 'spiele', match: (ex) => { const t = (ex.title || '').toLowerCase(); const g = (ex.goal || '').toLowerCase(); return (ex.tags || []).includes('kooperation') || ex.subcat === 'teamspiel' || ex.subcat === 'akrobatik' || t.includes('team') || t.includes('kooperat') || t.includes('partner') || t.includes('vertrauen') || g.includes('kooperation') || g.includes('team'); } }
+        ]
+      },
+      {
+        title: 'Ballspiele',
+        items: [
+          { id: 'handball', label: 'Handball', parentCat: 'ball', match: (ex) => ex.subcat === 'handball' },
+          { id: 'fussball', label: 'Fußball', parentCat: 'ball', match: (ex) => ex.subcat === 'fussball' },
+          { id: 'basketball', label: 'Basketball', parentCat: 'ball', match: (ex) => ex.subcat === 'basketball' },
+          { id: 'volleyball', label: 'Volleyball', parentCat: 'ball', match: (ex) => ex.subcat === 'volleyball' },
+          { id: 'hockey', label: 'Floorball & Hockey', parentCat: 'ball', match: (ex) => ex.subcat === 'hockey' },
+          { id: 'badminton', label: 'Badminton', parentCat: 'ball', match: (ex) => ex.subcat === 'badminton' },
+          { id: 'flagfootball', label: 'Flag Football', parentCat: 'ball', match: (ex) => ex.subcat === 'flagfootball' },
+          { id: 'spikeball', label: 'Spikeball / Roundnet', parentCat: 'ball', match: (ex) => ex.subcat === 'spikeball' },
+          { id: 'pickleball', label: 'Pickleball & Racket', parentCat: 'ball', match: (ex) => ex.subcat === 'pickleball' },
+          { id: 'tchoukball', label: 'Tchoukball', parentCat: 'ball', match: (ex) => ex.subcat === 'tchoukball' },
+          { id: 'frisbee', label: 'Frisbee', parentCat: 'ball', match: (ex) => ex.subcat === 'frisbee' },
+          { id: 'ringtennis', label: 'Ringtennis', parentCat: 'ball', match: (ex) => ex.subcat === 'ringtennis' }
+        ]
+      },
+      {
+        title: 'Spiele & Bewegung',
+        items: [
+          { id: 'fangen', label: 'Fangspiele', parentCat: 'spiele', match: (ex) => ex.subcat === 'fangen' },
+          { id: 'abwurf', label: 'Abwurf & Völkerball', parentCat: 'spiele', match: (ex) => ex.subcat === 'abwurf' },
+          { id: 'burnergames', label: 'Burner Games', parentCat: 'spiele', match: (ex) => ex.subcat === 'burnergames' },
+          { id: 'teamspiel', label: 'Teamspiele', parentCat: 'spiele', match: (ex) => ex.subcat === 'teamspiel' }
+        ]
+      },
+      {
+        title: 'Leichtathletik',
+        items: [
+          { id: 'hochsprung', label: 'Hochsprung', parentCat: 'leichtathletik', match: (ex) => { const s = ((ex.title || '') + ' ' + (ex.desc || '')).toLowerCase(); return ex.category === 'leichtathletik' && (s.includes('hochsprung') || s.includes('flop') || s.includes('schersprung')); } },
+          { id: 'weitsprung', label: 'Weitsprung', parentCat: 'leichtathletik', match: (ex) => { const s = ((ex.title || '') + ' ' + (ex.desc || '')).toLowerCase(); return ex.category === 'leichtathletik' && (s.includes('weitsprung') || s.includes('sprunglauf') || s.includes('mehrfachspr')); } },
+          { id: 'sprint', label: 'Sprint & Hürden', parentCat: 'leichtathletik', match: (ex) => ex.subcat === 'sprint' },
+          { id: 'wurf', label: 'Wurf & Stoß', parentCat: 'leichtathletik', match: (ex) => ex.subcat === 'wurf' },
+          { id: 'ausdauer', label: 'Ausdauer & Lauf', parentCat: 'leichtathletik', match: (ex) => ex.subcat === 'ausdauer' }
+        ]
+      },
+      {
+        title: 'Turnen, Fitness & Kampf',
+        items: [
+          { id: 'turn10', label: 'Gerätturnen', parentCat: 'turnen', match: (ex) => ex.subcat === 'turn10' || ex.subcat === 'boden' },
+          { id: 'parkour', label: 'Parkour & Parcours', parentCat: 'turnen', match: (ex) => ex.subcat === 'parkour' || ex.subcat === 'parcours' },
+          { id: 'akrobatik', label: 'Akrobatik', parentCat: 'turnen', match: (ex) => ex.subcat === 'akrobatik' },
+          { id: 'koordination', label: 'Koordination & Motorik', parentCat: 'motorik', match: (ex) => ex.category === 'motorik' },
+          { id: 'zirkel', label: 'Zirkel, Tabata & HIIT', parentCat: 'fitness', match: (ex) => ex.subcat === 'zirkel' },
+          { id: 'agility', label: 'Agility & Medizinball', parentCat: 'fitness', match: (ex) => ex.subcat === 'agility' || ex.subcat === 'medizinball' },
+          { id: 'kampf', label: 'Ringen & Zweikampf', parentCat: 'kampfklettern', match: (ex) => ex.subcat === 'kampf' || ex.subcat === 'zweikampf' },
+          { id: 'klettern', label: 'Klettern & Bouldern', parentCat: 'kampfklettern', match: (ex) => ex.subcat === 'klettern' }
+        ]
+      }
+    ];
 
+    function findAreaById(areaId) {
+      for (const g of IDEA_GROUPS) {
+        const found = g.items.find(it => it.id === areaId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function matchesAreaId(ex, areaId) {
+      if (!areaId || areaId === 'all') return true;
+      const area = findAreaById(areaId);
+      if (area) return area.match(ex);
+      if (CAT_DISPLAY_NAMES[areaId]) return ex.category === areaId;
+      return true;
+    }
+
+    function populateDynDirectionSelect() {
+      const sel = document.getElementById('dyn-direction');
+      if (!sel) return;
+      const prev = sel.value || 'all';
+      let html = '';
+      IDEA_GROUPS.forEach(group => {
+        const validItems = group.items.filter(it => {
+          if (it.id === 'favorites') return false;
+          if (it.id === 'all') return true;
+          return EXERCISE_DATABASE.some(ex => it.match(ex));
+        });
+        if (validItems.length === 0) return;
+        html += `<optgroup label="${group.title}">`;
+        validItems.forEach(it => {
+          html += `<option value="${it.id}">${it.label}</option>`;
+        });
+        html += '</optgroup>';
+      });
+      sel.innerHTML = html;
+      const exists = Array.from(sel.options).some(o => o.value === prev);
+      sel.value = exists ? prev : 'all';
+    }
+
+    /* =====================================================================
+       5. DYNAMISCHER STUNDEN-WÜRFEL & ANTI-WIEDERHOLUNG
+       ===================================================================== */
     let RECENT_USED_IDS = [];
     try {
       const rawRecent = sessionStorage.getItem('sc_recent_ids');
@@ -12021,6 +12069,16 @@
       RECENT_USED_IDS.push(id);
       if (RECENT_USED_IDS.length > 40) RECENT_USED_IDS = RECENT_USED_IDS.slice(-40);
       try { sessionStorage.setItem('sc_recent_ids', JSON.stringify(RECENT_USED_IDS)); } catch (e) {}
+    }
+
+    function getCurrentLessonIdSet() {
+      const s = new Set();
+      if (CURRENT_LESSON && CURRENT_LESSON.phases) {
+        ['warmup', 'main1', 'main2', 'cool'].forEach(k => {
+          if (CURRENT_LESSON.phases[k] && CURRENT_LESSON.phases[k].id) s.add(CURRENT_LESSON.phases[k].id);
+        });
+      }
+      return s;
     }
 
     function setDynamicDuration(dur) {
@@ -12067,10 +12125,7 @@
     }
 
     function matchesDirection(ex, direction) {
-      if (!direction || direction === 'all') return true;
-      if (direction === 'insta_hit') return matchesSchwellenCondition(ex, 'insta_hit');
-      if (direction === 'neu_1klasse') return matchesSchwellenCondition(ex, 'neu_1klasse');
-      return ex.category === direction;
+      return matchesAreaId(ex, direction);
     }
 
     function pickDynamicExercise(phaseKey, direction, ageGroup, excludeIds) {
@@ -12084,8 +12139,20 @@
         if (filteredAge.length > 0) agePool = filteredAge;
       }
 
-      // Phase filter with smart widening
+      // Phase filter with smart parent-category fallback for specific sports (e.g., Hochsprung, Spikeball)
       let phasePool = agePool.filter(ex => ex.phase === phaseKey);
+      if (phasePool.length === 0) {
+        const areaObj = findAreaById(direction);
+        const parentCat = (areaObj && areaObj.parentCat) ? areaObj.parentCat : (CAT_DISPLAY_NAMES[direction] ? direction : null);
+        if (parentCat) {
+          let parentPool = EXERCISE_DATABASE.filter(ex => ex.category === parentCat && ex.phase === phaseKey);
+          if (ageGroup && ageGroup !== 'all') {
+            const pAge = parentPool.filter(ex => ex.ageGroup === ageGroup || ex.ageGroup === 'alle');
+            if (pAge.length > 0) parentPool = pAge;
+          }
+          if (parentPool.length > 0) phasePool = parentPool;
+        }
+      }
       if (phasePool.length === 0) {
         if (phaseKey === 'main2') {
           phasePool = agePool.filter(ex => ex.phase === 'main1');
@@ -12098,7 +12165,6 @@
       }
       if (phasePool.length === 0) phasePool = EXERCISE_DATABASE.slice();
 
-      // Anti-repeat: exclude current lesson IDs and recently rolled IDs
       let candidates = phasePool.filter(ex => !excl.has(ex.id) && !RECENT_USED_IDS.includes(ex.id));
       if (candidates.length === 0) {
         candidates = phasePool.filter(ex => !excl.has(ex.id));
@@ -12130,12 +12196,8 @@
       if (main2) used.push(main2.id);
       const cool = pickDynamicExercise('cool', direction, ageGroup, used);
 
-      const dirLabels = {
-        all: 'Abwechslungsreiche Sportstunde',
-        insta_hit: 'Instagram & Viral-Hits',
-        neu_1klasse: '1. Klasse Gym: Bewegung & Spiel'
-      };
-      const label = dirLabels[direction] || CAT_DISPLAY_NAMES[direction] || 'Sportstunde';
+      const areaObj = findAreaById(direction);
+      const label = (areaObj && areaObj.id !== 'all') ? areaObj.label : (CAT_DISPLAY_NAMES[direction] || 'Sportstunde');
 
       CURRENT_LESSON.meta.dauer = duration;
       CURRENT_LESSON.meta.thema = `${label}: ${main1 ? main1.title.split(':')[0] : 'Bewegungseinheit'}`;
@@ -12148,6 +12210,17 @@
       showToast('Neue Stunde gewürfelt');
     }
 
+    function rollLessonFromActiveArea() {
+      const targetDir = (currentAreaId && currentAreaId !== 'favorites') ? currentAreaId : 'all';
+      const dirEl = document.getElementById('dyn-direction');
+      if (dirEl) {
+        const exists = Array.from(dirEl.options).some(o => o.value === targetDir);
+        dirEl.value = exists ? targetDir : 'all';
+      }
+      generateDynamicLesson();
+      switchTab('editor');
+    }
+
     // Legacy compatibility stubs
     function updateTopicsDropdown() {}
     function updateGeneratorPreview() {}
@@ -12157,20 +12230,25 @@
     function loadPreset(presetKey) {
       const dirEl = document.getElementById('dyn-direction');
       if (dirEl) {
-        if (presetKey === 'insta_viral_hits') dirEl.value = 'insta_hit';
-        else if (presetKey === 'klasse1_burner') dirEl.value = 'neu_1klasse';
-        else if (presetKey.startsWith('leichtathletik') || presetKey.startsWith('hochsprung')) dirEl.value = 'leichtathletik';
-        else if (presetKey.startsWith('basketball')) dirEl.value = 'ball';
-        else if (presetKey.startsWith('koordination')) dirEl.value = 'motorik';
-        else if (presetKey.startsWith('kraft') || presetKey.startsWith('hyrox')) dirEl.value = 'fitness';
-        else if (presetKey.startsWith('kampf')) dirEl.value = 'kampfklettern';
+        const map = {
+          insta_viral_hits: 'insta_hit',
+          klasse1_burner: 'neu_1klasse',
+          leichtathletik_dreikampf: 'sprint',
+          hochsprung_flop: 'hochsprung',
+          basketball_dribbel: 'basketball',
+          koordination_warwitz: 'koordination',
+          kraft_zirkel: 'zirkel',
+          hyrox_teens: 'high_intensity',
+          kampf_ringen: 'kampf'
+        };
+        dirEl.value = map[presetKey] || 'all';
       }
       generateDynamicLesson();
       switchTab('editor');
     }
 
     /* =====================================================================
-       5. STUNDENBILD RENDERING & DRUCK
+       5B. STUNDENBILD RENDERING & DRUCK (5 SAUBERE SPALTEN)
        ===================================================================== */
     function renderCurrentLessonToUI() {
       const isDoppel = CURRENT_LESSON.meta.dauer >= 90;
@@ -12188,8 +12266,6 @@
       setTxt('lbl-ziel', CURRENT_LESSON.meta.ziel || '');
       setTxt('sp-cloud-ref', CURRENT_LESSON.meta.cloudRef || 'SportPlaner');
       setTxt('editor-time-status', isDoppel ? '90 / 90 min' : '45 / 45 min');
-      setTxt('lbl-turngewand-klasse', CURRENT_LESSON.meta.turngewandKlasse || CURRENT_LESSON.meta.klasse || '3ce / 3de');
-      setTxt('lbl-turngewand-notiz', CURRENT_LESSON.meta.turngewandNotiz || 'Keine Vermerke');
 
       setTxt('t-warmup', tWarmup);
       setTxt('t-main1', tMain1);
@@ -12223,10 +12299,9 @@
       const tbody = document.getElementById(tbodyId);
       if (!tbody) return;
       if (!ex) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8; text-align:center;">Keine Übung gewählt.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="color:#94a3b8; text-align:center;">Keine Übung gewählt.</td></tr>';
         return;
       }
-      const tgText = (CURRENT_LESSON.turngewand && CURRENT_LESSON.turngewand[tbodyId]) || '';
       tbody.innerHTML = `
         <tr>
           <td class="col-zeit">${zeitStr}</td>
@@ -12234,7 +12309,6 @@
           <td class="col-inhalt editable" contenteditable="true">${ex.desc || ''}</td>
           <td class="col-org editable" contenteditable="true"><strong>${ex.org || ''}</strong><br><span style="font-size:0.75rem; color:#64748b;">${ex.material || ''}</span></td>
           <td class="col-hinweis editable" contenteditable="true">${ex.cues || ''}</td>
-          <td class="col-turngewand editable" contenteditable="true" data-phase="${tbodyId}" placeholder="Vermerk...">${tgText}</td>
         </tr>
       `;
     }
@@ -12242,15 +12316,9 @@
     function replacePhaseExercise(phaseKey) {
       const dirEl = document.getElementById('dyn-direction');
       const ageEl = document.getElementById('dyn-age');
-      let direction = dirEl ? dirEl.value : 'all';
-      if (direction === 'all' && CURRENT_LESSON.phases[phaseKey] && CURRENT_LESSON.phases[phaseKey].category) {
-        // Stay open for variety while gently keeping current category optional
-        direction = 'all';
-      }
+      const direction = dirEl ? dirEl.value : 'all';
       const ageGroup = ageEl ? ageEl.value : 'all';
-      const excludeIds = ['warmup', 'main1', 'main2', 'cool']
-        .map(k => CURRENT_LESSON.phases[k] && CURRENT_LESSON.phases[k].id)
-        .filter(Boolean);
+      const excludeIds = Array.from(getCurrentLessonIdSet());
 
       const next = pickDynamicExercise(phaseKey, direction, ageGroup, excludeIds);
       if (next) {
@@ -12267,9 +12335,10 @@
     }
 
     /* =====================================================================
-       6. IDEEN-DATENBANK: MISCHEN, MERKLISTE, DYNAMISCHE FILTER & PAGINATION
+       6. IDEEN: BEREICHS-LISTE, SUCHE, MISCHEN, MERKLISTE & PAGINATION
        ===================================================================== */
-    let currentSchwellenFilter = 'all';
+    let currentAreaId = 'all';
+    let currentPhaseFilter = 'all';
     let currentDbViewMode = 'cards';
     let visibleDbCount = 24;
     let DB_SHUFFLED_ORDER = [];
@@ -12283,20 +12352,10 @@
           if (Array.isArray(arr)) FAVORITE_IDS = new Set(arr);
         }
       } catch (e) { FAVORITE_IDS = new Set(); }
-      updateFavCountBadge();
     }
 
     function saveFavorites() {
       try { localStorage.setItem('sc_favorites', JSON.stringify(Array.from(FAVORITE_IDS))); } catch (e) {}
-      updateFavCountBadge();
-    }
-
-    function updateFavCountBadge() {
-      const badge = document.getElementById('fav-count-pill');
-      if (!badge) return;
-      const n = FAVORITE_IDS.size;
-      badge.textContent = String(n);
-      badge.style.display = n > 0 ? 'inline-block' : 'none';
     }
 
     function toggleFavorite(exId) {
@@ -12308,12 +12367,12 @@
         showToast('Zur Merkliste hinzugefügt');
       }
       saveFavorites();
-      // Update button state in-place without losing scroll position
       document.querySelectorAll(`[data-fav-id="${exId}"]`).forEach(btn => {
         btn.classList.toggle('active', FAVORITE_IDS.has(exId));
         btn.setAttribute('aria-pressed', FAVORITE_IDS.has(exId) ? 'true' : 'false');
       });
-      if (currentSchwellenFilter === 'favorites') {
+      renderAreaList();
+      if (currentAreaId === 'favorites') {
         renderDatabase(false);
       }
     }
@@ -12338,51 +12397,84 @@
       showToast('Neu gemischt');
     }
 
-    function populateSubcatDropdown(categoryVal) {
-      const sel = document.getElementById('db-subcat-select');
-      if (!sel) return;
-      const prev = sel.value;
-      const counts = {};
-      EXERCISE_DATABASE.forEach(ex => {
-        if (!ex.subcat) return;
-        if (categoryVal && categoryVal !== 'all' && ex.category !== categoryVal) return;
-        counts[ex.subcat] = (counts[ex.subcat] || 0) + 1;
+    function renderAreaList() {
+      const container = document.getElementById('area-list-container');
+      if (!container) return;
+      let html = '';
+      IDEA_GROUPS.forEach(group => {
+        let groupHtml = '';
+        group.items.forEach(item => {
+          const count = item.id === 'all'
+            ? EXERCISE_DATABASE.length
+            : (item.id === 'favorites' ? FAVORITE_IDS.size : EXERCISE_DATABASE.filter(ex => item.match(ex)).length);
+          if (count === 0 && !item.alwaysShow) return;
+          const activeClass = (currentAreaId === item.id) ? ' active' : '';
+          groupHtml += `
+            <button type="button" class="area-item${activeClass}" onclick="selectArea('${item.id}')">
+              <span>${item.label}</span>
+              <span class="area-item-right">
+                <span class="area-item-count">${count}</span>
+                <span class="area-chevron" aria-hidden="true">&rsaquo;</span>
+              </span>
+            </button>
+          `;
+        });
+        if (groupHtml) {
+          html += `<div class="area-list-group"><div class="area-group-title">${group.title}</div>${groupHtml}</div>`;
+        }
       });
-      const keys = Object.keys(counts).sort((a, b) => {
-        const la = SUBCAT_DISPLAY_NAMES[a] || a;
-        const lb = SUBCAT_DISPLAY_NAMES[b] || b;
-        return la.localeCompare(lb, 'de');
-      });
-      let html = '<option value="all">Alle Themen</option>';
-      keys.forEach(k => {
-        const label = SUBCAT_DISPLAY_NAMES[k] || k;
-        html += `<option value="${k}">${label} (${counts[k]})</option>`;
-      });
-      sel.innerHTML = html;
-      if (prev && counts[prev]) sel.value = prev;
-      else sel.value = 'all';
+      container.innerHTML = html;
     }
 
-    function onCategorySelectChange() {
-      const catEl = document.getElementById('db-cat-select');
-      const cat = catEl ? catEl.value : 'all';
-      populateSubcatDropdown(cat);
+    function selectArea(areaId) {
+      currentAreaId = areaId || 'all';
+      currentPhaseFilter = 'all';
+      updatePhasePillsUI();
+      closeRandomSpotlight();
+      const s = document.getElementById('db-search-input');
+      if (s && s.value.trim()) s.value = '';
+      renderAreaList();
+      renderDatabase(true);
+
+      const layout = document.getElementById('ideas-layout');
+      if (layout) layout.classList.add('mobile-showing-results');
+      if (window.innerWidth <= 900) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function showMobileAreaList() {
+      const layout = document.getElementById('ideas-layout');
+      if (layout) layout.classList.remove('mobile-showing-results');
+      const s = document.getElementById('db-search-input');
+      if (s && s.value.trim()) {
+        s.value = '';
+        renderDatabase(true);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function onAreaSearchInput() {
+      const s = document.getElementById('db-search-input');
+      const q = s ? s.value.trim() : '';
+      const layout = document.getElementById('ideas-layout');
+      if (q) {
+        if (layout) layout.classList.add('mobile-showing-results');
+      }
       renderDatabase(true);
     }
 
-    function onCategoryRadioChange() {
-      onCategorySelectChange();
+    function setPhaseFilter(phaseVal) {
+      currentPhaseFilter = phaseVal || 'all';
+      updatePhasePillsUI();
+      renderDatabase(true);
     }
 
-    function toggleMoreFilters() {
-      const panel = document.getElementById('more-filters-panel');
-      const btn = document.getElementById('btn-more-filters');
-      if (!panel) return;
-      const open = panel.classList.toggle('open');
-      if (btn) btn.classList.toggle('active', open);
+    function updatePhasePillsUI() {
+      document.querySelectorAll('#phase-pills-bar .mini-pill').forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-phase') === currentPhaseFilter);
+      });
     }
-
-    function toggleMobileFilters() { toggleMoreFilters(); }
 
     function setDbViewMode(mode) {
       currentDbViewMode = mode;
@@ -12395,83 +12487,36 @@
 
     function jumpToSchwellenFilter(filterTag) {
       switchTab('database');
-      setSchwellenFilter(filterTag);
+      selectArea(filterTag);
     }
-
-    function setSchwellenFilter(tag) {
-      currentSchwellenFilter = tag || 'all';
-      updatePillsUI(currentSchwellenFilter);
-      renderDatabase(true);
-    }
-
-    function updatePillsUI(activeTag) {
-      document.querySelectorAll('#schwellen-pills-bar .calm-pill').forEach(p => {
-        p.classList.toggle('active', p.getAttribute('data-schwellen') === activeTag);
-      });
-    }
-
-    function matchesSchwellenCondition(ex, filter) {
-      if (!filter || filter === 'all') return true;
-      if (filter === 'favorites') return FAVORITE_IDS.has(ex.id);
-
-      const mat = (ex.material || '').toLowerCase();
-      const title = (ex.title || '').toLowerCase();
-      const desc = (ex.desc || '').toLowerCase();
-      const goal = (ex.goal || '').toLowerCase();
-      const ref = (ex.ref || '').toLowerCase();
-      const cat = (ex.category || '').toLowerCase();
-      const subcat = (ex.subcat || '').toLowerCase();
-      const tags = ex.tags || [];
-
-      if (filter === 'neu_1klasse') return tags.includes('neu_1klasse');
-      if (filter === 'insta_hit') return tags.includes('insta_hit') || ref.includes('instagram') || ref.includes('tiktok');
-      if (filter === 'null_material') {
-        return tags.includes('null_material') || mat.includes('ohne') || mat.includes('keine') || mat.includes('0 min') || mat.includes('linie') || mat.includes('körper');
-      }
-      if (filter === 'huetchen_reifen') {
-        return tags.includes('huetchen_reifen') || mat.includes('hütchen') || mat.includes('pylon') || mat.includes('reifen') || mat.includes('markier') || mat.includes('slalomstange') || mat.includes('bändchen');
-      }
-      if (filter === 'baelle') {
-        return tags.includes('baelle') || mat.includes('ball') || mat.includes('basketball') || mat.includes('volley') || mat.includes('handball') || mat.includes('fußball') || mat.includes('softball') || cat === 'ball';
-      }
-      if (filter === 'high_intensity') {
-        return tags.includes('high_intensity') || cat === 'fitness' || subcat === 'zirkel' || subcat === 'burnergames' || subcat === 'ausdauer' || title.includes('biathlon') || title.includes('sprint') || title.includes('tabata') || title.includes('hiit') || title.includes('hyrox') || desc.includes('puls') || desc.includes('intensiv');
-      }
-      if (filter === 'kooperation') {
-        return tags.includes('kooperation') || subcat === 'teamspiel' || subcat === 'akrobatik' || title.includes('team') || title.includes('kooperat') || title.includes('partner') || title.includes('vertrauen') || title.includes('gemeinsam') || goal.includes('kooperation') || goal.includes('team');
-      }
-      return true;
-    }
+    function setSchwellenFilter(tag) { selectArea(tag); }
+    function onCategoryRadioChange() { renderDatabase(true); }
+    function toggleMobileFilters() {}
+    function matchesSchwellenCondition(ex, filter) { return matchesAreaId(ex, filter); }
 
     function getFilteredExercises() {
       if (DB_SHUFFLED_ORDER.length === 0) initShuffledDatabase();
 
       const searchEl = document.getElementById('db-search-input');
       const search = searchEl ? searchEl.value.trim().toLowerCase() : '';
-      const catEl = document.getElementById('db-cat-select');
-      const cat = catEl ? catEl.value : 'all';
-      const subEl = document.getElementById('db-subcat-select');
-      const subcat = subEl ? subEl.value : 'all';
-      const phaseEl = document.getElementById('db-phase-select');
-      const phase = phaseEl ? phaseEl.value : 'all';
       const ageEl = document.getElementById('db-age-select');
       const age = ageEl ? ageEl.value : 'all';
 
       return DB_SHUFFLED_ORDER.filter(ex => {
         if (search) {
-          const hay = `${ex.title || ''} ${ex.desc || ''} ${ex.material || ''} ${ex.goal || ''} ${CAT_DISPLAY_NAMES[ex.category] || ''} ${SUBCAT_DISPLAY_NAMES[ex.subcat] || ''} ${(ex.tags || []).join(' ')}`.toLowerCase();
+          const hay = `${ex.title || ''} ${ex.desc || ''} ${ex.material || ''} ${ex.goal || ''} ${CAT_DISPLAY_NAMES[ex.category] || ''} ${ex.subcat || ''} ${(ex.tags || []).join(' ')}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
-        if (!matchesSchwellenCondition(ex, currentSchwellenFilter)) return false;
-        if (cat !== 'all' && ex.category !== cat) return false;
-        if (subcat !== 'all' && ex.subcat !== subcat) return false;
-        if (phase !== 'all' && ex.phase !== phase) return false;
+        // When typing a global search on mobile/desktop without a specific topic lock, search inside active area (unless 'all')
+        if (!search && !matchesAreaId(ex, currentAreaId)) return false;
+        if (search && currentAreaId !== 'all' && !matchesAreaId(ex, currentAreaId)) return false;
+        if (currentPhaseFilter !== 'all' && ex.phase !== currentPhaseFilter) return false;
         if (age !== 'all' && ex.ageGroup !== 'alle' && ex.ageGroup !== age) return false;
         return true;
       });
     }
 
-    function pickRandomSchwellenGame() {
+    function pickRandomSchwellenGame(openResultsOnMobile) {
       const pool = getFilteredExercises();
       const source = pool.length > 0 ? pool : EXERCISE_DATABASE;
       let candidates = source.filter(ex => !RECENT_USED_IDS.includes(ex.id));
@@ -12479,6 +12524,11 @@
       const lucky = candidates[Math.floor(Math.random() * candidates.length)];
       if (!lucky) return;
       recordRecentId(lucky.id);
+
+      if (openResultsOnMobile) {
+        const layout = document.getElementById('ideas-layout');
+        if (layout) layout.classList.add('mobile-showing-results');
+      }
 
       const spot = document.getElementById('random-spotlight');
       if (!spot) return;
@@ -12494,7 +12544,7 @@
               <span class="ex-cat-pill" style="${catStyle}">${catLabel}</span>
               <span class="ex-duration-txt">${lucky.duration || 10} min &bull; ${PHASE_DISPLAY_NAMES[lucky.phase] || lucky.phase}</span>
             </div>
-            <div class="ex-title" style="font-size:1.15rem; margin-bottom:6px;">${lucky.title}</div>
+            <div class="ex-title" style="font-size:1.12rem; margin-bottom:6px;">${lucky.title}</div>
           </div>
           <button type="button" class="btn btn-outline btn-sm" onclick="closeRandomSpotlight()" aria-label="Schließen">&times;</button>
         </div>
@@ -12503,7 +12553,7 @@
         ${lucky.cues ? `<div class="ex-meta-line"><strong>Tipp:</strong> ${lucky.cues}</div>` : ''}
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
           <button type="button" class="btn btn-accent btn-sm" onclick="addExerciseDirectly('${lucky.id}')">+ In Stunde</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="pickRandomSchwellenGame()">Noch eins</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="pickRandomSchwellenGame(false)">Noch eins</button>
           <button type="button" class="btn-fav ${isFav ? 'active' : ''}" data-fav-id="${lucky.id}" onclick="toggleFavorite('${lucky.id}')" title="Merken">
             <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </button>
@@ -12526,19 +12576,29 @@
     function renderDatabase(resetLimit = true) {
       const container = document.getElementById('db-results-container');
       const countBadge = document.getElementById('db-count-badge');
+      const headingEl = document.getElementById('active-area-title');
       if (!container) return;
 
       if (resetLimit) visibleDbCount = 24;
+
+      const areaObj = findAreaById(currentAreaId);
+      const searchEl = document.getElementById('db-search-input');
+      const q = searchEl ? searchEl.value.trim() : '';
+      if (headingEl) {
+        headingEl.textContent = q
+          ? (currentAreaId === 'all' ? `Suche: „${q}“` : `${areaObj ? areaObj.label : 'Ideen'} – „${q}“`)
+          : (areaObj ? areaObj.label : 'Alle Übungen');
+      }
 
       const filtered = getFilteredExercises();
       if (countBadge) countBadge.innerText = String(filtered.length);
 
       if (filtered.length === 0) {
         container.classList.remove('table-mode');
-        const msg = currentSchwellenFilter === 'favorites'
+        const msg = currentAreaId === 'favorites'
           ? 'Deine Merkliste ist noch leer. Tippe bei einem Spiel auf das Herz, um es hier zu speichern.'
-          : 'Keine Übungen mit diesen Filtern gefunden.';
-        container.innerHTML = `<div style="grid-column:1/-1; padding:2.5rem 1rem; text-align:center; color:#64748b; background:#fff; border-radius:12px; border:1px dashed #cbd5e1;">
+          : 'Keine Übungen mit dieser Auswahl gefunden.';
+        container.innerHTML = `<div style="grid-column:1/-1; padding:2.2rem 1rem; text-align:center; color:#64748b; background:#fff; border-radius:12px; border:1px dashed #cbd5e1;">
           <div style="margin-bottom:10px;">${msg}</div>
           <button type="button" class="btn btn-outline btn-sm" onclick="resetDbFilter()">Alle Übungen anzeigen</button>
         </div>`;
@@ -12547,29 +12607,31 @@
 
       const shown = filtered.slice(0, visibleDbCount);
       const remaining = filtered.length - shown.length;
+      const inLessonIds = getCurrentLessonIdSet();
 
       if (currentDbViewMode === 'table') {
         container.classList.add('table-mode');
         let rows = '';
         shown.forEach(ex => {
           const isFav = FAVORITE_IDS.has(ex.id);
+          const isIn = inLessonIds.has(ex.id);
           const catLabel = CAT_DISPLAY_NAMES[ex.category] || ex.category;
           const catStyle = CAT_BADGE_STYLES[ex.category] || 'background:#f1f5f9; color:#334155;';
           rows += `
-            <tr>
-              <td style="min-width:190px;">
+            <tr style="${isIn ? 'background:#f0f9ff;' : ''}">
+              <td style="min-width:185px;">
                 <div style="font-weight:700; color:#0f172a; margin-bottom:4px;">${ex.title}</div>
                 <span class="ex-cat-pill" style="${catStyle}">${catLabel}</span>
               </td>
               <td style="min-width:120px; font-size:0.8rem;">${ex.material || 'Ohne'}</td>
               <td style="white-space:nowrap; font-weight:600;">${ex.duration || 10} min</td>
-              <td style="min-width:240px; line-height:1.45;">${ex.desc || ''}</td>
+              <td style="min-width:220px; line-height:1.45;">${ex.desc || ''}</td>
               <td style="white-space:nowrap; text-align:right;">
                 <div style="display:inline-flex; gap:6px; align-items:center;">
                   <button type="button" class="btn-fav ${isFav ? 'active' : ''}" data-fav-id="${ex.id}" onclick="toggleFavorite('${ex.id}')" title="Merken">
                     <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                   </button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="addExerciseDirectly('${ex.id}')">+ In Stunde</button>
+                  <button type="button" class="btn btn-sm ${isIn ? 'btn-in-lesson' : 'btn-primary'}" onclick="addExerciseDirectly('${ex.id}')">${isIn ? 'In Stunde' : '+ In Stunde'}</button>
                 </div>
               </td>
             </tr>
@@ -12588,11 +12650,12 @@
       let html = '';
       shown.forEach(ex => {
         const isFav = FAVORITE_IDS.has(ex.id);
+        const isIn = inLessonIds.has(ex.id);
         const catLabel = CAT_DISPLAY_NAMES[ex.category] || ex.category;
         const catStyle = CAT_BADGE_STYLES[ex.category] || 'background:#f1f5f9; color:#334155;';
         const phaseLabel = PHASE_DISPLAY_NAMES[ex.phase] || ex.phase;
         html += `
-          <div class="exercise-card">
+          <div class="exercise-card${isIn ? ' in-lesson' : ''}">
             <div>
               <div class="ex-card-top">
                 <span class="ex-cat-pill" style="${catStyle}">${catLabel}</span>
@@ -12609,7 +12672,7 @@
             </div>
             <div class="ex-card-footer">
               <span class="ex-tip-short" title="${(ex.org || '').replace(/"/g, '&quot;')}">${ex.org || ''}</span>
-              <button type="button" class="btn btn-primary btn-sm" onclick="addExerciseDirectly('${ex.id}')">+ In Stunde</button>
+              <button type="button" class="btn btn-sm ${isIn ? 'btn-in-lesson' : 'btn-primary'}" onclick="addExerciseDirectly('${ex.id}')">${isIn ? 'In Stunde' : '+ In Stunde'}</button>
             </div>
           </div>
         `;
@@ -12626,13 +12689,12 @@
     }
 
     function resetDbFilter() {
-      currentSchwellenFilter = 'all';
-      updatePillsUI('all');
+      currentAreaId = 'all';
+      currentPhaseFilter = 'all';
+      updatePhasePillsUI();
       const s = document.getElementById('db-search-input'); if (s) s.value = '';
-      const c = document.getElementById('db-cat-select'); if (c) c.value = 'all';
-      populateSubcatDropdown('all');
-      const p = document.getElementById('db-phase-select'); if (p) p.value = 'all';
       const a = document.getElementById('db-age-select'); if (a) a.value = 'all';
+      renderAreaList();
       renderDatabase(true);
     }
 
@@ -12642,8 +12704,9 @@
       const targetPhase = ex.phase && CURRENT_LESSON.phases.hasOwnProperty(ex.phase) ? ex.phase : 'main1';
       CURRENT_LESSON.phases[targetPhase] = ex;
       renderCurrentLessonToUI();
+      renderDatabase(false);
       triggerAutoSave();
-      showToast(`In Stunde übernommen (${PHASE_DISPLAY_NAMES[targetPhase] || targetPhase})`);
+      showToast(`In Stunde übernommen (${PHASE_DISPLAY_NAMES[targetPhase] || targetPhase}) – tippen zum Öffnen`, () => switchTab('editor'));
     }
 
     function openExerciseModal(targetPhase) {
@@ -12664,7 +12727,7 @@
       const pool = DB_SHUFFLED_ORDER.length ? DB_SHUFFLED_ORDER : EXERCISE_DATABASE;
       const matches = pool.filter(ex => {
         if (!q) return true;
-        return `${ex.title || ''} ${ex.material || ''} ${ex.desc || ''} ${CAT_DISPLAY_NAMES[ex.category] || ''}`.toLowerCase().includes(q);
+        return `${ex.title || ''} ${ex.material || ''} ${ex.desc || ''} ${CAT_DISPLAY_NAMES[ex.category] || ''} ${ex.subcat || ''}`.toLowerCase().includes(q);
       }).slice(0, 40);
 
       if (matches.length === 0) {
@@ -12695,6 +12758,7 @@
       if (ex) {
         CURRENT_LESSON.phases[phase] = ex;
         renderCurrentLessonToUI();
+        renderDatabase(false);
         triggerAutoSave();
         closeExerciseModal();
         showToast('Übung eingefügt');
@@ -12992,14 +13056,13 @@
     }
 
         /* =====================================================================
-       9. SPEICHERN, MULTI-LESSONS, TURNGEWAND-TRACKER & PWA INIT
+       9. SPEICHERN, MULTI-LESSONS & PWA INIT
        ===================================================================== */
 
     // --- DOM SCRAPING & AUTO-SAVE ENGINE ---
     function scrapeLessonFromUI() {
       if (!CURRENT_LESSON) return;
       if (!CURRENT_LESSON.meta) CURRENT_LESSON.meta = {};
-      if (!CURRENT_LESSON.turngewand) CURRENT_LESSON.turngewand = {};
 
       const elKlasse = document.getElementById('lbl-klasse');
       if (elKlasse) CURRENT_LESSON.meta.klasse = elKlasse.innerText.trim();
@@ -13022,19 +13085,9 @@
       const elCloud = document.getElementById('sp-cloud-ref');
       if (elCloud) CURRENT_LESSON.meta.cloudRef = elCloud.innerText.trim();
 
-      const elTgKlasse = document.getElementById('lbl-turngewand-klasse');
-      if (elTgKlasse) CURRENT_LESSON.meta.turngewandKlasse = elTgKlasse.innerText.trim();
-
-      const elTgNotiz = document.getElementById('lbl-turngewand-notiz');
-      if (elTgNotiz) CURRENT_LESSON.meta.turngewandNotiz = elTgNotiz.innerText.trim();
-
       ['tbody-warmup', 'tbody-main1', 'tbody-main2', 'tbody-cool'].forEach(tbodyId => {
         const tbody = document.getElementById(tbodyId);
         if (!tbody) return;
-        const tgCell = tbody.querySelector('.col-turngewand');
-        if (tgCell) {
-          CURRENT_LESSON.turngewand[tbodyId] = tgCell.innerText.trim();
-        }
         const phaseKey = tbodyId.replace('tbody-', '');
         if (CURRENT_LESSON.phases && CURRENT_LESSON.phases[phaseKey]) {
           const inhaltCell = tbody.querySelector('.col-inhalt');
@@ -13072,15 +13125,6 @@
           }
         }
       }, 500);
-    }
-
-    function setLessonTurngewandClass(className) {
-      if (!CURRENT_LESSON.meta) CURRENT_LESSON.meta = {};
-      CURRENT_LESSON.meta.turngewandKlasse = className;
-      const lbl = document.getElementById('lbl-turngewand-klasse');
-      if (lbl) lbl.innerText = className;
-      triggerAutoSave();
-      showToast('Klasse ' + className + ' im Stundenbild gew\u00E4hlt');
     }
 
     // --- MODAL CONTROLS ---
@@ -13197,8 +13241,7 @@
         school: "Gymnasium Sacre Coeur Wien",
         exportedAt: new Date().toISOString(),
         currentLesson: CURRENT_LESSON,
-        savedLessons: list,
-        turngewand: getTurngewandAllData()
+        savedLessons: list
       };
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fullData, null, 2));
       const downloadAnchor = document.createElement('a');
@@ -13225,17 +13268,11 @@
             merged.forEach(item => uniqueMap.set(item.id || item.title, item));
             saveSavedLessons(Array.from(uniqueMap.values()));
           }
-          if (data.turngewand && typeof data.turngewand === 'object') {
-            const currentTg = getTurngewandAllData();
-            const mergedTg = Object.assign({}, currentTg, data.turngewand);
-            saveTurngewandAllData(mergedTg);
-          }
           if (data.currentLesson && data.currentLesson.meta) {
             CURRENT_LESSON = data.currentLesson;
             renderCurrentLessonToUI();
           }
           renderSavedLessonsList();
-          renderTurngewandView();
           showToast('Daten erfolgreich importiert!');
         } catch (err) {
           alert('Fehler beim Importieren der Datei: ' + err.message);
@@ -13280,663 +13317,7 @@
       targets.forEach(c => { c.innerHTML = html; });
     }
 
-    // --- TURNGEWAND- & ANWESENHEITS-TRACKER ENGINE ---
-        // --- WEBUNTIS KLASSENLISTEN & ROSTER VERWALTUNG (OFFIZIELLE KNABEN-GRUPPEN SACRE COEUR WIEN) ---
-    const OFFICIAL_WEBUNTIS_ROSTERS = {
-      '1A': [
-        'Amarante Matthew',
-        'Deuschl Konstantin',
-        'Dumforth Simon',
-        'Feichtinger Adam',
-        'Hollmann Vincenz',
-        'Kitzm\u00FCller Hugo',
-        'Lackner Sebastian',
-        'Leitner Bernhard',
-        'Liu Benjamin',
-        'Matiaszek Jakob',
-        '\u00D6sterreicher Jonah',
-        'Schromm Theodor',
-        'Tigyi Bence'
-      ],
-      '2C': [
-        'Ani\u0107 Marco',
-        'Dassler Raphael',
-        'Fuchs Karl-Jonas',
-        'Ginzel Liam',
-        'Konstantin Kristof',
-        'Maurer Karl',
-        'Schneider Daniel',
-        'Secklehner Elias',
-        'Wertitsch Philipp'
-      ],
-      '3ce_3de': [
-        'Batthy\u00E1ny-Strattmann Tivadar Ladislaus',
-        'Blumencron Victor',
-        'Budzak Dominik',
-        'Chen Terrence',
-        'Eder Louis',
-        'Fonseca De Matos Lucas',
-        'Gushcha Radmyr',
-        'Halla Theo',
-        'Hartl Martin',
-        'Haukaas Mattias',
-        'Hebrard Leopold',
-        'Karaleev Philipp',
-        'Klock Elias',
-        'Krottmayer Nikolas',
-        'Rothert Henri',
-        'Schwaninger Maximilian',
-        'Tang Henry',
-        'Vedrilla Jonas-Sami',
-        'Weinzettl Adrian',
-        'You Jiarui Erwan'
-      ],
-      '4B': [
-        'Brandner Nikolaus',
-        'Freyschlag Paul',
-        'Gantner Maxim',
-        'Juda Alessandro',
-        'Kachappilly Chris',
-        'Kern Theodor',
-        'Klaffenb\u00F6ck Alois',
-        'Koliasko Tymofii',
-        'Lenk Max',
-        'Potz Wendelin',
-        'Sanani-Raberger Luis',
-        'Schwarz Leon',
-        'Scumaci Luca',
-        'Stoiber Moritz',
-        'Waldstein-Wartenberg Albrecht',
-        'Weygandt Darian'
-      ]
-    };
-
-    const WU_FEMALE_FIRSTNAMES = new Set([
-      'lea', 'valentina', 'pia', 'sarah', 'sara', 'lena', 'sophie', 'sofie', 'luisa', 'luise',
-      'alina', 'aline', 'anna', 'emma', 'laura', 'mia', 'clara', 'klara', 'nina', 'hanna', 'hannah',
-      'johanna', 'lara', 'maya', 'maja', 'marie', 'maria', 'elena', 'emilia', 'lilly', 'lili',
-      'paula', 'charlotte', 'rosa', 'victoria', 'viktoria', 'helena', 'elisa', 'theresa', 'teresa',
-      'katharina', 'flora', 'marlene', 'leonie', 'zoe', 'zoey', 'julia', 'jana', 'stella', 'annika',
-      'miriam', 'nadja', 'isabella', 'isabelle', 'amalia', 'amalie', 'valerie', 'elise', 'greta',
-      'lisa', 'laureen', 'laetitia', 'chiara', 'selina', 'jasmin', 'vanessa', 'mira'
-    ]);
-
-    function sanitizeRosterForMales(list) {
-      if (!Array.isArray(list)) return [];
-      return list.filter(name => {
-        if (!name || typeof name !== 'string') return false;
-        const words = name.toLowerCase().split(/[\s,]+/);
-        for (const w of words) {
-          const clean = w.replace(/[^a-z\u00E4\u00F6\u00FC\u00DF]/g, '');
-          if (WU_FEMALE_FIRSTNAMES.has(clean)) return false;
-        }
-        return true;
-      });
-    }
-
-    function getTurngewandRosters() {
-      try {
-        const initializedVersion = localStorage.getItem('sc_turngewand_rosters_version');
-        if (initializedVersion !== 'v4_official_webuntis') {
-          // One-time automatic upgrade to the official Sacre Coeur WebUntis rosters
-          saveTurngewandRosters(OFFICIAL_WEBUNTIS_ROSTERS);
-          localStorage.setItem('sc_turngewand_rosters_version', 'v4_official_webuntis');
-          return OFFICIAL_WEBUNTIS_ROSTERS;
-        }
-        const raw = localStorage.getItem('sc_turngewand_rosters');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (typeof parsed === 'object' && parsed !== null) {
-            let changed = false;
-            for (const cls in parsed) {
-              const origLen = (parsed[cls] || []).length;
-              parsed[cls] = sanitizeRosterForMales(parsed[cls]);
-              if (parsed[cls].length !== origLen) changed = true;
-            }
-            if (changed) saveTurngewandRosters(parsed);
-            return parsed;
-          }
-        }
-      } catch (e) {
-        console.warn('Could not read Turngewand rosters', e);
-      }
-      return OFFICIAL_WEBUNTIS_ROSTERS;
-    }
-    function saveTurngewandRosters(rosters) {
-      try {
-        localStorage.setItem('sc_turngewand_rosters', JSON.stringify(rosters));
-      } catch (e) {
-        console.warn('Could not save Turngewand rosters', e);
-      }
-    }
-
-    function openWebUntisModal(classKey) {
-      const targetClass = classKey || CURRENT_TG_CLASS || '3ce_3de';
-      const modal = document.getElementById('webuntis-modal');
-      const select = document.getElementById('wu-class-select');
-      const textarea = document.getElementById('wu-import-textarea');
-      const filterCb = document.getElementById('wu-filter-male');
-      if (select) select.value = targetClass;
-      if (filterCb) filterCb.checked = true;
-      const rosters = getTurngewandRosters();
-      const currentList = rosters[targetClass] || [];
-      if (textarea) textarea.value = currentList.join('\n');
-      if (modal) modal.style.display = 'flex';
-    }
-
-    function closeWebUntisModal() {
-      const modal = document.getElementById('webuntis-modal');
-      if (modal) modal.style.display = 'none';
-    }
-
-    function onWebUntisClassChange() {
-      const select = document.getElementById('wu-class-select');
-      const textarea = document.getElementById('wu-import-textarea');
-      if (!select || !textarea) return;
-      const cls = select.value;
-      const rosters = getTurngewandRosters();
-      textarea.value = (rosters[cls] || []).join('\n');
-    }
-
-    function saveWebUntisRoster() {
-      const textarea = document.getElementById('wu-import-textarea');
-      const select = document.getElementById('wu-class-select');
-      const filterCb = document.getElementById('wu-filter-male');
-      if (!textarea) return;
-
-      const targetClass = (select && select.value) || CURRENT_TG_CLASS || '3ce_3de';
-      const filterMaleOnly = filterCb ? filterCb.checked : true;
-      const lines = textarea.value.split('\n');
-      const cleaned = [];
-      const seen = new Set();
-      let femaleCount = 0;
-
-      lines.forEach(rawLine => {
-        let line = rawLine.trim();
-        if (!line) return;
-
-        // Skip headers
-        if (/^(nr|lfd|sch\u00FCler|schueler|name|nachname|vorname|geschlecht|klasse|gruppe)\b/i.test(line)) return;
-
-        // Check tokens for explicit gender tag
-        const tokens = line.split(/[\t;,]+/).map(t => t.trim());
-        let isFemale = false;
-
-        if (filterMaleOnly) {
-          for (const tok of tokens) {
-            if (/^(w|weiblich|f|female)$/i.test(tok)) {
-              isFemale = true;
-              break;
-            }
-          }
-          if (!isFemale && /\b(w|weiblich)\b/i.test(line) && !/\b(m|m\u00E4nnlich)\b/i.test(line)) {
-            isFemale = true;
-          }
-        }
-
-        // Clean leading numbers: "1.", "1)", "1 -", "1\t"
-        line = line.replace(/^[0-9]+[\.\)\-\:\s\t]+/g, '').trim();
-
-        // Remove Austrian religion markers
-        line = line.replace(/\b(r\u00F6m\.-kath\.|evang\.|o\.B\.|orth\.|armen\.-apostol\.|islam\.|israel\.|i\.k\.|altkath\.|freikirchl\.)\b/gi, ' ');
-
-        // Remove trailing gender markers or lone class tags (1A, 2C, 3ce, etc.)
-        line = line.replace(/\b(w|weiblich|m|m\u00E4nnlich|f)\b/gi, ' ');
-        line = line.replace(/\b(1a|2c|3ce|3de|4b|[0-9]+)\b/gi, ' ');
-        line = line.replace(/[,;]/g, ' ');
-        line = line.replace(/\s+/g, ' ').trim();
-
-        if (line.length < 2) return;
-
-        // If filter male is active, check against known female first names
-        if (filterMaleOnly && !isFemale) {
-          const parts = line.toLowerCase().split(/\s+/);
-          for (const p of parts) {
-            const cleanP = p.replace(/[^a-z\u00E4\u00F6\u00FC\u00DF]/g, '');
-            if (WU_FEMALE_FIRSTNAMES.has(cleanP)) {
-              isFemale = true;
-              break;
-            }
-          }
-        }
-
-        if (isFemale) {
-          femaleCount++;
-          return;
-        }
-
-        const key = line.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          cleaned.push(line);
-        }
-      });
-
-      cleaned.sort((a, b) => a.localeCompare(b, 'de'));
-
-      const rosters = getTurngewandRosters();
-      rosters[targetClass] = cleaned;
-      saveTurngewandRosters(rosters);
-      closeWebUntisModal();
-
-      CURRENT_TG_CLASS = targetClass;
-      renderTurngewandView();
-
-      const className = TG_CLASSES[targetClass] || targetClass;
-      if (filterMaleOnly && femaleCount > 0) {
-        showToast(cleaned.length + ' Knaben f\u00FCr ' + className + ' gespeichert (' + femaleCount + ' Sch\u00FClerinnen herausgefiltert).');
-      } else {
-        showToast('Klassenliste f\u00FCr ' + className + ' mit ' + cleaned.length + ' Sch\u00FClern gespeichert!');
-      }
-    }
-
-    function clearCurrentClassRoster() {
-      const select = document.getElementById('wu-class-select');
-      const targetClass = (select && select.value) || CURRENT_TG_CLASS || '3ce_3de';
-      const className = TG_CLASSES[targetClass] || targetClass;
-      if (!confirm('M\u00F6chtest du die Klassenliste f\u00FCr "' + className + '" wirklich leeren?')) return;
-      const rosters = getTurngewandRosters();
-      rosters[targetClass] = [];
-      saveTurngewandRosters(rosters);
-      closeWebUntisModal();
-      CURRENT_TG_CLASS = targetClass;
-      renderTurngewandView();
-      showToast('Klassenliste f\u00FCr ' + className + ' zur\u00FCckgesetzt');
-    }
-
-    function selectRosterStudent(name) {
-      const input = document.getElementById('tg-input-name');
-      if (input) {
-        input.value = name;
-        input.focus();
-        showToast(name + ' ausgew\u00E4hlt');
-      }
-    }
-    let CURRENT_TG_CLASS = '3ce_3de';
-    const TG_CLASSES = {
-      '3ce_3de': '3ce / 3de',
-      '4B': '4B',
-      '1A': '1A',
-      '2C': '2C'
-    };
-
-    function getTurngewandAllData() {
-      try {
-        const raw = localStorage.getItem('sc_turngewand_data');
-        if (raw) {
-          const data = JSON.parse(raw);
-          if (typeof data === 'object') return data;
-        }
-      } catch (e) {
-        console.warn('Could not read Turngewand data', e);
-      }
-      return {
-        '3ce_3de': [],
-        '4B': [],
-        '1A': [],
-        '2C': []
-      };
-    }
-
-    function saveTurngewandAllData(data) {
-      try {
-        localStorage.setItem('sc_turngewand_data', JSON.stringify(data));
-      } catch (e) {
-        console.warn('Could not save Turngewand data', e);
-      }
-    }
-
-    function switchTurngewandClass(clsKey) {
-      CURRENT_TG_CLASS = clsKey;
-      document.querySelectorAll('.tg-class-btn').forEach(btn => {
-        if (btn.id === 'tg-btn-' + clsKey) btn.classList.add('active');
-        else btn.classList.remove('active');
-      });
-      const title = document.getElementById('tg-active-class-title');
-      if (title) title.innerText = TG_CLASSES[clsKey] || clsKey;
-      renderTurngewandView();
-    }
-
-    function addTurngewandEntry() {
-      const nameInput = document.getElementById('tg-input-name');
-      const dateInput = document.getElementById('tg-input-date');
-      const reasonInput = document.getElementById('tg-input-reason');
-      const noteInput = document.getElementById('tg-input-note');
-
-      const name = nameInput.value.trim();
-      if (!name) {
-        alert('Bitte Vor- und Nachnamen der Sch\u00FClerin / des Sch\u00FClers eingeben.');
-        nameInput.focus();
-        return;
-      }
-
-      const date = dateInput.value || new Date().toISOString().slice(0, 10);
-      const reason = reasonInput.value;
-      const note = noteInput.value.trim();
-
-      const allData = getTurngewandAllData();
-      if (!allData[CURRENT_TG_CLASS]) allData[CURRENT_TG_CLASS] = [];
-
-      const entry = {
-        id: 'tg_' + Date.now() + '_' + Math.floor(Math.random()*1000),
-        name: name,
-        date: date,
-        reason: reason,
-        note: note
-      };
-
-      allData[CURRENT_TG_CLASS].push(entry);
-      saveTurngewandAllData(allData);
-
-      nameInput.value = '';
-      noteInput.value = '';
-      renderTurngewandView();
-      showToast(`Vermerk f\u00FCr ${name} erfasst`);
-    }
-
-    function quickBumpTurngewand(studentName) {
-      const allData = getTurngewandAllData();
-      if (!allData[CURRENT_TG_CLASS]) allData[CURRENT_TG_CLASS] = [];
-      const today = new Date().toISOString().slice(0, 10);
-      const entry = {
-        id: 'tg_' + Date.now() + '_' + Math.floor(Math.random()*1000),
-        name: studentName,
-        date: today,
-        reason: 'Turngewand vergessen (kein Zeug)',
-        note: ''
-      };
-      allData[CURRENT_TG_CLASS].push(entry);
-      saveTurngewandAllData(allData);
-      renderTurngewandView();
-      showToast(`Weiterer Vermerk f\u00FCr ${studentName} erfasst`);
-    }
-
-    function deleteTurngewandEntry(id) {
-      const allData = getTurngewandAllData();
-      if (!allData[CURRENT_TG_CLASS]) return;
-      allData[CURRENT_TG_CLASS] = allData[CURRENT_TG_CLASS].filter(e => e.id !== id);
-      saveTurngewandAllData(allData);
-      renderTurngewandView();
-      showToast('Vermerk entfernt');
-    }
-
-    function deleteStudentAllEntries(studentName) {
-      if (!confirm(`Wirklich alle Vermerke von "${studentName}" in Klasse ${TG_CLASSES[CURRENT_TG_CLASS]} l\u00F6schen?`)) return;
-      const allData = getTurngewandAllData();
-      if (!allData[CURRENT_TG_CLASS]) return;
-      allData[CURRENT_TG_CLASS] = allData[CURRENT_TG_CLASS].filter(e => e.name.toLowerCase() !== studentName.toLowerCase());
-      saveTurngewandAllData(allData);
-      renderTurngewandView();
-      showToast(`Vermerke von ${studentName} gel\u00F6scht`);
-    }
-
-    function renderTurngewandView() {
-      const allData = getTurngewandAllData();
-
-      // Badges auf allen 4 Klassenbuttons aktualisieren
-      Object.keys(TG_CLASSES).forEach(cls => {
-        const list = allData[cls] || [];
-        const badge = document.getElementById('tg-badge-' + cls);
-        if (badge) badge.innerText = list.length;
-      });
-
-      const list = allData[CURRENT_TG_CLASS] || [];
-      const searchEl = document.getElementById('tg-search');
-      const searchTerm = searchEl ? searchEl.value.toLowerCase().trim() : '';
-
-      // Nach Schuelern gruppieren
-      const studentMap = {};
-      list.forEach(entry => {
-        const key = entry.name.trim();
-        if (!studentMap[key]) studentMap[key] = [];
-        studentMap[key].push(entry);
-      });
-      // Datalist & WebUntis Klassenliste pflegen
-      const rosters = getTurngewandRosters();
-      const classRoster = rosters[CURRENT_TG_CLASS] || [];
-      const allStudentNames = Array.from(new Set([...classRoster, ...Object.keys(studentMap)])).sort((a, b) => a.localeCompare(b, 'de'));
-      
-      const datalist = document.getElementById('tg-student-suggestions');
-      if (datalist) {
-        datalist.innerHTML = allStudentNames.map(n => `<option value="${n}">`).join('');
-      }
-
-      // Roster Schnellauswahl rendern
-      const rosterContainer = document.getElementById('tg-roster-container');
-      const rosterTitle = document.getElementById('tg-roster-title');
-      if (rosterTitle) rosterTitle.innerText = `Klassenliste (${classRoster.length} Sch\u00FCler)`;
-
-      if (rosterContainer) {
-        if (classRoster.length === 0) {
-          rosterContainer.innerHTML = `
-            <div style="padding: 0.85rem; text-align: center; color: #64748b; font-size: 0.8rem;">
-              Noch keine Sch\u00FClernamen f\u00FCr diese Klasse hinterlegt.<br>
-              <button class="btn btn-outline btn-sm" onclick="openWebUntisModal()" style="margin-top: 6px; font-size: 0.75rem;">
-                \uD83D\uDCCB Jetzt WebUntis-Liste einf\u00FCgen
-              </button>
-            </div>
-          `;
-        } else {
-          let rHtml = `<div style="display: grid; grid-template-columns: 1fr; gap: 6px; max-height: 250px; overflow-y: auto; padding: 2px;">`;
-          classRoster.forEach(student => {
-            const infCount = studentMap[student] ? studentMap[student].length : 0;
-            let badgeStyle = 'background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1;';
-            let badgeText = '0';
-            if (infCount === 1) {
-              badgeStyle = 'background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; font-weight: 700;';
-              badgeText = '1x';
-            } else if (infCount === 2) {
-              badgeStyle = 'background: #fee2e2; color: #b91c1c; border: 1px solid #ef4444; font-weight: 700;';
-              badgeText = '2x';
-            } else if (infCount >= 3) {
-              badgeStyle = 'background: #881337; color: #ffffff; border: 1px solid #4c0519; font-weight: 700;';
-              badgeText = `${infCount}x !`;
-            }
-
-            const safeName = student.replace(/'/g, "\\'");
-            rHtml += `
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.8rem;">
-                <span style="font-weight: 500; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px;" title="${student}">${student}</span>
-                <div style="display: flex; align-items: center; gap: 4px;">
-                  <span style="padding: 1px 5px; border-radius: 10px; font-size: 0.7rem; ${badgeStyle}" title="${infCount} Vermerke">${badgeText}</span>
-                  <button class="btn btn-outline btn-sm" onclick="selectRosterStudent('${safeName}')" style="padding: 2px 6px; font-size: 0.72rem;" title="Namen ins Formular \u00FCbernehmen">\u270E</button>
-                  <button class="btn btn-danger btn-sm" onclick="quickBumpTurngewand('${safeName}')" style="padding: 2px 7px; font-size: 0.72rem; font-weight: 700;" title="+1 Vermerk heute eintragen">+1</button>
-                </div>
-              </div>
-            `;
-          });
-          rHtml += `</div>`;
-          rosterContainer.innerHTML = rHtml;
-        }
-      }// Statistiken berechnen
-      let count1 = 0;
-      let count2 = 0;
-      let count3plus = 0;
-      Object.values(studentMap).forEach(entries => {
-        const count = entries.length;
-        if (count === 1) count1++;
-        else if (count === 2) count2++;
-        else if (count >= 3) count3plus++;
-      });
-
-      if (document.getElementById('tg-stat-total')) document.getElementById('tg-stat-total').innerText = list.length;
-      if (document.getElementById('tg-stat-warn1')) document.getElementById('tg-stat-warn1').innerText = count1;
-      if (document.getElementById('tg-stat-warn2')) document.getElementById('tg-stat-warn2').innerText = count2;
-      if (document.getElementById('tg-stat-warn3')) document.getElementById('tg-stat-warn3').innerText = count3plus;
-
-      // Filter anwenden
-      const studentNames = Object.keys(studentMap).sort();
-      const filteredStudents = searchTerm ? studentNames.filter(n => n.toLowerCase().includes(searchTerm)) : studentNames;
-
-      const container = document.getElementById('tg-student-list');
-      if (!container) return;
-
-      if (filteredStudents.length === 0) {
-        container.innerHTML = `
-          <div style="text-align:center; padding: 2.5rem 1rem; color: #94a3b8; background: white; border: 1px dashed #cbd5e1; border-radius: 8px;">
-            <svg style="width: 42px; height: 42px; margin-bottom: 8px; color: #10b981;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            <div style="font-weight: 700; color: #334155; font-size: 1rem;">Keine Vermerke f\u00FCr ${TG_CLASSES[CURRENT_TG_CLASS]} vorhanden</div>
-            <div style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Alle Sch\u00FCler haben ihr Turngewand vollst\u00E4ndig mitgebracht.</div>
-          </div>
-        `;
-        return;
-      }
-
-      let html = '';
-      filteredStudents.forEach(name => {
-        const entries = studentMap[name];
-        const count = entries.length;
-        let badgeClass = 'tg-count-1';
-        let badgeText = `${count}x Verwarnung`;
-        if (count === 2) {
-          badgeClass = 'tg-count-2';
-          badgeText = `${count}x (Letzte Mahnung)`;
-        } else if (count >= 3) {
-          badgeClass = 'tg-count-alert';
-          badgeText = `\u26A0\uFE0F ${count}x (Elternbrief f\u00E4llig!)`;
-        }
-
-        const historyHtml = entries.map(e => `
-          <div style="font-size: 0.78rem; color: #475569; display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-top: 1px dashed #f1f5f9;">
-            <span><strong>${e.date}:</strong> ${e.reason} ${e.note ? '<em>(' + e.note + ')</em>' : ''}</span>
-            <button class="chip" style="font-size: 0.68rem; color: #e11d48; border-color: #fecdd3; padding: 1px 5px;" onclick="deleteTurngewandEntry('${e.id}')" title="Diesen Eintrag l\u00F6schen">&times;</button>
-          </div>
-        `).join('');
-
-        html += `
-          <div class="tg-card-item" style="flex-direction: column; align-items: stretch;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <div>
-                <span style="font-weight: 800; font-size: 0.98rem; color: #0f172a;">${name}</span>
-                <span class="tg-count-badge ${badgeClass}" style="margin-left: 8px;">${badgeText}</span>
-              </div>
-              <div style="display: flex; gap: 4px;">
-                <button class="btn btn-outline btn-sm" style="padding: 2px 8px; font-size: 0.75rem;" onclick="quickBumpTurngewand('${name.replace(/'/g, "\\'")}')" title="+1 Vermerk heute eintragen">+1 Heute</button>
-                <button class="btn btn-outline btn-sm" style="padding: 2px 8px; font-size: 0.75rem; color: #991b1b;" onclick="deleteStudentAllEntries('${name.replace(/'/g, "\\'")}')" title="Alle l\u00F6schen">&times;</button>
-              </div>
-            </div>
-            <div style="background: #f8fafc; border-radius: 6px; padding: 6px 10px;">
-              ${historyHtml}
-            </div>
-          </div>
-        `;
-      });
-
-      container.innerHTML = html;
-    }
-
-    function exportTurngewandCsv() {
-      const allData = getTurngewandAllData();
-      const rosters = getTurngewandRosters();
-      let csv = "\uFEFFKlasse;Sch\u00FCler;Datum;Grund;Notiz\r\n";
-      let total = 0;
-      Object.keys(TG_CLASSES).forEach(cls => {
-        const list = allData[cls] || [];
-        list.forEach(e => {
-          total++;
-          const noteSafe = (e.note || '').replace(/"/g, '""');
-          csv += `"${TG_CLASSES[cls] || cls}";"${e.name}";"${e.date}";"${e.reason}";"${noteSafe}"\r\n`;
-        });
-      });
-
-      if (total === 0) {
-        let hasAnyRoster = false;
-        csv = "\uFEFFKlasse;Sch\u00FCler;Status\r\n";
-        Object.keys(TG_CLASSES).forEach(cls => {
-          const r = rosters[cls] || [];
-          if (r.length > 0) hasAnyRoster = true;
-          r.forEach(st => {
-            csv += `"${TG_CLASSES[cls] || cls}";"${st}";"Keine Vermerke (0)"\r\n`;
-          });
-        });
-        if (!hasAnyRoster) {
-          showToast('Keine Daten zum Exportieren vorhanden');
-          return;
-        }
-      }
-
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.setAttribute('download', `Turngewand_SacreCoeur_${todayStr}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      showToast('\u2713 Turngewand-Liste als Excel/CSV exportiert!');
-    }
-
-    function copyTurngewandList() {
-      const allData = getTurngewandAllData();
-      const list = allData[CURRENT_TG_CLASS] || [];
-      if (list.length === 0) {
-        showToast('Keine Vermerke zum Kopieren vorhanden');
-        return;
-      }
-      const studentMap = {};
-      list.forEach(e => {
-        if (!studentMap[e.name]) studentMap[e.name] = [];
-        studentMap[e.name].push(e);
-      });
-
-      let text = `Sacre Coeur Wien - Turngewand-Vermerke Klasse ${TG_CLASSES[CURRENT_TG_CLASS]}:\n`;
-      text += `Stand: ${new Date().toLocaleDateString('de-AT')}\n`;
-      text += `--------------------------------------------------\n`;
-      Object.keys(studentMap).sort().forEach(name => {
-        const entries = studentMap[name];
-        text += `\u2022 ${name} (${entries.length}x):\n`;
-        entries.forEach(e => {
-          text += `   - ${e.date}: ${e.reason}${e.note ? ' (' + e.note + ')' : ''}\n`;
-        });
-      });
-
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('Klassenliste in Zwischenablage kopiert');
-        }).catch(() => {
-          prompt('Klassenliste kopieren (Strg+C):', text);
-        });
-      } else {
-        prompt('Klassenliste kopieren (Strg+C):', text);
-      }
-    }
-
-    function transferTurngewandToLesson() {
-      const allData = getTurngewandAllData();
-      const currentClassData = allData[CURRENT_TG_CLASS] || [];
-      const today = new Date().toISOString().slice(0, 10);
-      const todaysEntries = currentClassData.filter(e => e.date === today);
-
-      let summaryText = '';
-      if (todaysEntries.length === 0) {
-        summaryText = 'Alle Sch\u00FCler anwesend mit vollst\u00E4ndigem Turngewand (' + TG_CLASSES[CURRENT_TG_CLASS] + ')';
-      } else {
-        summaryText = todaysEntries.map(e => `${e.name} (${e.reason}${e.note ? ': ' + e.note : ''})`).join('; ');
-      }
-
-      if (document.getElementById('lbl-turngewand-klasse')) {
-        document.getElementById('lbl-turngewand-klasse').innerText = TG_CLASSES[CURRENT_TG_CLASS];
-      }
-      if (document.getElementById('lbl-turngewand-notiz')) {
-        document.getElementById('lbl-turngewand-notiz').innerText = summaryText;
-      }
-      CURRENT_LESSON.meta.turngewandKlasse = TG_CLASSES[CURRENT_TG_CLASS];
-      CURRENT_LESSON.meta.turngewandNotiz = summaryText;
-
-      const shortNames = todaysEntries.map(e => e.name).join(', ') || 'Keine Vermerke';
-      ['tbody-warmup', 'tbody-main1', 'tbody-main2', 'tbody-cool'].forEach(id => {
-        if (!CURRENT_LESSON.turngewand) CURRENT_LESSON.turngewand = {};
-        CURRENT_LESSON.turngewand[id] = shortNames;
-        const cell = document.querySelector(`#${id} .col-turngewand`);
-        if (cell) cell.innerText = shortNames;
-      });
-
-      triggerAutoSave();
-      showToast('Vermerke ins Stundenbild \u00FCbertragen!');
-      switchTab('editor');
-    }
-
-    // --- PWA INSTALLATION PROMPT ---
+        // --- PWA INSTALLATION PROMPT ---
     window.deferredPwaPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -14047,12 +13428,6 @@
         console.warn('Konnte sc_current_lesson nicht laden', e);
       }
 
-      // 3. Datum fuer Turngewand initialisieren
-      const dateInput = document.getElementById('tg-input-date');
-      if (dateInput && !dateInput.value) {
-        dateInput.value = new Date().toISOString().slice(0, 10);
-      }
-
       // 4. Erkennung ob Datei in SharePoint/Teams-Iframe laeuft
       try {
         if (window.self !== window.top) {
@@ -14066,13 +13441,13 @@
       // 5. Views rendern
       loadFavorites();
       initShuffledDatabase();
-      populateSubcatDropdown('all');
+      populateDynDirectionSelect();
+      renderAreaList();
       renderCurrentLessonToUI();
       renderDatabase(true);
       renderSavedLessonsList();
       generateTournamentPlan();
       calcKlugFit();
-      renderTurngewandView();
 
       // 6. Live-Autosave Listener auf editierbare Bereiche setzen
       const printArea = document.getElementById('printable-area');
@@ -14101,50 +13476,5 @@
     window.addEventListener('load', removeBrandingBars);
     setInterval(removeBrandingBars, 250);
   </script>
-  <!-- Modal: WebUntis Namenslisten-Import -->
-  <div id="webuntis-modal" class="modal-overlay" style="display: none;">
-    <div class="modal-card" style="max-width: 520px; width: 94%; padding: 1.25rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
-        <h3 style="margin: 0; font-size: 1.15rem; color: #002B49; display: flex; align-items: center; gap: 8px;">
-          <svg style="width: 22px; height: 22px; color: #0284c7;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-          <span>WebUntis-Klassenliste importieren</span>
-        </h3>
-        <button class="btn btn-outline btn-sm" onclick="closeWebUntisModal()" style="border:none; font-size: 1.3rem; padding: 2px 8px; cursor: pointer;">&times;</button>
-      </div>
-
-      <div style="margin-bottom: 0.75rem;">
-        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Klasse w&auml;hlen:</label>
-        <select id="wu-class-select" onchange="onWebUntisClassChange()" class="form-control" style="font-weight: 600; color: #002B49; width: 100%;">
-          <option value="3ce_3de">3ce / 3de (Knaben)</option>
-          <option value="4B">4B (Knaben)</option>
-          <option value="1A">1A (Knaben)</option>
-          <option value="2C">2C (Knaben)</option>
-        </select>
-      </div>
-
-      <label style="display: flex; align-items: flex-start; gap: 10px; margin: 0.75rem 0; font-size: 0.85rem; font-weight: 600; color: #0369a1; background: #f0f9ff; padding: 10px 12px; border-radius: 8px; border: 1px solid #bae6fd; cursor: pointer;">
-        <input type="checkbox" id="wu-filter-male" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: #0284c7; flex-shrink: 0;">
-        <span>
-          <strong>Nur m&auml;nnliche Sch&uuml;ler &uuml;bernehmen (Knabengruppe)</strong><br>
-          <span style="font-weight: normal; font-size: 0.78rem; color: #475569;">Filtert Sch&uuml;lerinnen ('w', 'weiblich' &amp; Vornamen), Nummern, Religionen &amp; Beistriche automatisch heraus.</span>
-        </span>
-      </label>
-
-      <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.5rem; line-height: 1.35;">
-        Kopiere die Tabelle einfach aus WebUntis oder Excel und f&uuml;ge sie hier ein:
-      </div>
-      <textarea id="wu-import-textarea" class="form-control" rows="8" placeholder="WebUntis-Tabelle oder Namen hier einf&uuml;gen...&#10;Beispiel:&#10;1  AGOPIAN-MAZBANIAN Daron  armen.-apostol.  m&#10;2  GREINIX Lea  r&ouml;m.-kath.  w (wird automatisch gefiltert!)&#10;3  KRISTAN Aaron  r&ouml;m.-kath.  m" style="font-family: monospace; font-size: 0.85rem; width: 100%;"></textarea>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; flex-wrap: wrap; gap: 8px;">
-        <button class="btn btn-outline btn-sm" onclick="clearCurrentClassRoster()" style="color: #dc2626;">Liste leeren</button>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn btn-outline btn-sm" onclick="closeWebUntisModal()">Abbrechen</button>
-          <button class="btn btn-primary btn-sm" onclick="saveWebUntisRoster()">Klassenliste speichern</button>
-        </div>
-      </div>
-    </div>
-  </div>
-    </div>
-  </div>
 </body>
 </html>
