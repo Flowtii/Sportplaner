@@ -2458,6 +2458,43 @@
       #toast { display: none !important; }
     }
 
+  
+    /* =====================================================================
+       V13: CRISP SQUARE EMBLEM LOGO (DESKTOP & SMARTPHONE)
+       ===================================================================== */
+    .brand-logo-card {
+      width: 36px !important;
+      height: 36px !important;
+      padding: 4px !important;
+      border-radius: 10px !important;
+      background: #ffffff !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+    .brand-logo-img {
+      width: 28px !important;
+      height: 28px !important;
+      max-width: 28px !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+    @media (max-width: 900px) {
+      .brand-logo-card {
+        width: 34px !important;
+        height: 34px !important;
+        padding: 3px !important;
+        border-radius: 9px !important;
+      }
+      .brand-logo-img {
+        width: 26px !important;
+        height: 26px !important;
+        max-width: 26px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2477,7 +2514,7 @@
   <header>
     <div class="brand">
       <div class="brand-logo-card">
-        <img src="sacre_coeur_gym_logo.png" alt="Gymnasium Sacre Coeur Wien" class="brand-logo-img" onerror="this.onerror=null; this.src='sacre_coeur_logo.png';">
+        <img src="sacre_coeur_herz.png" alt="Sacre Coeur Wien" class="brand-logo-img" onerror="this.onerror=null; this.src='sacre_coeur_logo.png';">
       </div>
       <div class="brand-text">
         <h1>SportPlaner</h1>
@@ -3287,10 +3324,10 @@
         <h3 style="font-size: 1.08rem; color: #0f172a; margin: 0;">&Uuml;bung zur Stunde hinzuf&uuml;gen</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="closeExerciseModal()">&times;</button>
       </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 0.85rem;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 0.5rem;">
         <div class="form-group">
           <label for="modal-phase-target">Phase</label>
-          <select id="modal-phase-target" class="form-control">
+          <select id="modal-phase-target" class="form-control" onchange="renderExerciseModalList()">
             <option value="warmup">Warm-up</option>
             <option value="main1" selected>Hauptteil Technik</option>
             <option value="main2">Hauptteil Spiel</option>
@@ -3301,6 +3338,12 @@
           <label for="modal-ex-search">Suche</label>
           <input type="text" id="modal-ex-search" class="form-control" placeholder="Begriff eingeben..." oninput="renderExerciseModalList()">
         </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 0.6rem; flex-wrap: wrap;">
+        <span id="modal-ex-count" style="font-size: 0.78rem; color: #64748b; font-weight: 500;"></span>
+        <label style="font-size: 0.78rem; color: #475569; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;">
+          <input type="checkbox" id="modal-show-all-phases" onchange="renderExerciseModalList()"> Alle Phasen zeigen
+        </label>
       </div>
       <div style="flex: 1; overflow-y: auto; border-top: 1px solid #f1f5f9;" id="modal-exercise-list"></div>
     </div>
@@ -11862,11 +11905,27 @@
     /* =====================================================================
        3. NAVIGATION & TAB MANAGEMENT
        ===================================================================== */
-        function switchTab(tabId) {
+        let currentTabId = 'database';
+    let _lastBackPressTime = 0;
+
+    function pushAppState(stateObj) {
+      try {
+        history.pushState(stateObj, '', window.location.pathname + window.location.search);
+      } catch (e) {}
+    }
+
+    function switchTab(tabId, fromPopState = false) {
       if (tabId === 'generator') tabId = 'editor';
       let toolsSubtab = null;
       if (tabId === 'tests') { tabId = 'tools'; toolsSubtab = 'tests'; }
       if (tabId === 'cloud') { tabId = 'tools'; toolsSubtab = 'saved'; }
+
+      const prevTab = currentTabId;
+      currentTabId = tabId;
+
+      if (!fromPopState && tabId !== prevTab) {
+        pushAppState({ tab: tabId, areaView: false });
+      }
 
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
@@ -12426,7 +12485,10 @@
       container.innerHTML = html;
     }
 
-    function selectArea(areaId) {
+    function selectArea(areaId, fromPopState = false) {
+      const layout = document.getElementById('ideas-layout');
+      const wasShowingResults = layout ? layout.classList.contains('mobile-showing-results') : false;
+
       currentAreaId = areaId || 'all';
       currentPhaseFilter = 'all';
       updatePhasePillsUI();
@@ -12436,14 +12498,16 @@
       renderAreaList();
       renderDatabase(true);
 
-      const layout = document.getElementById('ideas-layout');
       if (layout) layout.classList.add('mobile-showing-results');
+      if (!fromPopState && window.innerWidth <= 900 && !wasShowingResults) {
+        pushAppState({ tab: 'database', areaView: true, areaId: currentAreaId });
+      }
       if (window.innerWidth <= 900) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
-    function showMobileAreaList() {
+    function showMobileAreaList(fromPopState = false) {
       const layout = document.getElementById('ideas-layout');
       if (layout) layout.classList.remove('mobile-showing-results');
       const s = document.getElementById('db-search-input');
@@ -12595,12 +12659,17 @@
 
       if (filtered.length === 0) {
         container.classList.remove('table-mode');
-        const msg = currentAreaId === 'favorites'
-          ? 'Deine Merkliste ist noch leer. Tippe bei einem Spiel auf das Herz, um es hier zu speichern.'
-          : 'Keine Übungen mit dieser Auswahl gefunden.';
+        let msg = 'Keine Übungen mit dieser Auswahl gefunden.';
+        let btnHtml = `<button type="button" class="btn btn-outline btn-sm" onclick="resetDbFilter()">Alle Übungen anzeigen</button>`;
+        if (currentAreaId === 'favorites' && currentPhaseFilter === 'all') {
+          msg = 'Deine Merkliste ist noch leer. Tippe bei einem Spiel auf das Herz, um es hier zu speichern.';
+        } else if (currentPhaseFilter !== 'all') {
+          msg = `Keine ${PHASE_DISPLAY_NAMES[currentPhaseFilter] || currentPhaseFilter}-Übungen in diesem Bereich.`;
+          btnHtml = `<button type="button" class="btn btn-outline btn-sm" onclick="setPhaseFilter('all')">Alle Phasen in diesem Bereich zeigen</button>`;
+        }
         container.innerHTML = `<div style="grid-column:1/-1; padding:2.2rem 1rem; text-align:center; color:#64748b; background:#fff; border-radius:12px; border:1px dashed #cbd5e1;">
           <div style="margin-bottom:10px;">${msg}</div>
-          <button type="button" class="btn btn-outline btn-sm" onclick="resetDbFilter()">Alle Übungen anzeigen</button>
+          ${btnHtml}
         </div>`;
         return;
       }
@@ -12713,37 +12782,60 @@
       const modal = document.getElementById('exercise-modal');
       const sel = document.getElementById('modal-phase-target');
       const search = document.getElementById('modal-ex-search');
+      const showAllChk = document.getElementById('modal-show-all-phases');
       if (targetPhase && sel) sel.value = targetPhase;
+      if (showAllChk) showAllChk.checked = false;
       if (search) search.value = '';
       if (modal) modal.style.display = 'flex';
+      pushAppState({ modal: 'exercise-modal', tab: currentTabId });
       renderExerciseModalList();
     }
 
     function renderExerciseModalList() {
       const list = document.getElementById('modal-exercise-list');
       const searchEl = document.getElementById('modal-ex-search');
+      const phaseEl = document.getElementById('modal-phase-target');
+      const showAllChk = document.getElementById('modal-show-all-phases');
+      const countEl = document.getElementById('modal-ex-count');
       if (!list) return;
+
+      const selectedPhase = phaseEl ? phaseEl.value : 'main1';
+      const showAllPhases = showAllChk ? showAllChk.checked : false;
       const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
       const pool = DB_SHUFFLED_ORDER.length ? DB_SHUFFLED_ORDER : EXERCISE_DATABASE;
-      const matches = pool.filter(ex => {
+
+      const allMatches = pool.filter(ex => {
+        if (!showAllPhases && ex.phase !== selectedPhase) return false;
         if (!q) return true;
         return `${ex.title || ''} ${ex.material || ''} ${ex.desc || ''} ${CAT_DISPLAY_NAMES[ex.category] || ''} ${ex.subcat || ''}`.toLowerCase().includes(q);
-      }).slice(0, 40);
+      });
+
+      if (countEl) {
+        countEl.textContent = showAllPhases
+          ? `${allMatches.length} Übungen (alle Phasen)`
+          : `${allMatches.length} Übungen für ${PHASE_DISPLAY_NAMES[selectedPhase] || selectedPhase}`;
+      }
+
+      const matches = allMatches.slice(0, 60);
+      list.scrollTop = 0;
 
       if (matches.length === 0) {
-        list.innerHTML = '<div style="padding:1.5rem; text-align:center; color:#64748b;">Keine Treffer</div>';
+        list.innerHTML = '<div style="padding:1.5rem; text-align:center; color:#64748b;">Keine Treffer in dieser Phase</div>';
         return;
       }
 
-      list.innerHTML = matches.map(ex => `
+      list.innerHTML = matches.map(ex => {
+        const phaseMeta = showAllPhases ? ` &bull; ${PHASE_DISPLAY_NAMES[ex.phase] || ex.phase}` : '';
+        return `
         <div style="padding:10px 4px; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div style="min-width:0;">
             <div style="font-weight:600; color:#0f172a; font-size:0.9rem;">${ex.title}</div>
-            <div style="font-size:0.76rem; color:#64748b;">${CAT_DISPLAY_NAMES[ex.category] || ex.category} &bull; ${ex.material || 'Ohne'}</div>
+            <div style="font-size:0.76rem; color:#64748b;">${CAT_DISPLAY_NAMES[ex.category] || ex.category}${phaseMeta} &bull; ${ex.material || 'Ohne'}</div>
           </div>
           <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;" onclick="applyModalExercise('${ex.id}')">Einfügen</button>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function closeExerciseModal() {
@@ -13130,7 +13222,10 @@
     // --- MODAL CONTROLS ---
     function openModal(id) {
       const el = document.getElementById(id);
-      if (el) el.classList.add('active');
+      if (el) {
+        el.classList.add('active');
+        pushAppState({ modal: id, tab: currentTabId });
+      }
     }
 
     function closeModal(id) {
@@ -13448,6 +13543,43 @@
       renderSavedLessonsList();
       generateTournamentPlan();
       calcKlugFit();
+
+      // History API: Zurück-Wischen am Smartphone bleibt sauber innerhalb der App
+      try {
+        history.replaceState({ appRoot: true, tab: 'database', areaView: false }, '', window.location.pathname + window.location.search);
+        history.pushState({ tab: 'database', areaView: false }, '', window.location.pathname + window.location.search);
+      } catch (e) {}
+
+      window.addEventListener('popstate', (e) => {
+        const exModal = document.getElementById('exercise-modal');
+        if (exModal && exModal.style.display !== 'none') {
+          closeExerciseModal();
+          return;
+        }
+        const openAppModals = document.querySelectorAll('.app-modal.active');
+        if (openAppModals.length > 0) {
+          openAppModals.forEach(m => m.classList.remove('active'));
+          return;
+        }
+        const layout = document.getElementById('ideas-layout');
+        if (currentTabId === 'database' && layout && layout.classList.contains('mobile-showing-results')) {
+          showMobileAreaList(true);
+          return;
+        }
+        if (currentTabId !== 'database') {
+          switchTab('database', true);
+          return;
+        }
+        if (e.state && e.state.appRoot) {
+          const now = Date.now();
+          if (now - _lastBackPressTime < 2200) {
+            return;
+          }
+          _lastBackPressTime = now;
+          pushAppState({ tab: 'database', areaView: false });
+          showToast('Nochmals zurück zum Beenden');
+        }
+      });
 
       // 6. Live-Autosave Listener auf editierbare Bereiche setzen
       const printArea = document.getElementById('printable-area');
