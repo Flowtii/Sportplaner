@@ -2495,6 +2495,93 @@
       }
     }
 
+  
+    /* =====================================================================
+       V14: KURATIERTE QUALITÄTSSTUNDEN (SCHLICHT & SOFORT STARTKLAR)
+       ===================================================================== */
+    .quality-lessons-box {
+      margin-bottom: 1.15rem;
+    }
+    .ql-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0284c7;
+      margin-bottom: 0.55rem;
+    }
+    .ql-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.85rem;
+    }
+    .ql-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #0284c7;
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .ql-card:hover {
+      border-color: #94a3b8;
+      border-left-color: #0284c7;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+    }
+    .ql-card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .ql-card-sub {
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.35;
+      margin-bottom: 0.55rem;
+    }
+    .ql-phase-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.78rem;
+      color: #334155;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 0.5rem;
+    }
+    .ql-phase-list li strong {
+      color: #64748b;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .ql-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 0.45rem;
+      border-top: 1px solid #f1f5f9;
+    }
+    .ql-meta {
+      font-size: 0.74rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+    @media (max-width: 900px) {
+      .ql-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2572,7 +2659,7 @@
               <button type="button" class="btn btn-outline btn-sm mobile-back-btn" onclick="showMobileAreaList()">&larr; Bereiche</button>
               <div class="ideas-active-heading">
                 <h2 id="active-area-title">Alle &Uuml;bungen</h2>
-                <span class="ideas-count-txt"><span id="db-count-badge">0</span> &Uuml;bungen</span>
+                <span class="ideas-count-txt"><span id="db-count-badge">0</span> Eintr&auml;ge</span>
               </div>
             </div>
             <div class="ideas-header-actions">
@@ -2603,6 +2690,9 @@
 
           <!-- Schließbare Zufallsvorschlag-Karte -->
           <div id="random-spotlight" class="random-spotlight no-print"></div>
+
+          <!-- Passende fertige Qualitätsstunden -->
+          <div id="quality-lessons-box" class="quality-lessons-box no-print" style="display:none;"></div>
 
           <!-- Ergebnisse -->
           <div class="db-results-grid" id="db-results-container"></div>
@@ -2654,6 +2744,9 @@
             <button type="button" class="btn btn-accent" onclick="generateDynamicLesson()">
               <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
               <span>Neue Stunde w&uuml;rfeln</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-load-ql" onclick="loadQualityLessonForDirection()" title="Kuratierte fertige Stunde zur gewählten Richtung laden">
+              <span>Fertige Stunde</span>
             </button>
             <button type="button" class="btn btn-outline btn-sm" onclick="openExerciseModal('main1')">
               <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -11799,6 +11892,2300 @@
         ref: "Instagram Trend / @coachmartin_performance",
         tags: ["insta_hit", "baelle", "null_material", "neu_1klasse", "schwellen"]
       }
+,
+      {
+        id: "hq_hb1_w",
+        title: "Handball-Chaos: Zonen-Parteiball mit 3 Bällen",
+        category: "ball",
+        subcat: "handball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Blick vom Ball lösen, Anspielbereitschaft und Orientierung",
+        desc: "Zwei Teams spielen im gesamten Saal Parteiball mit 3 Soft-/Handbällen gleichzeitig. Nach 5 sicheren Pässen auf einen Ball gibt es einen Punkt; Prellen ist verboten, max. 3 Schritte erlaubt.",
+        material: "3 Handbälle oder Softbälle, Leibchen für 1 Team",
+        org: "2 Teams im gesamten Saal",
+        cues: "Hände zum Fangdreieck formen, nach dem Pass sofort wieder freilaufen.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "kooperation", "schwellen"]
+      },
+      {
+        id: "hq_hb1_m1",
+        title: "Handball-Werkstatt: Kreuzen, 3-Schritt & Zielwurf",
+        category: "ball",
+        subcat: "handball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Technik des Schlagwurfs nach 3-Schritt-Anlauf sauber automatisieren",
+        desc: "An 3 parallelen Bahnen: 1) Prellslalom + 3 Schritte + Wurf ins Hütchen-Eck; 2) Zweier-Pass-Rhythmus mit Stoßen auf die Lücke + Abschluss; 3) Schnelle Ballannahme aus der Drehung mit Zielwurf auf Kastendeckel-Ziele.",
+        material: "8 Handbälle, 12 Hütchen, 2 Kastenteile/Markierungen",
+        org: "3 Kleingruppen rotierend (je 4 Min.)",
+        cues: "Linker Fuß vorn beim Rechtshänder, Wurfarm hoch über Schulter, Hüfte dreht mit.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_hb1_m2",
+        title: "Handball 4v4: Torzonen-Match mit Bonus-Tor",
+        category: "ball",
+        subcat: "handball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Umschaltspiel und Abschlussmut im Kleinfeld fördern",
+        desc: "Auf zwei Querfeldern spielen 4v4 auf je zwei schmale Kastentor- oder Minitore (oder 1 Tor + Torraumlinie). Ein Tor zählt doppelt, wenn vorher alle Feldspieler einmal den Ball berührt haben.",
+        material: "2–4 Handbälle, Leibchen, 4 Minitore oder Kästen",
+        org: "2 Querfelder (4v4, schneller Wechsel)",
+        cues: "Schnell nach vorne umschalten, breites Feld nutzen, Fairness ohne Klammern.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_hb1_c",
+        title: "Handball-Ausklang: Schulter-Mobilität & 7-Meter-Zielwurf",
+        category: "ball",
+        subcat: "handball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Puls senken, Wurfarm entspannen und präzise abschließen",
+        desc: "Jeder Schüler erhält 2 ruhige Zielwürfe auf eine kleine Bodenmatte/Kegelkette (Präzision statt Härte). Anschließend kurzes Dehnen der Brust-, Schulter- und Unterarmmuskulatur im Kreis.",
+        material: "4 Handbälle, 2 Zielmarkierungen",
+        org: "Klassenverband im Kreis",
+        cues: "Wurfhand sauber nachführen, ruhig ausatmen bei der Dehnung.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_hb2_w",
+        title: "Handball: Steigender 3er-Sprung-Pass-Parcours",
+        category: "ball",
+        subcat: "handball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "oberstufe",
+        goal: "Sprunggelenke, Schultergürtel und Passgenauigkeit aktivieren",
+        desc: "In Dreiergruppen über die Hallenlänge: Laufen mit lockerem Passwechsel, bei jedem dritten Pass ein bewusster einbeiniger Kniehub-Sprung mit Ball in der Luft. Nach 3 Min. Abschluss als Wurftäuschung.",
+        material: "1 Handball pro 3er-Gruppe",
+        org: "3er-Gruppen längs durch den Saal",
+        cues: "Saubere Landung auf dem Absprungbein, Knie leicht beugen, Blick hoch.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_hb2_m1",
+        title: "Sprungwurf-Stationen: Vom Kastenblock zum Torwurf",
+        category: "ball",
+        subcat: "handball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "oberstufe",
+        goal: "Höhengewinn und Timing im Sprungwurf verbessern",
+        desc: "Station A: Absprung von kleiner Turnbank/Flachkasten über passiven Block (Schwimmnudel/Turnmatte). Station B: 3-Schritt-Anlauf aus dem Rückraum mit Zielband im Tor. Station C: Schneller Gegenstoßpass aus dem Torwart-Abwurf.",
+        material: "8 Handbälle, 2 Turnbänke, 2 Schwimmnudeln, Markierband",
+        org: "3 Gruppen im Wechsel (je 4–5 Min.)",
+        cues: "Sprung nach oben (nicht nur nach vorn), erst am höchsten Punkt werfen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_hb2_m2",
+        title: "Handball: Tempospiel 3v2 mit Rücklauf-Verteidiger",
+        category: "ball",
+        subcat: "handball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "oberstufe",
+        goal: "Überzahl blitzschnell erkennen und sauber ausspielen",
+        desc: "3 Angreifer starten ab der Mittellinie gegen 2 Verteidiger; ein dritter Verteidiger berührt kurz die Grundlinie und sprintet nach. So entsteht realer Zeitdruck wie im Match-Konter. Danach fließender Rollenwechsel.",
+        material: "4 Handbälle, Leibchen",
+        org: "Ganzfeld, zwei Startreihen",
+        cues: "Auf den freien Nebenspieler achten, früh abschließen bevor der 3. Verteidiger da ist.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_hb2_c",
+        title: "Handball: Cool-Down-Passkreis & Reflexion",
+        category: "ball",
+        subcat: "handball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "oberstufe",
+        goal: "Atemfrequenz normalisieren und Kernpunkte sichern",
+        desc: "Ruhiges Gehen im Kreis mit beidhändigem lockeren Zuspiel (zuerst links, dann rechts). Kurzrunde: Was hat den Unterschied beim Sprungwurf gemacht (Anlauf, Höhe, Blick)?",
+        material: "2 Handbälle",
+        org: "Kreisaufstellung",
+        cues: "Ruhig atmen, Schulterblätter tief halten.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "kooperation"]
+      },
+      {
+        id: "hq_fb1_w",
+        title: "Fußball: Hütchen-Dribbling mit Richtungswechsel-Kommandos",
+        category: "ball",
+        subcat: "fussball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Enge Ballführung mit beiden Füßen und Kopf oben",
+        desc: "Jeder mit Ball im markierten Feld (falls weniger Bälle: Staffelsystem zu zweit). Auf Zuruf/Farbe: Sohlenzug, Innenseiten-Cut, Übersteiger oder kurzer Sprint durch ein freies Hütchentor (1 Punkt).",
+        material: "10–22 Hallenfußbälle, 16 Hütchen",
+        org: "Alle im freien Feld",
+        cues: "Kleine, schnelle Kontakte; Blick nicht dauernd am Ball, Zusammenstöße vermeiden.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_fb1_m1",
+        title: "Fußball: Rondo 4v1 & Pass-Dreieck mit Seitenwechsel",
+        category: "ball",
+        subcat: "fussball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Offene Körperstellung, erster Kontakt und Direktpassspiel",
+        desc: "Auf 4 kleinen Quadraten (6x6 m): 4v1 bzw. 4v2 mit max. 2 Kontakten. Nach 6 Pässen Wechsel des Jägers. Steigerung: Nach jedem Pass muss der Spieler an eine freie Quadratseite nachrücken.",
+        material: "4–6 Hallenfußbälle, 16 Markierteller, Leibchen",
+        org: "Kleingruppen zu 5–6",
+        cues: "Mit der Innenseite sauber auf den vorderen Fuß passen, sofort anspielbar bewegen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_fb1_m2",
+        title: "Fußball: Funino-Turnier (3v3 auf 4 Minitore)",
+        category: "ball",
+        subcat: "fussball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Breites Spiel, Verlagerung und Torchancen selbst herausspielen",
+        desc: "2–3 parallele Felder, je 4 Hütchentore (2 pro Grundlinie, außen). Tore zählen nur aus der 4-m-Schusszone! Nach jedem Tor muss das gesamte Team kurz in die eigene Hälfte zurück. Runden à 3 Min. im Champions-League-Modus (Auf-/Absteigen).",
+        material: "16 Hütchen/Minitore, Leibchen, 3 Bälle",
+        org: "3er-Teams (ggf. 1 Auswechselspieler)",
+        cues: "Wenn eine Seite zu ist, schnell auf das gegenüberliegende Tor verlagern.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_fb1_c",
+        title: "Fußball: Lattenschießen light & Beindehnung",
+        category: "ball",
+        subcat: "fussball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Lockerer Abschluss und gezielte Dehnung von Oberschenkel und Wade",
+        desc: "Paarweises ruhiges Passen über 6 m mit bewusster Ballannahme auf die Sohle (je 1 Min.), danach gemeinsames Dehnen von vorderem/hinterem Oberschenkel, Adduktoren und Waden.",
+        material: "6–10 Hallenfußbälle",
+        org: "Paare, dann Halbkreis",
+        cues: "Knie bleiben locker, gleichmäßig atmen, kein Wippen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_fb2_w",
+        title: "Futsal-Aufwärmen: Sohlenpass & 1v1-Linienstopp",
+        category: "ball",
+        subcat: "fussball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Typische Futsal-Ballkontrolle (Sohle) aufwärmen",
+        desc: "Paare passen sich den sprungreduzierten Futsal-Ball über 5 m ausschließlich mit der Innenseite zu und stoppen ihn konsequent mit der Sohle. Danach kurzes 1v1: Wer stoppt den Ball zuerst auf der Linie des Partners?",
+        material: "1 Futsalball/Softball pro Paar",
+        org: "Paare nebeneinander über Hallenbreite",
+        cues: "Sprungreduzierten Ball sauber mit dem Ballen abbremsen, tiefer Schwerpunkt.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_fb2_m1",
+        title: "Fußball-Biathlon: Laufrunde + Zielschuss auf 3 Ziele",
+        category: "ball",
+        subcat: "fussball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Konzentrierter Innenseitenschuss trotz erhöhtem Puls",
+        desc: "4er-Teams starten als Staffel: 1 Hallenrunde laufen (oder Slalomdribbeln), danach 3 Schüsse aus 8–10 m auf aufgestellte Hütchen/Kästen/Reifen. Für jeden Fehlschuss folgt eine kurze Strafrunde (Linien-Pendel). Wer wirft/schießt zuerst alle Ziele um?",
+        material: "8 Bälle, 12 Zielhütchen/Kegel, 8 Markierteller",
+        org: "4–5 Teams in parallelen Bahnen",
+        cues: "Vor dem Schuss 1x ruhig ausatmen, Standbein neben den Ball, Ziel fixieren.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle", "huetchen_reifen", "high_intensity"]
+      },
+      {
+        id: "hq_fb2_m2",
+        title: "Futsal 4v4: Schneller Wechsel & Ecken-Bonus",
+        category: "ball",
+        subcat: "fussball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Schnelles Kurzpassspiel und faire Hallenregeln erleben",
+        desc: "Gespielt wird auf zwei kleine Handball- oder Kastentore ohne hohen Schuss (Kniehöhe max. für Sicherheit). Bei Ball im Aus: Einkick mit 4-Sekunden-Regel. Nach jedem Tor wechselt ein Verteidiger als Frischspieler rein.",
+        material: "2 Futsalbälle, Leibchen, 2–4 Tore",
+        org: "Turniermodus (4 Min./Match)",
+        cues: "Ball flach halten, kein Grätschen, sofort wieder anbieten nach dem Pass.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_fb2_c",
+        title: "Futsal: Treffpunkt-Challenge & Puls-Check",
+        category: "ball",
+        subcat: "fussball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Körperwahrnehmung und ruhiges Runterfahren",
+        desc: "Vom Strafraum aus versuchen alle gleichzeitig (in Wellen), den Ball möglichst nahe an die Mittellinie zu rollen (wie Curling). Danach 15 Sek. Puls fühlen und kurzes Lockern der Beine.",
+        material: "1 Ball pro 2–3 Schüler",
+        org: "Wellenaufstellung an der Grundlinie",
+        cues: "Gefühl im Fuß dosieren, ruhig tief durch die Nase einatmen.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_bb1_w",
+        title: "Basketball: Klauen-Dribbling im schrumpfenden Raum",
+        category: "ball",
+        subcat: "basketball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Kopf hoch beim Dribbling und Ballabschirmung mit der freien Hand",
+        desc: "Alle dribbeln im Feld. Ziel: Den eigenen Ball behalten und gleichzeitig Bälle der anderen kontrolliert wegtippen. Wer seinen Ball verliert, macht 5 Ball-Taps um die Hüfte und ist sofort wieder im Spiel. Nach je 2 Min. wird das Feld kleiner.",
+        material: "1 Basketball pro Schüler (oder 2 Gruppen im Wechsel)",
+        org: "Ganzfeld/Halbfeld frei",
+        cues: "Ball auf Hüfthöhe eng am Körper, starke Schutzhand, niemals den Gegner wegschubsen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_bb1_m1",
+        title: "Basketball: Give-and-Go + Korbleger-Werkstatt",
+        category: "ball",
+        subcat: "basketball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Freilaufen nach dem Pass (Cut) und sicheren Korbleger verknüpfen",
+        desc: "An beiden Körben parallel: Spieler A passt vom Flügel zu B im High-Post, startet sofort explosiv Richtung Korb (Give-and-Go), erhält den Bodenpass zurück und schließt mit rechtem/linkem Korbleger ab. Rotation: A holt Rebound, B wechselt die Seite.",
+        material: "6–8 Basketbälle, 4 Hütchen",
+        org: "2 Gruppen an beiden Körben",
+        cues: "Erst Tempo anziehen nach dem Pass, Ball sicher ans obere rechte/linke Brettviereck legen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_bb1_m2",
+        title: "Basketball: Streetball 3x3 Turnier (12-Sekunden-Fluss)",
+        category: "ball",
+        subcat: "basketball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Schnelle Angriffe, Spacing und faire Selbstschiedsrichter-Kultur",
+        desc: "3v3 auf beide Quer-/Hauptkörbe: Nach Ballgewinn kurz hinter die 3er-Linie rausdribbeln („Check“). 1 Punkt normal, 2 Punkte hinter der Linie. Ohne Schiedsrichter: Fouls werden fair selbst angesagt. Kurze Runden à 4 Min.",
+        material: "2–4 Basketbälle, Leibchen",
+        org: "3er-Teams auf allen verfügbaren Körben",
+        cues: "Feld breit halten (nicht alle zum Ball!), offene Mitspieler suchen.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_bb1_c",
+        title: "Basketball: Around-the-World-Freiwurf & Lockern",
+        category: "ball",
+        subcat: "basketball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Fokussierte Wurftechnik bei sinkendem Puls",
+        desc: "An jedem Korb 3er-Teams: Ruhiger Positionswurf von 3 nahen Marken. Danach kurzes Lockern von Handgelenken, Schultern und Waden.",
+        material: "4 Basketbälle",
+        org: "Kleingruppen an den Körben",
+        cues: "Ellenbogen unter dem Ball, Handgelenk sanft abklappen („Keksdose greifen“).",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_vb1_w",
+        title: "Volleyball-Einstieg: Ballon- & Soft-Volley-Reaktion",
+        category: "ball",
+        subcat: "volleyball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "unterstufe",
+        goal: "Angstfreies Berühren und frühe Ballerwartung",
+        desc: "Paarweise zuerst mit Luftballon oder sehr leichtem Soft-Volleyball: Ball hochspielen, zwischendurch Boden berühren/einmal klatschen/drehen, bevor der Partner fängt oder zurückspielt. Nach 4 Min. Wechsel auf sauberes Pritschen.",
+        material: "Luftballons oder Soft-Volleybälle (1 pro Paar)",
+        org: "Paare frei im Saal",
+        cues: "Hände als Körbchen über der Stirn, früh unter den Ball bewegen.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "neu_1klasse"]
+      },
+      {
+        id: "hq_vb1_m1",
+        title: "Volleyball: Pritschen-Werkstatt über die Zauberschnur",
+        category: "ball",
+        subcat: "volleyball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "unterstufe",
+        goal: "Zielgenaues hohes Zuspiel über ein Netz erlernen",
+        desc: "Entlang einer langen Zauberschnur (ca. 1,80–2,00 m): 1) Anwerfen – selbst fangen über Kopf – sauber zum Partner pritschen; 2) Mit Zwischenkontakt fangen & sofort werfen; 3) Fließendes Pritschen im Dreieck mit Seitenwechsel.",
+        material: "Zauberschnur/Netz, 10–12 Soft-Volleybälle",
+        org: "Paare/Dreier beidseits des Netzes",
+        cues: "Knie leicht beugen, Ball wie eine Krone über der Stirn empfangen und nach oben strecken.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "neu_1klasse"]
+      },
+      {
+        id: "hq_vb1_m2",
+        title: "Volleyball: 2v2 „Lücken-Jäger“ (Catch & Push)",
+        category: "ball",
+        subcat: "volleyball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "unterstufe",
+        goal: "Taktisches Denken (Lücke erkennen) vor perfekter Technik",
+        desc: "Kleine Felder (ca. 4x4 m pro Seite): 2v2 über die Schnur. Der 1. Kontakt darf sauber über Kopf gefangen und hoch für den Partner geworfen werden; der 2./3. Kontakt wird als Pritschen (oder Wurf) in die freie Lücke des Gegners gespielt. Nach jedem Punkt Seiten- oder Partnerwechsel möglich.",
+        material: "Zauberschnur/Netze, 6 Soft-Volleybälle, Bodenmarken",
+        org: "2v2 auf 4–5 Kleinfeldern",
+        cues: "Freien Raum beobachten, kurz/lang variieren, laut „Ich!“ rufen.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "kooperation", "neu_1klasse"]
+      },
+      {
+        id: "hq_vb1_c",
+        title: "Volleyball: Rekord-Kooperation „100 Kontakte“",
+        category: "ball",
+        subcat: "volleyball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "unterstufe",
+        goal: "Gemeinsames Gelingen und ruhiger Ausklang",
+        desc: "In 4er-Kreisen versuchen alle, den Ball so oft wie möglich ohne Bodenkontakt mit Fangen/Pritschen oben zu halten. Kurzes Schulterkreisen und Ausschütteln der Finger.",
+        material: "5–6 Soft-Volleybälle",
+        org: "4er-Kreise",
+        cues: "Hohe Bogenbälle spielen, damit alle gut hinlaufen können.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "kooperation"]
+      },
+      {
+        id: "hq_vb2_w",
+        title: "Volleyball: Dynamisches Einspielen (3-er-Welle)",
+        category: "ball",
+        subcat: "volleyball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "oberstufe",
+        goal: "Unterarme, Schultern und Fußarbeit spielnah aufwärmen",
+        desc: "Dreiergruppen über 6–7 m: A spielt an B, B baggert hoch zu C, C pritscht überkopf zurück – alle wechseln dabei laufend die Position. Variation: Jede 2. Aktion ein kurzes Netz-Imitationssprung mit Blockhänden.",
+        material: "1 Volleyball pro 3er-Gruppe",
+        org: "3er-Gruppen quer im Saal",
+        cues: "Beim Baggern stabiles Brett (Arme gestreckt, Schultern nach vorn), Beine arbeiten.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_vb2_m1",
+        title: "Volleyball: Stationen-Block (Aufschlag + Annahme + Zuspiel)",
+        category: "ball",
+        subcat: "volleyball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "oberstufe",
+        goal: "Qualität von Aufschlag und erster Annahme verbessern",
+        desc: "Station 1: Aufschlag von unten/oben auf markierte Zielmatten im gegenüberliegenden Feld. Station 2: Baggern aus der Annahme in einen Zielreifen auf Position 2/3. Station 3: Zuspiel-Präzision (hoch auf Außen, flach auf Mitte).",
+        material: "10 Volleybälle, Netz, 4 Reifen/Zielmatten",
+        org: "3 Gruppen rotierend (je 4–5 Min.)",
+        cues: "Aufschlag: ruhiger gerader Anwurf, fester Kontaktpunkt mit flacher Hand.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_vb2_m2",
+        title: "Volleyball: 4v4 / 3v3 mit Doppelpunkt für 3 Kontakte",
+        category: "ball",
+        subcat: "volleyball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "oberstufe",
+        goal: "Bewussten 3-Kontakt-Aufbau im Match belohnen",
+        desc: "Auf 2–3 Feldern: Normale Zählweise, aber ein Punktgewinn nach sauberem 3-Kontakt-Aufbau (Annahme – Zuspiel – Angriff) zählt sofort 2 Punkte! Wer 2x hintereinander gewinnt, steigt ein Feld auf.",
+        material: "Netze, 3 Volleybälle",
+        org: "Kleinfeld 3v3 oder 4v4",
+        cues: "Früh kommunizieren („Hab ich!“), nach dem Angriff sofort sichern.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_vb2_c",
+        title: "Volleyball: Schulter- & Handgelenks-Stretch",
+        category: "ball",
+        subcat: "volleyball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "oberstufe",
+        goal: "Belastete Wurfschulter und Finger lockern",
+        desc: "Paarweises ruhiges Ausdehnen von Brust, Trizeps, Unterarmen und kurzes gemeinsames Ausschütteln. 1 Satz Blitz-Reflexion: Was lief bei den 3 Kontakten schon stark?",
+        material: "Ohne Material",
+        org: "Halbkreis",
+        cues: "Dehnung angenehm halten, ruhig ausatmen.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_hk1_w",
+        title: "Floorball: Slalom-Staffel & Torjäger-Reaktion",
+        category: "ball",
+        subcat: "hockey",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Stockhandling (Vor-/Rückhand) und Blickführung aktivieren",
+        desc: "Jeder mit Stock und Ball im Raum (bzw. 2er-Staffel): Freies Führen mit häufigem Wechsel zwischen Vor- und Rückhandseite. Auf Pfiff innerhalb von 3 Sek. mit dem Ball einen freien Reifen/Hütchen umkreisen.",
+        material: "Floorball-Schläger, 10–22 Lochbälle, 8 Reifen/Hütchen",
+        org: "Freies Feld",
+        cues: "Kelle bleibt maximal kniehoch (Sicherheit!), beide Hände locker am Schaft.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_hk1_m1",
+        title: "Floorball: Bandenpass & Torschuss aus der Drehung",
+        category: "ball",
+        subcat: "hockey",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Bande taktisch nutzen und gezielt flach schießen",
+        desc: "Paare spielen sich den Ball bewusst über die Hallenbande/Turnbank zu (1x Bande als Doppelpass). Danach 2. Bahn: Kurzer Pass vom Eck, sofortiger Flachschuss ins Tor (kein Ausholen über Kniehöhe!).",
+        material: "Schläger, Lochbälle, Turnbänke als Banden, 2 Minitore",
+        org: "2 parallele Stationen",
+        cues: "Blick vor dem Pass hoch, Ball beim Schuss sauber nach vorne schieben statt schlagen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_hk1_m2",
+        title: "Floorball: 4v4 Kaiserturnier mit fliegendem Wechsel",
+        category: "ball",
+        subcat: "hockey",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Hohe Laufintensität und schnelles Umschalten im Kleinfeld",
+        desc: "Auf zwei Querfeldern mit 4 Minitoren (oder umgedrehten Kastendeckeln): 4v4 ohne Torwart, flache Schüsse. Hoher Stock oder Stockschlag führt sofort zu Freischlag. Alle 3 Min. Feldwechsel nach Ergebnis.",
+        material: "Schläger, 2–4 Lochbälle, Leibchen, 4 Minitore",
+        org: "2 Querfelder (4v4)",
+        cues: "Stock immer am Boden/unter Kniehöhe, Raum vor dem eigenen Tor sichern.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_hk1_c",
+        title: "Floorball: Balance-Challenge auf der Kelle",
+        category: "ball",
+        subcat: "hockey",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Feingefühl, Konzentration und ruhiges Ausklingen",
+        desc: "Lochball auf der Schlägerkelle balancieren und ruhig durch den Saal gehen (Steigerung: Partner-Übergabe ohne Handkontakt). Kurzes gemeinsames Aufräumen der Schläger.",
+        material: "Schläger, Lochbälle",
+        org: "Freies Gehen im Saal",
+        cues: "Lockerer Griff, ruhige Atmung, geordneter Abbau.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_bm1_w",
+        title: "Badminton: Shuttle-Fang & Lauf-ABC mit Schläger",
+        category: "ball",
+        subcat: "badminton",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Hand-Auge-Koordination und Beinarbeit wecken",
+        desc: "Zuerst Shuttle auf dem Schläger hochhalten (Vorhand/Rückhand abwechselnd), dann Partner-Challenge: A wirft 3 Shuttles hoch, B sprintet zur Linie und fängt sie im Sprung/Ausfallschritt vor dem Boden.",
+        material: "1 Schläger & 1 Shuttle pro Schüler",
+        org: "Paare im freien Raum",
+        cues: "Ausfallschritt sauber über die Ferse abrollen, Knie nicht nach innen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_bm1_m1",
+        title: "Badminton: Clear- & Drop-Zielwerkstatt",
+        category: "ball",
+        subcat: "badminton",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Unterschied zwischen langem Clear und kurzem Drop sicher steuern",
+        desc: "Auf allen Feldern paarweise: 1) High-Clear in die hintere Reifen-/Matten-Zone (1 Punkt); 2) Kurzer Drop vors Netz in die vordere Zone (1 Punkt); 3) Wechsel: 1x lang, 1x kurz im Rhythmus.",
+        material: "Netze, Schläger, Shuttles, Zielmarkierungen",
+        org: "2er/4er pro Badmintonfeld",
+        cues: "Vorhandgriff („Händeschütteln“), hoher Treffpunkt vor dem Körper, Unterarm peitscht locker mit.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_bm1_m2",
+        title: "Badminton: Aufsteiger-Pyramide (3-Min.-Sprints)",
+        category: "ball",
+        subcat: "badminton",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Viele wechselnde Gegner auf Augenhöhe",
+        desc: "Halbfeld-Einzel (oder Doppel) auf Zeit (je 3 Min.). Wer bei Pfiff führt, rückt 1 Feld nach oben (Richtung „Olymp“), der andere 1 Feld nach unten. Bei Gleichstand entscheidet der nächste Ballwechsel.",
+        material: "Netze, Schläger, Shuttles, Stoppuhr",
+        org: "Alle Felder besetzt",
+        cues: "Nach jedem Schlag zurück in die Feldmitte („Base“).",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_bm1_c",
+        title: "Badminton: Shuttle-Zielwurf & Unterarm-Stretch",
+        category: "ball",
+        subcat: "badminton",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Präziser Abschluss und Entspannung der Schlaghand",
+        desc: "Vom Aufschlagfeld werfen alle gleichzeitig ihre Shuttles in eine umgedrehte Ballkiste in der Mitte. Danach kurzes Dehnen von Unterarm, Schulter und Oberschenkel.",
+        material: "Shuttles, 1 Ballkiste",
+        org: "Halbkreis",
+        cues: "Lockerer Schwung, ruhig durchatmen.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_ff1_w",
+        title: "Flag Football: Flaggenraub-Arena (0 Kontakt)",
+        category: "ball",
+        subcat: "flagfootball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Schnelle Hüftdrehungen, Richtungswechsel und Flaggenzieh-Technik",
+        desc: "Alle tragen Flaggen-/Parteibänder links und rechts am Gürtel. Ziel: Möglichst viele fremde Flaggen ziehen und gleichzeitig die eigenen schützen. Gezogene Flagge sofort zurückgeben, kurz 3 Kniebeugen, weiter geht’s.",
+        material: "2 Bändchen/Flaggen pro Schüler",
+        org: "Markiertes Rechteck",
+        cues: "Kein Schubsen, kein Klammern, Flagge nie festhalten oder um den Gürtel wickeln.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["huetchen_reifen", "high_intensity"]
+      },
+      {
+        id: "hq_ff1_m1",
+        title: "Flag Football: Spiralpass & 3 Basis-Passrouten",
+        category: "ball",
+        subcat: "flagfootball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Wurftechnik und Timing zwischen Quarterback und Receiver",
+        desc: "3er-Gruppen: 1 Quarterback, 1 Receiver, 1 Verteidiger (passiv -> aktiv). Geübt werden 3 klare Routen: Slant (diagonal kurz), Out (gerade + 90° außen), Go (tief geradeaus). Nach 3 Versuchen Rollenwechsel.",
+        material: "6–8 Footbälle (Schaum/Leder), 12 Hütchen",
+        org: "Dreiergruppen in parallelen Bahnen",
+        cues: "Football an der hinteren Schnürung greifen, über Schulter abwerfen; Fangen als „Diamant“ (Daumen/Zeigefinger).",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_ff1_m2",
+        title: "Flag Football: 5v5 Endzonen-Match",
+        category: "ball",
+        subcat: "flagfootball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Taktisches Zusammenwirken im Angriff und Raumdeckung",
+        desc: "2 Querfelder (Endzonen durch Linien/Hütchen): 4 Versuche (Downs) bis zur Mittellinie, weitere 4 bis in die Endzone. Ballträger ist gestoppt, sobald 1 Flagge gezogen wird (oder bei Berührung ohne Flaggen). Touchdown = 6 Punkte + Zusatzpass.",
+        material: "2 Footbälle, Leibchen, Flaggenbänder, Hütchen",
+        org: "5v5 (fließender Wechsel)",
+        cues: "Vor jedem Spielzug kurzer Huddle (5 Sek.) – jeder weiß seine Route!",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "kooperation"]
+      },
+      {
+        id: "hq_ff1_c",
+        title: "Flag Football: Zielpass in die Mülltonne & Stretch",
+        category: "ball",
+        subcat: "flagfootball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Ruhiger Abschluss und Dehnung der Wurfschulter",
+        desc: "Teams treten zu einem ruhigen Präzisions-Contest an: 3 Würfe pro Person in einen aufgestellten Korb/Mattenmarke. Danach Dehnen von Schulter, Brust und hinterem Oberschenkel.",
+        material: "4 Footbälle, 2 Zielreifen/Körbe",
+        org: "Zwei Reihen",
+        cues: "Ruhe reinbringen, saubere Wurfbewegung nachführen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_sb1_w",
+        title: "Roundnet-Einstieg: Einhand-Prellen & Kreis-Staffel",
+        category: "ball",
+        subcat: "spikeball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Handgefühl für den kleinen Ball und schnelle Beinarbeit",
+        desc: "Paare spielen sich den Roundnet-Ball mit der flachen Hand über einen kleinen Zielreifen am Boden zu (erst mit 1x Aufkommen, dann direkt). Wechsel zwischen linker und rechter Hand.",
+        material: "Roundnet-Bälle (oder Soft-Tennisbälle), Reifen",
+        org: "Paare im Saal",
+        cues: "Lockerer Schwung aus dem Unterarm, den Ball nicht wegschlagen, sondern führen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_sb1_m1",
+        title: "Roundnet-Stufenleiter (Level 1 bis 3)",
+        category: "ball",
+        subcat: "spikeball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Differenziertes Lernen im eigenen Tempo",
+        desc: "An jedem Netz spielen 2v2 nach Stufen: Level 1 (Fangen nach dem Abprall erlaubt), Level 2 (1. Kontakt fangen, 2.+3. schlagen), Level 3 (echtes Roundnet, 3 Schläge). Ziel: 6 Ballwechsel am Stück -> nächstes Level!",
+        material: "4–6 Spikeball/Roundnet-Sets",
+        org: "4 Schüler pro Netz",
+        cues: "Sofort nach dem Schlag Platz machen (keine Behinderung des Gegners!).",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_sb1_m2",
+        title: "Spikeball: 360° King-of-the-Net",
+        category: "ball",
+        subcat: "spikeball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Kreatives Zuspiel und schnelle Richtungswechsel rund ums Netz",
+        desc: "Turnier auf Zeit (je 4 Min., bis 11 Punkte mit 2 Unterschied): Nach jedem Aufschlag wechseln alle frei ihre Position rund ums Netz. Gewinner bleiben am oberen Netz, Verlierer rotieren.",
+        material: "4–6 Spikeball-Sets, Stoppuhr",
+        org: "2v2 pro Netz",
+        cues: "Den Gegner durch kurze Stopps und Zuspiel-Winkel in Bewegung bringen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_sb1_c",
+        title: "Roundnet: Kooperativer Highscore & Auslockern",
+        category: "ball",
+        subcat: "spikeball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Konzentrierter Team-Abschluss ohne Druck",
+        desc: "Jedes 4er-Team zählt seine besten Ballwechsel in 2 Min. (ohne Punkte-Gegnerschaft). Kurzes Lockern der Oberschenkel und des Rückens (tiefe Hocke).",
+        material: "Roundnet-Sets",
+        org: "4er-Gruppen am Netz",
+        cues: "Hoch und gefühlvoll zuspielen statt volle Wucht.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "kooperation"]
+      },
+      {
+        id: "hq_tb1_w",
+        title: "Tchoukball: Wand-Rebound-Fangen im Tandem",
+        category: "ball",
+        subcat: "tchoukball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Abprallwinkel berechnen und reaktionsschnelles Fangen",
+        desc: "Paare werfen einen weichen Handball abwechseln gegen die Hallenwand (oder gekippte Turnbank): Der Partner fängt den Rebound vor dem Boden. Danach Variation: flach/steil, mit Drehung vor dem Fangen.",
+        material: "1 Soft-Handball pro Paar",
+        org: "Paare an den Hallenwänden",
+        cues: "Nicht am Abwurf kleben bleiben – Abprallbahn früh lesen!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_tb1_m1",
+        title: "Tchoukball: Wurf aufs Netz & Rebound-Sicherung",
+        category: "ball",
+        subcat: "tchoukball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Grundregeln (verbotene Zone, max. 3 Pässe, kein Abfangen)",
+        desc: "An 2–3 Rebound-Frames (oder schräg gestellten Bänken/Kastenteilen): Ein Team greift mit max. 3 Pässen an und wirft in flachem Winkel aufs Netz. Das andere Team darf den Pass nicht blocken, sondern nur den Abpraller sauber fangen (1 Punkt!).",
+        material: "2–3 Tchoukball-Frames (oder schräge Kästen), Soft-Handbälle",
+        org: "Kleingruppen an den Netzen",
+        cues: "Niemals den Werfer stören oder in den Halbkreis treten; Ball flach aufs Netz bringt den steilsten Winkel!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "kooperation"]
+      },
+      {
+        id: "hq_tb1_m2",
+        title: "Tchoukball: Bipolares Match (Beide Netze für alle!)",
+        category: "ball",
+        subcat: "tchoukball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Überraschende Seitenwechsel und faires Teamwork",
+        desc: "Spannung pur: Beide Teams dürfen auf beide Netze werfen! Max. 3 Pässe, max. 3 Schritte, null Körperkontakt. Trifft ein Wurf den Boden im Feld nach dem Frame -> Punkt für Angreifer; fängt die Abwehr -> direkter Konter.",
+        material: "2 Tchoukball-Frames, 1–2 Soft-Handbälle, Leibchen",
+        org: "5v5 oder 6v6 im Ganzfeld",
+        cues: "Wenn ein Netz dicht ist, sofort das andere anvisieren!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "kooperation"]
+      },
+      {
+        id: "hq_tb1_c",
+        title: "Tchoukball: Fairplay-Kreis & Kurz-Reflexion",
+        category: "ball",
+        subcat: "tchoukball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Soziale Reflexion und ruhiger Ausklang",
+        desc: "Kurzes Gehen und Dehnen der Schultern im Kreis. Reflexionsfrage: Wie verändert es ein Spiel, wenn man nicht foulen/stören darf?",
+        material: "Ohne Material",
+        org: "Kreis",
+        cues: "2–3 kurze Wortmeldungen reichen – positiv beenden.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material", "kooperation"]
+      },
+      {
+        id: "hq_fr1_w",
+        title: "Frisbee: Einwurf-Check & Sandwich-Fangspiel",
+        category: "ball",
+        subcat: "frisbee",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Lockeren Rückhand-Abwurf und sicheres Fangen aufwärmen",
+        desc: "Paare über 6 m: Rückhandwürfe mit Fokus auf waagrechter Scheibe (kein Kippen!). Der Fänger nutzt konsequent den beidhändigen „Alligator-/Sandwich-Griff“ (eine Hand oben, eine unten). Nach 3 Min. Abstand auf 10 m steigern.",
+        material: "1 Soft-/Ultimate-Frisbee pro Paar",
+        org: "Paare quer im Saal",
+        cues: "Handgelenk locker auspeitschen, beim Abwurf aufs Ziel zeigen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_fr1_m1",
+        title: "Frisbee: Zielscheiben-Golf & Pass-Kette in Bewegung",
+        category: "ball",
+        subcat: "frisbee",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Timing beim Pass in den Lauf und Präzision unter leichtem Druck",
+        desc: "Hälfte A (Golf-Station): Mit möglichst wenigen Würfen 4 aufgestellte Hütchen/Matten treffen. Hälfte B: Dreier-Laufkette über die Hallenlänge – die Scheibe darf erst gefangen werden, wenn der Empfänger in Bewegung ist.",
+        material: "6–8 Frisbees, 8 Hütchen/Matten",
+        org: "2 Gruppen im Wechsel",
+        cues: "In den freien Laufraum werfen, nicht genau auf den Rücken.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_fr1_m2",
+        title: "Ultimate Frisbee 5v5 (Spirit of the Game)",
+        category: "ball",
+        subcat: "frisbee",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Ohne Schiedsrichter fair spielen, Stall-Count und Endzonen nutzen",
+        desc: "In der Halle auf zwei Linien-Endzonen: Wer die Scheibe fängt, muss stehen bleiben (Sternschritt erlaubt) und hat 10 Sek. (Verteidiger zählt laut an: „Stall 1…“). Fällt die Scheibe zu Boden oder wird abgefangen, sofort Wechsel (Turnover). Keine Körperkontakte!",
+        material: "2 Ultimate-Frisbees, Leibchen, Endzonenmarken",
+        org: "5v5 (1 Auswechselreihe)",
+        cues: "Freilaufen statt vor dem Werfer stehen bleiben; Regelkonflikte kurz & ruhig klären.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle", "kooperation"]
+      },
+      {
+        id: "hq_fr1_c",
+        title: "Frisbee: Spirit-Circle & Ruhige Mobilität",
+        category: "ball",
+        subcat: "frisbee",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Wertschätzung nach dem Match und kurzes Dehnen",
+        desc: "Beide Teams stellen sich im gemischten „Spirit-Circle“ auf, geben kurzes Lob an eine faire Szene des Gegners und dehnen dabei locker Schultern und Beine.",
+        material: "Ohne Material",
+        org: "Gemischter Kreis",
+        cues: "Einen ehrlichen positiven Satz pro Team – typisch Ultimate!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material", "kooperation"]
+      },
+      {
+        id: "hq_pb1_w",
+        title: "Pickleball: Ballgefühl & Dink-Rallye über die Linie",
+        category: "ball",
+        subcat: "pickleball",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Gefühl für Schlägerwinkel und kontrollierte flache Bälle",
+        desc: "Zuerst Ball auf dem Schläger 30x tippen (Vor-/Rückhand wechseln), dann paarweise an einer Bodenlinie weiche „Dinks“ (kurze, flache Bälle mit Aufkommen) hin und her spielen. Rekord-Rallye in 3 Min. zählen!",
+        material: "Pickleball-/Street-Racket-Schläger & Lochbälle",
+        org: "Paare im freien Raum",
+        cues: "Schlägerkopf ruhig führen, mehr aus den Beinen als aus dem Handgelenk.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_pb1_m1",
+        title: "Pickleball: Ziel-Aufschlag & Kitchen-Kontrolle",
+        category: "ball",
+        subcat: "pickleball",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Sicheren Unterhand-Aufschlag und Spiel ohne Volley in der Zone lernen",
+        desc: "Über niedrige Netze oder Langbänke: 1) Unterhand-Aufschlag diagonal ins hintere Feld (Zielreifen); 2) Kurze Dink-Duelle – innerhalb der 2-m-Zone („Kitchen“) darf der Ball erst nach Bodenkontakt gespielt werden!",
+        material: "Netze/Langbänke, Schläger, Bälle, Markierlinien",
+        org: "4 Schüler pro Feld",
+        cues: "Beim Aufschlag Hüfthöhe beachten, sofort nach dem Return ans Netz vorrücken.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_pb1_m2",
+        title: "Pickleball: Doppel-Rotationsturnier",
+        category: "ball",
+        subcat: "pickleball",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Einfache Turnierform mit ständig neuen Spielpartnern",
+        desc: "2v2-Doppel auf allen Feldern (je 4 Min., Punkte laufen weiter). Nach dem Pfiff: Gewinner rücken ein Feld auf und tauschen untereinander den Partner – so spielt jeder mit jedem.",
+        material: "Netze/Langbänke, Schläger, Bälle, Stoppuhr",
+        org: "Doppel auf allen Feldern",
+        cues: "Bei jedem Ballwechsel kurz „Meins!“ oder „Deins!“ rufen.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_pb1_c",
+        title: "Pickleball: Präzisions-Ziel & Handgelenks-Stretch",
+        category: "ball",
+        subcat: "pickleball",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Entspannter Abschluss und Lockerung",
+        desc: "Aus 4 m versuchen alle, einen Ball sanft auf eine umgedrehte Kasten-Oberfläche zu platzieren. Danach kurzes Dehnen von Unterarm, Schulter und Waden.",
+        material: "Schläger, Bälle, 2 Zielkästen",
+        org: "Halbkreis",
+        cues: "Gefühl vor Tempo, ruhige Atmung.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_rt1_w",
+        title: "Ringtennis: Reaktions-Kreis mit 2 Ringen",
+        category: "ball",
+        subcat: "ringtennis",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Griffbereitschaft und weiches Nachgeben beim Fangen üben",
+        desc: "In 5er-Kreisen wird zuerst ein Gummiring, nach 2 Min. ein zweiter Ring gleichzeitig zügig zugeworfen (nur einhändig fangen, nicht an die Brust drücken!). Nach je 2 Min. Wechsel auf die schwache Hand.",
+        material: "2 Gummiringe (Tennoit-Ringe) pro 5er-Gruppe",
+        org: "5er-Kreise",
+        cues: "Beim Fangen Hand weich mit dem Ring nach hinten führen.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_rt1_m1",
+        title: "Ringtennis: Flugbahn-Check & Täuschwurf-Station",
+        category: "ball",
+        subcat: "ringtennis",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Flache, legale Würfe (ohne „Schleuder“) und Finten beherrschen",
+        desc: "Über das Netz/Zauberschnur (ca. 1,55 m): Der Ring muss parallel zum Boden fliegen und darf nicht nach unten gedrückt/geschmettert werden. Üben: 1) Kurzer Stopp hinterm Netz; 2) Tiefer Wurf auf die Grundlinie; 3) Finte nach rechts, Wurf nach links.",
+        material: "Gummiringe, Netz/Zauberschnur",
+        org: "Paare/4er beidseits",
+        cues: "Der Ring verlässt die Hand aus der Hüfte/Schulter nach vorne-oben, Fangen immer mit derselben Hand abwerfen!",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_rt1_m2",
+        title: "Ringtennis: Doppel-Kaiserturnier (1-Ring-Flow)",
+        category: "ball",
+        subcat: "ringtennis",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Schnelles Umschalten und faires Einschätzen von Aus-Bällen",
+        desc: "2v2-Doppel (oder 1v1-Einzel) auf Badmintonfeldern über 4-Minuten-Runden: Nach jedem Punktwechsel wechseln Teams nach oben/unten. Zusatzregel für Profis: Nur 1x Fangen pro Seite, jeder Abwurf muss sofort mit derselben Hand erfolgen.",
+        material: "Gummiringe, Netze, Stoppuhr",
+        org: "Alle Felder besetzt",
+        cues: "Freie Ecke suchen, immer auf den Zehenspitzen sprungbereit bleiben.",
+        ref: "Qualitätsstunde / TGfU",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_rt1_c",
+        title: "Ringtennis: Zielwurf-Bingo & Auslockern",
+        category: "ball",
+        subcat: "ringtennis",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Ruhiges Ausklingen und Treffsicherheit",
+        desc: "Paare werfen ihre Ringe aus 5 m ruhig über eine Turnbank in einen am Boden liegenden Reifen (3 Versuche). Danach Lockern der Hände und Schultern.",
+        material: "Gummiringe, 4 Reifen",
+        org: "Paare",
+        cues: "Ruhiger Schwung, tief ausatmen.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_hs1_w",
+        title: "Hochsprung-Warm-up: Kurvensprint & Kniehub-ABC",
+        category: "leichtathletik",
+        subcat: "sprung",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Kurvenlage spüren und Sprunggelenke für den Hochsprung kräftigen",
+        desc: "Auf zwei großen Achten aus Hütchen laufen die Schüler im lockeren Tempo, in den Kurven bewusst leicht nach innen lehnen. Anschließend Lauf-ABC (Skippings, Anfersen, Hopserlauf mit hohem Kniehub) und 6 einbeinige Strecksprünge.",
+        material: "8 Hütchen, freie Bahn",
+        org: "2 Gruppen auf Acht-Parcours",
+        cues: "In der Kurve ganze Sohle aufsetzen, Innenkörper leicht zur Kurvenmitte neigen.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["huetchen_reifen"]
+      },
+      {
+        id: "hq_hs1_m1",
+        title: "Hochsprung-Stationen: Schersprung, J-Kurve & Rücken-Flop",
+        category: "leichtathletik",
+        subcat: "sprung",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Lattenangst abbauen und Fosbury-Flop stufenweise vorbereiten",
+        desc: "Station A: Schersprung über eine schräg gespannte Zauberschnur (beide Seiten testen -> Sprungbein finden!). Station B: J-Kurven-Anlauf über Bodenmarken + hoher Absprung nach oben an einen aufgehängten Reifen. Station C: Flop-Vorbereitung vom kleinen Kastenteil rückwärts auf den Weichboden (Kinn zur Brust bei der Landung).",
+        material: "Hochsprungmatte/Weichboden, Zauberschnur, Kastenteil, Bodenmarken",
+        org: "3 Gruppen rotierend (je 4–5 Min.)",
+        cues: "Kopf zeigt bei der Flop-Landung weg vom Boden (Kinn auf die Brust!), keine Angst dank Zauberschnur.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["huetchen_reifen"]
+      },
+      {
+        id: "hq_hs1_m2",
+        title: "Hochsprung-Challenge: Team-Schersprung & Höhen-Stufen",
+        category: "leichtathletik",
+        subcat: "sprung",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Persönliche Bestleistung ohne Vorführung vor der ganzen Klasse",
+        desc: "An zwei parallelen Anlagen (oder Zauberschnur schräg gespannt von 70 bis 130 cm): Jeder springt in seiner gewählten Höhe (Schersprung oder Flop) und sammelt Punkte für sein Team (1 Punkt auf Startniveau, +1 für jede saubere Steigerung). Maximale Sicherheit durch Gummischnur.",
+        material: "2 Hochsprunganlagen bzw. Zauberschnur + Weichböden",
+        org: "2 leistungsangepasste Gruppen",
+        cues: "Erst abspringen, dann drehen – nicht mit dem Rücken zuerst in die Schnur kippen!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: []
+      },
+      {
+        id: "hq_hs1_c",
+        title: "Hochsprung-Cool-Down: Wirbelsäulen-Entspannung",
+        category: "leichtathletik",
+        subcat: "sprung",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Rücken, Waden und Hüftbeuger nach dem Hochsprung entlasten",
+        desc: "Auf dem Weichboden/Matten: Päckchenhaltung (Knie zur Brust, leicht schaukeln), Katze-Kuh im Vierfüßler und ruhiges Dehnen der Waden. Kurze Rückmeldung: „Was war heute dein mutigster Sprung?“",
+        material: "Matten / Weichboden",
+        org: "Kreis auf Matten",
+        cues: "Ruhig tief in den Bauch atmen, Rücken weich ablegen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_ws1_w",
+        title: "Weitsprung-Warm-up: Reaktiv-Sprünge & Sprunglauf-ABC",
+        category: "leichtathletik",
+        subcat: "sprung",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Waden, Achillessehne und Kniehub für den Weitsprung aktivieren",
+        desc: "Lockeres Einlaufen, danach Prellhopser, Fußgelenksarbeit, federnde Seilsprünge (oder imaginär) und lockere Sprungläufe über 15 m mit kurzem Bodenkontakt.",
+        material: "Bodenlinien / 6 Markierteller",
+        org: "Reihen über 15 m",
+        cues: "Aktiver Ballenabdruck, Arme arbeiten gegengleich wie beim Sprint.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_ws1_m1",
+        title: "Weitsprung-Werkstatt: Zonenabsprung & Flughöhe",
+        category: "leichtathletik",
+        subcat: "sprung",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Absprung nach vorn-oben statt flachem Hineinstolpern",
+        desc: "Auf 2–3 Bahnen in Weichbodenmatten (Matten sichern gegen Verrutschen!): 1) Zonenweitsprung mit 6–8 Anlaufschritten aus einer 1-m-Zone; 2) Absprung über eine flache Zauberschnur/Hütchenreihe (zwingt zur Flugkurve); 3) Kastenoberteil-Steigsprung mit „Schritt-in-der-Luft“.",
+        material: "Weichböden (rutschsicher!), Turnbänke/Flachkasten, Hütchen, Zauberschnur",
+        org: "3 Bahnen parallel",
+        cues: "Blick schräg nach vorn-oben (nicht auf den Boden!), Schwungknie aktiv hochziehen.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["huetchen_reifen"]
+      },
+      {
+        id: "hq_ws1_m2",
+        title: "Weitsprung-Teamwettkampf: Kumulierte Weite",
+        category: "leichtathletik",
+        subcat: "sprung",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Jeder Zentimeter zählt – Teamgeist statt Einzelsieg",
+        desc: "4er-Teams springen im Staffel-System Weitsprung über Boden-Zonen (1/2/3/4 Punkte pro Zone) oder markieren ihren Sprung per Maßband/Reifen aufaddiert: Wo die Ferse des ersten springt, startet die Marke für den nächsten (oder Summenwertung).",
+        material: "Weichböden / Sprungmatten, Maßband oder Zonen-Hütchen",
+        org: "4er-Teams",
+        cues: "Bei der Landung Fersen vorbringen, Knie sofort beugen und nach vorn abrollen.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["huetchen_reifen", "kooperation"]
+      },
+      {
+        id: "hq_ws1_c",
+        title: "Weitsprung-Cool-Down: Waden & Oberschenkel dehnen",
+        category: "leichtathletik",
+        subcat: "sprung",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Sprungmuskulatur lockern und Gelenke entlasten",
+        desc: "2 Min. lockeres Ausgehen mit tiefen Atemzügen, dann gezieltes Dehnen von Waden, vorderem und hinterem Oberschenkel sowie leichtes Auslockern der Sprunggelenke.",
+        material: "Ohne Material",
+        org: "Halbkreis",
+        cues: "Jede Dehnung ruhig 20 Sek. halten, kein Nachfedern.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_sp1_w",
+        title: "Sprint-Warm-up: Reaktions-Antritte aus 4 Lagen",
+        category: "leichtathletik",
+        subcat: "sprint",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Nervensystem wecken und Antrittsschnelligkeit schulen",
+        desc: "Zwei Teams an der Mittellinie, je eine Zielmarke 8 m voraus. Auf Signal (Pfiff, Klatsch, Farbe) explosiver Antritt aus: 1) Hochstart, 2) Schneidersitz, 3) Bauchlage, 4) Rücken mit geschlossenen Augen. Dazwischen lockeres Zurückgehen.",
+        material: "8 Hütchen",
+        org: "2 Reihen Rücken an Rücken",
+        cues: "Volle Pause zwischen den Antritten, erste Schritte kurz & kraftvoll!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["huetchen_reifen", "high_intensity"]
+      },
+      {
+        id: "hq_sp1_m1",
+        title: "Hürden-ABC: 3-Schritt-Rhythmus über Schaum-/Kartonhürden",
+        category: "leichtathletik",
+        subcat: "sprint",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Rhythmisches Laufen ohne Abstoppen vor dem Hindernis",
+        desc: "3 parallele Bahnen mit weichen Bananenkartons/Schaumhürden in unterschiedlichen Abständen (kurz/mittel/weit) – Schüler wählen ihre Rhythmus-Bahn! Erst Nachziehbein seitlich an der Hürde vorbei, dann lockeres Überlaufen im 3-Schritt-Rhythmus.",
+        material: "12–16 weiche Kartons / Mini-Hürden / Zauberschnüre",
+        org: "3 Bahnen leistungsgerecht",
+        cues: "Über die Hürde laufen (nicht springen!), Blick geradeaus, aktiver Armeinsatz.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["huetchen_reifen"]
+      },
+      {
+        id: "hq_sp1_m2",
+        title: "Sprint-Wettkampf: Kurven-Pendelstaffel mit Hürden-Rückweg",
+        category: "leichtathletik",
+        subcat: "sprint",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Schneller Stab-/Handwechsel und Rhythmus unter Wettkampfdruck",
+        desc: "4er-Teams: Hinweg flach über Hütchen-Kurve (hohes Tempo), Rückweg über 3 weiche Hürden im Rhythmus, Abklatschen mit dem nächsten Läufer (oder Staffelstab-Übergabe). Mehrere Durchgänge mit klaren Erholungspausen.",
+        material: "4 Staffelstäbe, 8 Hütchen, 6–8 weiche Hürden",
+        org: "4–5 Teams",
+        cues: "Übergabehand früh ruhig halten, sauber aneinander vorbeilaufen.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["huetchen_reifen", "high_intensity"]
+      },
+      {
+        id: "hq_sp1_c",
+        title: "Sprint-Ausklang: Geh-Atem-Übung & Oberschenkel-Stretch",
+        category: "leichtathletik",
+        subcat: "sprint",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Puls ruhig senken und hintere Kette dehnen",
+        desc: "2 Min. sehr lockeres Gehen durch den Saal mit Schulterkreisen, anschließend sanftes Dehnen von Hüftbeuger, Hamstrings und Waden.",
+        material: "Ohne Material",
+        org: "Halbkreis",
+        cues: "Nach schnellen Sprints immer locker auslaufen statt abrupt hinsetzen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_wu1_w",
+        title: "Wurf-Warm-up: Medizinball-Schulter & Wand-Überkopf",
+        category: "leichtathletik",
+        subcat: "wurf",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Rumpf, Schultergürtel und Explosivkraft vorbereiten",
+        desc: "Paare (oder Wand): 1) Bruststoß beidhändig; 2) Überkopf-Schleuderwurf („Einwurf“); 3) Seitliche Rumpfrotation mit Übergabe. Danach 1 Min. aktives Armkreisen vor-/rückwärts.",
+        material: "Medizinbälle (1–2 kg) oder Softbälle",
+        org: "Paare im sicheren Abstand",
+        cues: "Erst auf gemeinsames Kommando werfen und holen (Sicherheitslinie!).",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle"]
+      },
+      {
+        id: "hq_wu1_m1",
+        title: "Wurf-Stationen: Schlagball, Vortex & Standstoß",
+        category: "leichtathletik",
+        subcat: "wurf",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Wurfauslage, Bogenspannung und Ellenbogenführung üben",
+        desc: "Alle Bahnen werfen streng in eine Richtung (nur auf Pfiff holen!). A: Schlagball/Heuler durch Reifen in der Luft (schult Abwurfwinkel!). B: 3-Schritt-Anlauf-Rhythmus mit Soft-Speer/Vortex. C: Kugelstoß-Vorbereitung (Standstoß mit 2-kg-Medizinball von der Schulter).",
+        material: "Softbälle, Vortex-Heuler, 2–3-kg-Medizinbälle, Hütchen, Zielreifen",
+        org: "3 Bahnen in derselben Wurfrichtung",
+        cues: "Stoß/Wurf beginnt in den Beinen! Wurfarm erst spät nach vorn beschleunigen.",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["baelle", "huetchen_reifen"]
+      },
+      {
+        id: "hq_wu1_m2",
+        title: "Wurf-Biathlon: Präzisions-Teamstaffel",
+        category: "leichtathletik",
+        subcat: "wurf",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Gleichzeitige Schnelligkeit und kontrollierte Zielwurf-Technik",
+        desc: "4er-Teams: 1 Hallenbahn sprinten -> 3 Softbälle auf umgedrehte Kästen/Mattenziele (oder Ringe) abwerfen. Pro Treffer 1 Punkt für das Team; nach 3 Würfen sofort zurück zur Ablösung.",
+        material: "12 Softbälle, 4–5 Zielmarkierungen",
+        org: "4–5 Teams",
+        cues: "Nicht einfach blind draufhalten – sauber durchschwingen!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_wu1_c",
+        title: "Wurf-Cool-Down: Schulter- & Brust-Release",
+        category: "leichtathletik",
+        subcat: "wurf",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Wurfschulter und unteren Rücken nach dem Werfen entspannen",
+        desc: "Armpendel locker vor dem Körper, Dehnung der Brustmuskulatur an der Sprossenwand/Türrahmen und sanftes Auslockern des Nackens.",
+        material: "Ohne Material",
+        org: "Halbkreis / Sprossenwand",
+        cues: "Schultern locker fallen lassen, tief ausatmen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_au1_w",
+        title: "Ausdauer-Einstieg: Blinder Uhrzeiger-Lauf (Tempo-Gefühl)",
+        category: "leichtathletik",
+        subcat: "ausdauer",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Eigenes Lauftempo realistisch einschätzen (ohne Blick auf die Uhr)",
+        desc: "Markierter Rundkurs im Saal: Aufgabe „Laufe 1 Runde in genau 20 Sekunden!“ (danach 15 Sek., dann 25 Sek.). Lehrkraft stoppt laut mit, keiner schaut auf eine Uhr. Am Ende gibt es Applaus für die genaueste Einschätzung.",
+        material: "4 Hütchen, Stoppuhr",
+        org: "Alle gleichzeitig auf dem Rundkurs",
+        cues: "Gleichmäßig durchlaufen statt losrasen und am Ende abbremsen!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["huetchen_reifen"]
+      },
+      {
+        id: "hq_au1_m1",
+        title: "Spielkarten-Ausdauer: Der große Hallen-Biathlon",
+        category: "leichtathletik",
+        subcat: "ausdauer",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Hohe aerobe Gesamtbelastung mit Spielcharakter",
+        desc: "In der Hallenmitte liegen verdeckt 52 Spielkarten (pro Team eine Ablagebank). Immer 1 Paar läuft gemeinsam 1 Runde, zieht dann 1 Karte: Rot = Zusatzpunkt, Schwarz = kleine Kraftübung (5 Squats / 5 Hampelmänner), Bildkarte = Bonus. Ziel: Wer sammelt in 12 Min. die höchste Kartensumme?",
+        material: "1 Spielkartenset (oder Farbzettel), 4 Hütchen",
+        org: "3er/4er-Teams",
+        cues: "Tempo so wählen, dass man sich beim Laufen noch kurz unterhalten kann!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["huetchen_reifen", "high_intensity", "kooperation"]
+      },
+      {
+        id: "hq_au1_m2",
+        title: "Würfel-Intervall: Zufalls-Staffel durch den Saal",
+        category: "leichtathletik",
+        subcat: "ausdauer",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Abwechslungsreiche Intervalle mit Spannung durch Würfelglück",
+        desc: "Teams würfeln an ihrer Bank: Die Zahl bestimmt die Art/Anzahl der Runden (1 = locker joggen, 2 = Seitgalopp, 3 = Slalom, 4 = 1x schnell + 1x gehen, 5 = rückwärts gehen + Sprint, 6 = Joker!). Nach 10–12 Min. Gesamtrunden feiern.",
+        material: "1 Würfel pro Team, 4 Hütchen",
+        org: "4–5 Teams",
+        cues: "Ehrliches Zählen, gleichmäßiges Atmen (durch Nase ein, Mund aus).",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["huetchen_reifen", "high_intensity"]
+      },
+      {
+        id: "hq_au1_c",
+        title: "Ausdauer-Cool-Down: Puls-Selbstcheck & Gehpause",
+        category: "leichtathletik",
+        subcat: "ausdauer",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Erholungsfähigkeit beobachten und aktiv herunterfahren",
+        desc: "Nach Stopp sofort 15 Sek. Puls am Handgelenk zählen (x4 = Belastungspuls), danach 2 Min. ruhiges Gehen + Dehnen der Beine, erneut zählen und den Unterschied spüren.",
+        material: "Stoppuhr",
+        org: "Freies Gehen im Saal",
+        cues: "Beobachten, wie schnell der Puls wieder sinkt – Zeichen guter Fitness!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_tu1_w",
+        title: "Turn10-Warm-up: Körperspannungs-Spiel „Holzbrett & Schiff“",
+        category: "turnen",
+        subcat: "turn10",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Rumpfspannung, Handgelenke und Schulterstabilität aufwärmen",
+        desc: "Partner-Checks auf Matten: 1) „Brett anheben“ (einer liegt steif wie ein Brett, Partner hebt kurz an den Fersen); 2) „Schiffchen schaukeln“ (Hollow-Body-Hold); 3) Handgelenke gründlich mobilisieren und 10 Sekunden Stütz.",
+        material: "Turnmatten",
+        org: "Paare auf Matten",
+        cues: "Bauchnabel nach innen ziehen, Gesäß fest anspannen, niemals ins Hohlkreuz fallen.",
+        ref: "Qualitätsstunde / Turn10",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_tu1_m1",
+        title: "Turn10-Lernlandschaft (3 Geräte mit Stufenkarten)",
+        category: "turnen",
+        subcat: "turn10",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Differenziertes Üben auf individuellem Niveau (Basis -> Aufbau)",
+        desc: "Station 1 (Boden): Rolle vorwärts/rückwärts -> Handstand an der Matte/Wand -> Rad. Station 2 (Sprung/Kasten): Einsprung auf den Kasten -> Hockwende/Grätsche (immer mit klarer Hilfestellung!). Station 3 (Reck): Stütz -> Felgaufschwung-Hilfe -> Umschwung/Unterschwung.",
+        material: "Bodenmatten, Kasten + Sprungbrett + Weichboden, Reck/Barren",
+        org: "3 Gruppen rotierend (je 4–5 Min.)",
+        cues: "Kein Sprung ohne Helfer an der Landezone! Zuerst sicheres Landen (Knie gebeugt, Arme vor).",
+        ref: "Qualitätsstunde / Turn10",
+        tags: []
+      },
+      {
+        id: "hq_tu1_m2",
+        title: "Turn10-Mini-Show: Meine 3-Elemente-Kür",
+        category: "turnen",
+        subcat: "turn10",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Bewegungsfluss, Haltung und saubere Präsentation verbinden",
+        desc: "An einem gewählten Gerät verbinden je 2–3 Schüler 3 passende Elemente (z. B. Startpose – Element 1 – Balance/Strecksprung – Element 2 – Stand-Landung). Gegenseitiges wohlwollendes Feedback: „1 Stärke + 1 Tipp“.",
+        material: "Wie Stationen",
+        org: "Kleingruppen an Wunschgeräten",
+        cues: "Anfangs- und Endpose 2 Sek. sauber halten, Arme und Spitzen gestreckt!",
+        ref: "Qualitätsstunde / Turn10",
+        tags: ["kooperation"]
+      },
+      {
+        id: "hq_tu1_c",
+        title: "Turnen-Cool-Down: Entspannung im Päckchen & Kobra",
+        category: "turnen",
+        subcat: "turn10",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Wirbelsäule und Handgelenke entlasten, ordentlich abbauen",
+        desc: "Gemeinsamer schneller Abbau im Team (jeder trägt sicher mit geradem Rücken), danach 2 Min. Kobra / Kindeshaltung und kurzes Ausschütteln der Handgelenke.",
+        material: "Turnmatten",
+        org: "Klassenverband",
+        cues: "Matten immer zu viert/zweit tragen – nie schleifen!",
+        ref: "Qualitätsstunde / Turn10",
+        tags: ["kooperation"]
+      },
+      {
+        id: "hq_pk1_w",
+        title: "Parkour-Warm-up: Ninja-Landungen („Lautlos wie eine Katze“)",
+        category: "turnen",
+        subcat: "parkour",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Exzentrische Landekontrolle und Fußgelenkstabilität erlernen",
+        desc: "Zuerst vom Boden, dann von umgedrehten Langbänken/niedrigen Kästen springen: Landung auf beiden Ballen, Knie weich nachgeben (nie über 90°!), Fingerspitzen tippen sanft vor den Füßen auf den Boden. Ziel: So leise wie möglich landen!",
+        material: "Langbänke, niedrige Kastenteile, dünne Matten",
+        org: "Alle in 2–3 Reihen",
+        cues: "Wer laut klatscht, springt noch zu steif! Erst weich landen, dann höher gehen.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: []
+      },
+      {
+        id: "hq_pk1_m1",
+        title: "Parkour-Technik: Step-Vault, Lazy-Vault & Präzisionssprung",
+        category: "turnen",
+        subcat: "parkour",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Drei zentrale Parkour-Grundtechniken sicher beherrschen",
+        desc: "3 Stationen: A) Step-Vault über Langbank/niedrigen Kasten (1 Hand + 1 Fuß stützen kurz auf); B) Lazy-Vault schräg über mittleren Kasten mit Mattenabsicherung; C) Precision-Jump: von Bank zu Bank/Reifen landen und 2 Sek. stehen bleiben („Stick!“).",
+        material: "Kästen, Langbänke, Matten, Markierreifen",
+        org: "3 Gruppen rotierend",
+        cues: "Immer erst das Hindernis mit der Hand prüfen (fest/rutschfest?), Blick auf die Landezone.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["huetchen_reifen"]
+      },
+      {
+        id: "hq_pk1_m2",
+        title: "Parkour: Eigener Urban-Flow-Run (Zeit ohne Stress)",
+        category: "turnen",
+        subcat: "parkour",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Techniken flüssig ohne Zwischenstopp verketten",
+        desc: "Aus allen Geräten entsteht ein großer Rundkurs mit je 2 Routen („Flow-Easy“ und „Pro-Line“). Ziel: 3–4 Hindernisse sauber und geschmeidig hintereinander durchlaufen – ohne wildes Rennen! Partner gibt Rückmeldung zu Lautstärke & Fluss.",
+        material: "Großer Geräteparcours (Kästen, Bänke, Weichböden)",
+        org: "2 gegenläufige Runden (kontinuierlich)",
+        cues: "Effizienz vor Geschwindigkeit – gute Traceure bewegen sich geschmeidig!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["high_intensity"]
+      },
+      {
+        id: "hq_pk1_c",
+        title: "Parkour-Cool-Down: Handgelenke, Sprunggelenke & Abbau",
+        category: "turnen",
+        subcat: "parkour",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Beanspruchte Gelenke mobilisieren und gemeinsam abbauen",
+        desc: "Kooperativer Abbau in 3 Min., danach 2 Min. ruhige tiefe Hocke (Hüfte öffnen) und sanftes Kreisen von Hand- und Sprunggelenken.",
+        material: "Vorhandene Geräte",
+        org: "Kreis",
+        cues: "Alle bleiben bei der Sicherung bis das letzte Gerät sicher versorgt ist.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["kooperation"]
+      },
+      {
+        id: "hq_ak1_w",
+        title: "Akrobatik-Warm-up: Vertrauens-Pendel & Stütz-Check",
+        category: "turnen",
+        subcat: "akrobatik",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Körperspannung, Vertrauen und Sicherheitskommando üben",
+        desc: "In Dreiergruppen: 1 Person in der Mitte als „Steife Statue“, die anderen beiden fangen sie vorn/hinten sanft auf. Danach paarweise: Plank-Abklatschen und gemeinsames „Brücke-und-Tunnel“-Kriechen.",
+        material: "Turnmatten",
+        org: "Dreiergruppen auf Matten",
+        cues: "Klare Ansage vor jedem Versuch: „Bereit? – Bereit!“ und sicheres Stopp-Wort!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["kooperation", "null_material"]
+      },
+      {
+        id: "hq_ak1_m1",
+        title: "Akrobatik-Bausteine: Vom Duo-Bild zur 4er-Pyramide",
+        category: "turnen",
+        subcat: "akrobatik",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Richtige Belastungspunkte (niemals Wirbelsäule-Mitte!) anwenden",
+        desc: "Mit Bild-/Aufgabenvorgabe stufenweise aufbauen: 1) Duo-Waage & Gegenbalance (Gegenzug); 2) Trio: Tisch + Bank + Stütze; 3) 4er-/5er-Pyramide über 2 Ebenen (Untermänner eng Knie unter Hüfte, Hände direkt unter Schulter!).",
+        material: "Dicke/flache Turnmatten, ggf. Bildkarten",
+        org: "Kleingruppen zu 3–5",
+        cues: "Füße/Knie NUR über Becken oder Schultern der Bank stellen – niemals ins Hohlkreuz!",
+        ref: "Qualitätsstunde / sportunterricht.ch",
+        tags: ["kooperation"]
+      },
+      {
+        id: "hq_ak1_m2",
+        title: "Akrobatik: Live-Fotoalbum (3 Pyramiden-Übergänge)",
+        category: "turnen",
+        subcat: "akrobatik",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Kreativität, Kommunikation und ruhigen Abbau zeigen",
+        desc: "Jede Gruppe gestaltet 3 zusammenhängende Pyramiden-Figuren, die sie jeweils 3 Sek. sauber hält („Klick!“), plus einen sicheren, synchronen Abbau. Kurze Präsentation vor einer Nachbargruppe.",
+        material: "Turnmatten",
+        org: "Kleingruppen zu 4–6",
+        cues: "Ruhe im Raum beim Aufbau – einer zählt laut ein: „3-2-1 – hoch!“",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["kooperation"]
+      },
+      {
+        id: "hq_ak1_c",
+        title: "Akrobatik-Cool-Down: Partner-Schulterdruck & Rückenlage",
+        category: "turnen",
+        subcat: "akrobatik",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Entspannung nach statischer Haltearbeit",
+        desc: "Sanftes Entlasten des unteren Rückens in der Rückenlage (Knie seitlich ablegen / „Scheibenwischer“), kurzes Schulterklopfen und Dank an den sicheren Partner.",
+        material: "Turnmatten",
+        org: "Paare",
+        cues: "Ruhig atmen, Spannung bewusst komplett loslassen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material", "kooperation"]
+      },
+      {
+        id: "hq_ka1_w",
+        title: "Zweikampf-Warm-up: Rituale & Socken-/Knie-Tippen",
+        category: "kampfklettern",
+        subcat: "kampf",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Vertrauen, faires Begrüßen und schnelle Fußarbeit aufwärmen",
+        desc: "Goldene Regeln klären (ohne Schmuck/Uhren, kein Würgen/Haare/Treten, 1x Abschlagen = sofort STOP!). Dann paarweise im Ausfallschritt: Wer tippt zuerst 3x sanft auf das Knie des Partners (gleichzeitig eigene schützen)?",
+        material: "Große Mattenfläche",
+        org: "Paare (ähnliches Körpergewicht!)",
+        cues: "Vor & nach jedem Kampf kurzes Abklatschen/Verbeugen als Respekt-Ritual!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material", "kooperation"]
+      },
+      {
+        id: "hq_ka1_m1",
+        title: "Zweikampf-Duelle: Schildkröte, Linie & Tau-Schieben",
+        category: "kampfklettern",
+        subcat: "kampf",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Krafteinsatz dosieren, Körperschwerpunkt tief halten",
+        desc: "3 kurze Duell-Formen (je 45 Sek. Kampf, sofort Partnerwechsel): 1) „Schildkröte drehen“ (unten rund machen vs. sanft seitlich auf den Rücken rollen); 2) „Medizinball erobern“ (wer hält den Ball bei Pfiff fester?); 3) „Bank-Schieben“ im Vierfüßlerstand Rücken an Rücken.",
+        material: "Weichböden/Turnmatten, 4–6 Medizinbälle",
+        org: "Paare nach Körpergröße",
+        cues: "Immer auf die Matte achten – niemand darf auf den harten Boden gerollt werden!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_ka1_m2",
+        title: "Ringen: Mattenkönig im Team-Ring",
+        category: "kampfklettern",
+        subcat: "kampf",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Gleichgewicht, clevere Hebel und fairnessorientiertes Verhalten",
+        desc: "Im abgesteckten Mattenquadrat starten zwei Duellanten (auf Knien für maximale Sicherheit!). Wer zuerst beide Knie/Po über die Mattenkante schiebt, punktet fürs Team. Kein Werfen – nur Schieben, Ziehen, Umlenken.",
+        material: "Mattenfläche (Mind. 6x6 m)",
+        org: "2 Teams, Duelle im Wechsel",
+        cues: "Kopf aus der Gefahrenzone, sauber tief bleiben, bei „Stopp!“ sofort loslassen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material", "high_intensity"]
+      },
+      {
+        id: "hq_ka1_c",
+        title: "Zweikampf-Cool-Down: Handshake & Rücken-Entspannung",
+        category: "kampfklettern",
+        subcat: "kampf",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Adrenalin abbauen und gegenseitige Fairness bewusst abschließen",
+        desc: "Alle setzen sich mit dem letzten Partner im Kreis gegenüber, bedanken sich mit Handschlag und dehnen gemeinsam ruhig Nacken, Schultern und Unterarme. Kurze Frage: Wie haben sich faire Duelle angefühlt?",
+        material: "Mattenfläche",
+        org: "Kreis",
+        cues: "Mit Ruhe aus dem Kampfmodus herausgehen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material", "kooperation"]
+      },
+      {
+        id: "hq_kl1_w",
+        title: "Kletter-Warm-up: Finger, Unterarme & „Leise Füße“",
+        category: "kampfklettern",
+        subcat: "klettern",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Fingerbeuger, Schultern und leises, präzises Antreten aktivieren",
+        desc: "Gründliches Kreisen von Fingern, Handgelenken und Schultern. Danach direkt an der unteren Boulder-/Sprossenwand: 3 Min. locker quer klettern (Absprunghöhe unter Hüfte!). Regel: Kein Fuß darf ein Geräusch machen („Katzenpfoten“).",
+        material: "Boulderwand oder Sprossenwände + Matten darunter",
+        org: "Alle verteilt (Abstand!)",
+        cues: "Erst auf die Matten schauen, niemals unter einem anderen Kletterer durchlaufen!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_kl1_m1",
+        title: "Boulder-Werkstatt: 3 Technik-Aufgaben an der Wand",
+        category: "kampfklettern",
+        subcat: "klettern",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Lange Arme, Hüfte nah an der Wand und gezieltes Eindrehen lernen",
+        desc: "Aufgabe 1 („Affenarme“): Arme beim Querklettern möglichst gestreckt lassen – die Beine drücken! Aufgabe 2 („Klebende Hand“): Einen gewählten Griff 2 Sek. ansehen, dann erst präzise greifen. Aufgabe 3 („Frosch/Eindrehen“): Hüfte nah an die Wand schieben.",
+        material: "Boulderwand / Sprossenwand + Sicherheitsmatten",
+        org: "2–3 Gruppen im Wechsel (Klettern & Pause)",
+        cues: "Sicheres Abspringen üben: Beidbeinig landen, Knie nachgeben, leicht nach hinten abrollen.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: []
+      },
+      {
+        id: "hq_kl1_m2",
+        title: "Boulder-Challenge: „Reise um die Welt“ & Griff-Spiel",
+        category: "kampfklettern",
+        subcat: "klettern",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Ausdauer im Unterarm und strategische Routenwahl im Team",
+        desc: "Variante A: Eine gemeinsame Traverse von links nach rechts möglichst weit klettern (Team addiert die erreichten Felder!). Variante B: „Add-On“ – Partner nennt 1 neuen Griff, der nächste wiederholt die Sequenz + hängt 1 Griff dran.",
+        material: "Boulderwand / Sprossenwand, Tape/Magnesia optional",
+        org: "Kleingruppen zu 3–4",
+        cues: "Zwischendurch immer ausschütteln und gegenseitig coachen („Links unter dir ist ein guter Tritt!“).",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["kooperation"]
+      },
+      {
+        id: "hq_kl1_c",
+        title: "Kletter-Cool-Down: Unterarm- & Finger-Stretch",
+        category: "kampfklettern",
+        subcat: "klettern",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Überlastung der Unterarmmuskulatur vorbeugen",
+        desc: "Beide Unterarme (Handinnen- und Außenseite) sanft 25 Sek. dehnen, dazu lockeres Schulterkreisen und Nackenentspannung im Stehen.",
+        material: "Ohne Material",
+        org: "Halbkreis",
+        cues: "Finger beim Dehnen nicht überstrecken – sanften Zug halten.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_ko1_w",
+        title: "Koordinations-Warm-up: Überkreuz-Klatsch & Farb-Stopp",
+        category: "motorik",
+        subcat: "reaktion",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Hirnhälften vernetzen und blitzschnelle Reaktionen wecken",
+        desc: "Lockeres Laufen im Raum: Auf Zahl 1 = linker Ellbogen zum rechten Knie, 2 = umgekehrt, 3 = 180°-Sprung, 4 = Einfrieren auf einem Bein (Balance 3 Sek.). Tempo langsam steigern, danach Kombinationen ansagen!",
+        material: "Ohne Material (oder 4 Farbhütchen)",
+        org: "Alle frei im Saal",
+        cues: "Lachen ist erlaubt! Fehler einfach wegwischen und sofort weiter.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_ko1_m1",
+        title: "5-Fähigkeiten-Parcours (Basis + Pro-Aufgabe)",
+        category: "motorik",
+        subcat: "koordination_allg",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Alle fünf koordinativen Kernfähigkeiten konzentriert ansprechen",
+        desc: "5 kompakte Stationen (je 2,5 Min.): 1) Gleichgewicht (umgedrehte Bank + Kopf drehen), 2) Differenzierung (3 verschieden schwere Bälle in Zielzonen rollen), 3) Rhythmus (Sprungleiter / Reifen-Muster im 2-1-2-Takt), 4) Reaktion (Partner lässt Ball fallen), 5) Orientierung (Rückwärts durch Slalom mit Blickpunkt).",
+        material: "2 Langbänke, Reifen, verschiedene Bälle, Hütchen, Koord.-Leiter",
+        org: "5 Kleingruppen rotierend",
+        cues: "Qualität vor Tempo! Wer sicher ist, schaltet die Pro-Aufgabe dazu (z. B. mit Ball prellen).",
+        ref: "Qualitätsstunde / Warwitz & Hirtz",
+        tags: ["huetchen_reifen", "baelle"]
+      },
+      {
+        id: "hq_ko1_m2",
+        title: "Koordinations-Battle: Chaos-Zahlenspiel im Team",
+        category: "motorik",
+        subcat: "orientierung",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Wahrnehmung unter leichtem Zeitdruck im Klassenverband",
+        desc: "Im Feld liegen nummerierte Karten/Hütchen (1 bis 20) wild verteilt. Teams starten an der Grundlinie: Der Läufer muss die nächste Zahl (1, 2, 3 …) in richtiger Reihenfolge abklatschen – ABER während einer Runde nur hüpfend / rückwärts / im Partner-Gleichschritt!",
+        material: "20 Markierkarten/Zettel oder Hütchen",
+        org: "4 Teams",
+        cues: "Die wartenden Teammitglieder helfen per Zuruf bei der Orientierung!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["huetchen_reifen", "kooperation"]
+      },
+      {
+        id: "hq_ko1_c",
+        title: "Koordinations-Cool-Down: Einbein-Check mit geschlossenen Augen",
+        category: "motorik",
+        subcat: "gleichgewicht",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Körperspannung herunterfahren und Fokus auf Eigenwahrnehmung",
+        desc: "Alle stellen sich locker auf ein Bein, versuchen ruhig 10 Sek. mit geschlossenen Augen zu balancieren (Sicherheitsabstand!). Danach Beinwechsel und ruhige Bauchatmung.",
+        material: "Ohne Material",
+        org: "Kreis",
+        cues: "Den großen Zeh aktiv in den Boden krallen – hilft sofort!",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_fi1_w",
+        title: "Functional Warm-up: Animal-Flow & Weltbeste-Dehnung",
+        category: "fitness",
+        subcat: "zirkel",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "alle",
+        goal: "Gelenke schmieren und Core/Beine auf hohe Belastung vorbereiten",
+        desc: "30 Sek. locker joggen -> je 6x Bärengang / Krabbengang / Ausfallschritt mit Oberkörperdrehung („World’s Greatest Stretch“) -> 20 Jumping Jacks -> 20 Sek. Plank. 2 lockere Durchgänge.",
+        material: "Matten optional",
+        org: "Freie Reihen",
+        cues: "Knie bleiben beim Ausfallschritt stabil über dem Fuß, Rücken immer lang.",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["null_material", "high_intensity"]
+      },
+      {
+        id: "hq_fi1_m1",
+        title: "Hyrox-Stationen-Check (Technik vor Tempo)",
+        category: "fitness",
+        subcat: "zirkel",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Saubere Technik für 6 typische Schul-Hyrox-Übungen erlernen",
+        desc: "Pro Station 1 Min. üben + 1 Min. Pause/Feedback (Paar-Check): 1) Sled-Push (Weichbodenmatte schieben), 2) Farmers-Carry (2 Kästen/Medizinbälle tragen), 3) Wall-Balls (Soft-Medizinball an Wandmarke), 4) Burpee-Broad-Jumps, 5) Lunges (Ausfallschritte), 6) Rowing-Simulation / Battle-Rope bzw. Bandziehen.",
+        material: "2 Weichböden, Medizinbälle, Kästen, Bänder, Matten",
+        org: "6 Zweier-/Dreier-Stationen",
+        cues: "Rücken gerade halten beim Schieben & Tragen! Lieber sauber statt gehetzt.",
+        ref: "Qualitätsstunde / mobilesport.ch",
+        tags: ["baelle", "high_intensity"]
+      },
+      {
+        id: "hq_fi1_m2",
+        title: "Hyrox-Teens: 2er-Team-Relay „I go, you go“",
+        category: "fitness",
+        subcat: "zirkel",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "alle",
+        goal: "Maximale Motivation durch ständigen kurzen Team-Wechsel",
+        desc: "Zwischen je 2 Stationen läuft das Team 1 gemeinsame kurze Hallenrunde. An jeder Station teilt das Paar die Arbeit frei auf („I go, you go“): Partner A arbeitet 20 Sek. sauber, B feuert an und übernimmt sofort! Ziel: Gemeinsam sauber finishen.",
+        material: "Wie Stationen",
+        org: "Paare im Team",
+        cues: "Klare Zeitsignale der Lehrkraft; Wasserflasche bereitstellen!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["high_intensity", "kooperation"]
+      },
+      {
+        id: "hq_fi1_c",
+        title: "Fitness-Cool-Down: 4-7-8-Atmung & Mobilität",
+        category: "fitness",
+        subcat: "zirkel",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "alle",
+        goal: "Herzfrequenz rasch beruhigen und belastete Muskulatur entspannen",
+        desc: "Auf den Rücken legen, Hände auf den Bauch: 4 Sek. einatmen, 2 Sek. halten, 6 Sek. langsam ausatmen (5 Runden). Danach sanftes Dehnen von Hüftbeuger, Gesäß und Brust.",
+        material: "Matten",
+        org: "Halbkreis auf Matten",
+        cues: "Stolz auf die geschaffte Teamleistung sein, ausreichend trinken!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["null_material"]
+      },
+      {
+        id: "hq_bg1_w",
+        title: "Kennenlern-Burner: Stein-Schere-Papier Reifen-Sprint",
+        category: "spiele",
+        subcat: "burnergames",
+        phase: "warmup",
+        duration: 10,
+        ageGroup: "unterstufe",
+        goal: "Sofortige Begeisterung, Sprints und null Warteschlange",
+        desc: "10–12 Reifen liegen in einer Linie/Kurve durch den Saal. Zwei Teams starten gegenüber: Beide springen los, treffen sich auf dem Weg -> Stein-Schere-Papier! Gewinner läuft weiter zum Gegnerfeld, Verlierer springt raus, nächster Teamspieler startet sofort!",
+        material: "10–12 Reifen (oder Markierungen)",
+        org: "2 Teams gegenüber",
+        cues: "Rechts aneinander vorbeilaufen! Kein langes Grübeln bei Stein-Schere-Papier.",
+        ref: "Qualitätsstunde / Instagram-Trend",
+        tags: ["huetchen_reifen", "insta_hit", "neu_1klasse", "high_intensity"]
+      },
+      {
+        id: "hq_bg1_m1",
+        title: "Burner-Klassiker: Burgensturm mit Hütchen-Schild",
+        category: "spiele",
+        subcat: "burnergames",
+        phase: "main1",
+        duration: 15,
+        ageGroup: "unterstufe",
+        goal: "Taktik, Teamrollen (Angriff/Abwehr) und treffsicheres Werfen",
+        desc: "Jede Hälfte hat 4–5 „Burgen“ (Kartenhäuser/große Pylonen mit Softbällen darauf). Mit weichen Softbällen versuchen die Teams, die gegnerischen Burgen umzuwerfen. Trifft jemand einen Spieler, darf er 1 eigene umgefallene Burg wieder aufbauen – keiner muss zuschauen!",
+        material: "8–12 Softbälle, 8–10 Pylonen/Hütchen",
+        org: "2 große Teams",
+        cues: "Nur weiche Softbälle verwenden, niemals ins Gesicht zielen (Treffer unter Schulter!).",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle", "huetchen_reifen", "neu_1klasse", "high_intensity"]
+      },
+      {
+        id: "hq_bg1_m2",
+        title: "Instant-Hit: Doktor-Chaosball (Alle bleiben im Spiel!)",
+        category: "spiele",
+        subcat: "burnergames",
+        phase: "main2",
+        duration: 15,
+        ageGroup: "unterstufe",
+        goal: "Rettungsgeist, schnelles Umschalten und Dauerbewegung",
+        desc: "Wie Völkerball/Abwurf – aber niemand scheidet aus! Abgeworfene setzen sich kurz hin. Jedes Team hat 2 geheime „Doktoren“ (Leibchen oder Geheimwahl), die sitzende Mitspieler abklatschen und zurückholen. Ziel: Wann sitzen kurz die meisten?",
+        material: "6–8 Softbälle, 4 Leibchen/Weichboden als optionaler Schild",
+        org: "2 Teams im gesamten Saal",
+        cues: "Fairness-Check: Bei klarem Treffer sofort kurz hinsetzen, Doktoren unauffällig schützen!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["baelle", "neu_1klasse", "kooperation", "high_intensity"]
+      },
+      {
+        id: "hq_bg1_c",
+        title: "Cool-Down-Klassiker: Menschen-Memory & Stille Reihe",
+        category: "spiele",
+        subcat: "burnergames",
+        phase: "cool",
+        duration: 5,
+        ageGroup: "unterstufe",
+        goal: "Klasse ruhig sammeln, lachen und entspannt in die Umkleide",
+        desc: "2 Freiwillige verlassen kurz den Saal. Paare bilden heimlich ein gleiches Geräusch oder eine stille Pose (Tier/Sportart). Die 2 Rate-Kinder decken wie beim Memory Paare auf. Zum Schluss 10 Sek. völlig leise nach Geburtsmonat auf einer Linie aufstellen!",
+        material: "Ohne Material",
+        org: "Klassenverband im Raum",
+        cues: "Ohne Reden nur mit Gesten verständigen – wirkt Wunder zum Runterfahren!",
+        ref: "Qualitätsstunde / WIMASU",
+        tags: ["null_material", "neu_1klasse", "kooperation"]
+      }
+];
+
+    /* =====================================================================
+       1B. KURATIERTE QUALITÄTSSTUNDEN (28 KOMPLETTE STUNDENBILDER)
+       ===================================================================== */
+    const QUALITY_LESSONS = [
+      {
+            "id": "ql_handball_tgfu",
+            "areaId": "handball",
+            "extraAreas": [],
+            "title": "Handball (TGfU): Freilaufen, 3-Schritt-Rhythmus & Torzonen-Match",
+            "subtitle": "Hohe Ballkontaktzahl und spielnahes Entscheidungsverhalten",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Spielübersicht, sauberes Passen/Fangen in Bewegung und dynamisches Freilaufen",
+            "phases": {
+                  "warmup": "hq_hb1_w",
+                  "main1": "hq_hb1_m1",
+                  "main2": "hq_hb1_m2",
+                  "cool": "hq_hb1_c"
+            }
+      },
+      {
+            "id": "ql_handball_sprungwurf",
+            "areaId": "handball",
+            "extraAreas": [],
+            "title": "Handball: Sprungwurf-Werkstatt & Tempospiel-Umschalten",
+            "subtitle": "Methodische Reihe zum einbeinigen Absprung und Konterspiel",
+            "category": "ball",
+            "ageGroup": "oberstufe",
+            "duration": 45,
+            "goal": "Stabiler Stemmschritt-Sprungwurf über den Block und schnelles Konterverhalten",
+            "phases": {
+                  "warmup": "hq_hb2_w",
+                  "main1": "hq_hb2_m1",
+                  "main2": "hq_hb2_m2",
+                  "cool": "hq_hb2_c"
+            }
+      },
+      {
+            "id": "ql_fussball_funino",
+            "areaId": "fussball",
+            "extraAreas": [],
+            "title": "Fußball: Funino (4 Minitore) & Kreatives Freilaufen",
+            "subtitle": "Maximale Ballkontakte und Spielintelligenz statt Warteschlangen",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Spielübersicht, Torabschluss erst in der Schusszone und beidfüßiges Dribbeln",
+            "phases": {
+                  "warmup": "hq_fb1_w",
+                  "main1": "hq_fb1_m1",
+                  "main2": "hq_fb1_m2",
+                  "cool": "hq_fb1_c"
+            }
+      },
+      {
+            "id": "ql_fussball_biathlon",
+            "areaId": "fussball",
+            "extraAreas": [
+                  "high_intensity"
+            ],
+            "title": "Hallenspecial: Futsal-Technik & Fußball-Biathlon",
+            "subtitle": "Ausdauer, Präzision unter Vorbelastung und hohes Tempo",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Präzise Schuss- und Passtechnik unter Pulsbelastung sowie Futsal-Sohlenstopp",
+            "phases": {
+                  "warmup": "hq_fb2_w",
+                  "main1": "hq_fb2_m1",
+                  "main2": "hq_fb2_m2",
+                  "cool": "hq_fb2_c"
+            }
+      },
+      {
+            "id": "ql_basketball_3x3",
+            "areaId": "basketball",
+            "extraAreas": [],
+            "title": "Basketball: Give-and-Go, Ballhandling & Streetball 3x3",
+            "subtitle": "Lebendiges Halbfeld-Basketball mit viel Tempo und klaren Rollen",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Sicheres Dribbling mit beiden Händen, Pass-und-Schnitt (Give-and-Go) und 3x3-Regeln",
+            "phases": {
+                  "warmup": "hq_bb1_w",
+                  "main1": "hq_bb1_m1",
+                  "main2": "hq_bb1_m2",
+                  "cool": "hq_bb1_c"
+            }
+      },
+      {
+            "id": "ql_volleyball_einstieg",
+            "areaId": "volleyball",
+            "extraAreas": [
+                  "neu_1klasse"
+            ],
+            "title": "Volleyball (Einstieg): Vom Ball über die Schnur zum 2v2",
+            "subtitle": "Erfolgserlebnisse von Minute 1 ohne Frust durch zu schwere Bälle",
+            "category": "ball",
+            "ageGroup": "unterstufe",
+            "duration": 45,
+            "goal": "Spielverständnis für Lücken-Suchen und sicheres oberes Zuspiel (Pritschen)",
+            "phases": {
+                  "warmup": "hq_vb1_w",
+                  "main1": "hq_vb1_m1",
+                  "main2": "hq_vb1_m2",
+                  "cool": "hq_vb1_c"
+            }
+      },
+      {
+            "id": "ql_volleyball_aufbau",
+            "areaId": "volleyball",
+            "extraAreas": [],
+            "title": "Volleyball (Aufbau): 3-Kontakt-Spielaufbau & Aufschlag von oben",
+            "subtitle": "Sauberer Spielaufbau von der Annahme über das Zuspiel zum Angriff",
+            "category": "ball",
+            "ageGroup": "oberstufe",
+            "duration": 45,
+            "goal": "Geordneter 3-Kontakt-Aufbau (Baggern – Pritschen – Angriff) und sicherer Aufschlag",
+            "phases": {
+                  "warmup": "hq_vb2_w",
+                  "main1": "hq_vb2_m1",
+                  "main2": "hq_vb2_m2",
+                  "cool": "hq_vb2_c"
+            }
+      },
+      {
+            "id": "ql_hockey_floorball",
+            "areaId": "hockey",
+            "extraAreas": [],
+            "title": "Floorball: Vorhand/Rückhand, Bandenspiel & 4v4-Turnier",
+            "subtitle": "Schnelles, sicheres Hallenspiel mit hoher Bewegung für alle",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Sichere Stockhaltung, präzises Passspiel an der Bande und faires Zweikampfverhalten",
+            "phases": {
+                  "warmup": "hq_hk1_w",
+                  "main1": "hq_hk1_m1",
+                  "main2": "hq_hk1_m2",
+                  "cool": "hq_hk1_c"
+            }
+      },
+      {
+            "id": "ql_badminton_pyramide",
+            "areaId": "badminton",
+            "extraAreas": [],
+            "title": "Badminton: Grundschlag-Werkstatt & Aufsteiger-Pyramide",
+            "subtitle": "Sauberer Vorhandgriff, hohes Clear-Spiel und dynamische Duelle",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Lockerer Vorhandgriff, gezieltes Spiel in die Feldlänge und faires Turnier",
+            "phases": {
+                  "warmup": "hq_bm1_w",
+                  "main1": "hq_bm1_m1",
+                  "main2": "hq_bm1_m2",
+                  "cool": "hq_bm1_c"
+            }
+      },
+      {
+            "id": "ql_flagfootball_5v5",
+            "areaId": "flagfootball",
+            "extraAreas": [],
+            "title": "Flag Football: Spiralpass, Passrouten & 5v5 Endzonen-Spiel",
+            "subtitle": "Kontaktloser US-Sport mit starker Rollenverteilung und Taktik",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Sauberes Werfen mit Spin, sicheres Fangen (Diamant-Haltung) und einfaches Routenspiel",
+            "phases": {
+                  "warmup": "hq_ff1_w",
+                  "main1": "hq_ff1_m1",
+                  "main2": "hq_ff1_m2",
+                  "cool": "hq_ff1_c"
+            }
+      },
+      {
+            "id": "ql_spikeball_tgfu",
+            "areaId": "spikeball",
+            "extraAreas": [],
+            "title": "Spikeball (TGfU): Vom Fangen zum 360°-Ballwechsel",
+            "subtitle": "Das moderne Trendsport-Spiel nach dem mobilesport.ch-Aufbau",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Bewegung um das gesamte Netz (360°), kontrollierte 3-Kontakt-Ballwechsel",
+            "phases": {
+                  "warmup": "hq_sb1_w",
+                  "main1": "hq_sb1_m1",
+                  "main2": "hq_sb1_m2",
+                  "cool": "hq_sb1_c"
+            }
+      },
+      {
+            "id": "ql_tchoukball_fairplay",
+            "areaId": "tchoukball",
+            "extraAreas": [],
+            "title": "Tchoukball: Fairplay-Rebound ohne Körperkontakt",
+            "subtitle": "Das vielleicht fairste Sportspiel der Schule – ideal koedukativ",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Abfangen von Rebounds, verbotene Zone achten und bipolares Angriffsspiel",
+            "phases": {
+                  "warmup": "hq_tb1_w",
+                  "main1": "hq_tb1_m1",
+                  "main2": "hq_tb1_m2",
+                  "cool": "hq_tb1_c"
+            }
+      },
+      {
+            "id": "ql_frisbee_ultimate",
+            "areaId": "frisbee",
+            "extraAreas": [],
+            "title": "Ultimate Frisbee: Rückhandwurf, Spirit of the Game & 5v5",
+            "subtitle": "Selbstständiges Fairplay und eleganter Team-Fluss",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Stabile Rückhand-Flugbahn, sicheres Sandwich-Fangen und faires Spiel ohne Schiedsrichter",
+            "phases": {
+                  "warmup": "hq_fr1_w",
+                  "main1": "hq_fr1_m1",
+                  "main2": "hq_fr1_m2",
+                  "cool": "hq_fr1_c"
+            }
+      },
+      {
+            "id": "ql_pickleball_doppel",
+            "areaId": "pickleball",
+            "extraAreas": [],
+            "title": "Pickleball / Street Racket: Dink-Gefühl & Doppel-Turnier",
+            "subtitle": "Leichter Einstieg als Tennis/Tischtennis – sofort lange Ballwechsel",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Feines Ballgefühl in der „Kitchen“ (Volley-freie Zone) und cleveres Doppelspiel",
+            "phases": {
+                  "warmup": "hq_pb1_w",
+                  "main1": "hq_pb1_m1",
+                  "main2": "hq_pb1_m2",
+                  "cool": "hq_pb1_c"
+            }
+      },
+      {
+            "id": "ql_ringtennis_duell",
+            "areaId": "ringtennis",
+            "extraAreas": [],
+            "title": "Ringtennis: Flache Würfe, Einhändiges Fangen & Netzduell",
+            "subtitle": "Gelenkschonendes Rückschlagspiel mit extrem kurzer Erklärzeit",
+            "category": "ball",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Sicheres einhändiges Fangen aus der Bewegung und taktische Platzierung",
+            "phases": {
+                  "warmup": "hq_rt1_w",
+                  "main1": "hq_rt1_m1",
+                  "main2": "hq_rt1_m2",
+                  "cool": "hq_rt1_c"
+            }
+      },
+      {
+            "id": "ql_hochsprung_flop",
+            "areaId": "hochsprung",
+            "extraAreas": [
+                  "sprung"
+            ],
+            "title": "Hochsprung: Lattenangst abbauen, J-Kurve & Fosbury-Flop",
+            "subtitle": "Sicherer methodischer Aufbau mit Zauberschnur und klaren Marken",
+            "category": "leichtathletik",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Sicherer einbeiniger Absprung in der Kurve (J-Anlauf) und mutige Rückenlandung",
+            "phases": {
+                  "warmup": "hq_hs1_w",
+                  "main1": "hq_hs1_m1",
+                  "main2": "hq_hs1_m2",
+                  "cool": "hq_hs1_c"
+            }
+      },
+      {
+            "id": "ql_weitsprung_zonen",
+            "areaId": "weitsprung",
+            "extraAreas": [
+                  "sprung"
+            ],
+            "title": "Weitsprung: Anlauf-Rhythmus, Absprungzone & Flugphase",
+            "subtitle": "Dynamisch abspringen ohne Angst vor dem Übertreten",
+            "category": "leichtathletik",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Explosiver einbeiniger Absprung nach vorn-oben und sicheres beidbeiniges Landen",
+            "phases": {
+                  "warmup": "hq_ws1_w",
+                  "main1": "hq_ws1_m1",
+                  "main2": "hq_ws1_m2",
+                  "cool": "hq_ws1_c"
+            }
+      },
+      {
+            "id": "ql_sprint_huerden",
+            "areaId": "sprint",
+            "extraAreas": [],
+            "title": "Sprint & Hürden: Explosiver Start & 3-Schritt-Rhythmus",
+            "subtitle": "Schnelligkeit mit Spaß, kurzen Pausen und angstfreien Karton-Hürden",
+            "category": "leichtathletik",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Explosive erste 3 Schritte und flüssiges Überlaufen flacher Hindernisse",
+            "phases": {
+                  "warmup": "hq_sp1_w",
+                  "main1": "hq_sp1_m1",
+                  "main2": "hq_sp1_m2",
+                  "cool": "hq_sp1_c"
+            }
+      },
+      {
+            "id": "ql_wurf_biathlon",
+            "areaId": "wurf",
+            "extraAreas": [],
+            "title": "Werfen & Stoßen: Stemmschritt, Bogenspannung & Biathlon",
+            "subtitle": "Sichere Hallen-Wurfschule mit Medizinbällen, Vortex und klaren Wurflinien",
+            "category": "leichtathletik",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Ganzkörper-Kraftübertragung (Bein – Hüfte – Schulter – Hand) und sicheres Werfen",
+            "phases": {
+                  "warmup": "hq_wu1_w",
+                  "main1": "hq_wu1_m1",
+                  "main2": "hq_wu1_m2",
+                  "cool": "hq_wu1_c"
+            }
+      },
+      {
+            "id": "ql_ausdauer_pacing",
+            "areaId": "ausdauer",
+            "extraAreas": [],
+            "title": "Ausdauer ohne Frust: Pacing, Tempogefühl & Karten-Lauf",
+            "subtitle": "Gleichmäßiges Tempo spielerisch spüren statt bloßem Runden-Drehen",
+            "category": "leichtathletik",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Eigenes Wohlfühltempo einschätzen lernen (Pacing) und Team-Ausdauer erleben",
+            "phases": {
+                  "warmup": "hq_au1_w",
+                  "main1": "hq_au1_m1",
+                  "main2": "hq_au1_m2",
+                  "cool": "hq_au1_c"
+            }
+      },
+      {
+            "id": "ql_turnen_turn10",
+            "areaId": "turn10",
+            "extraAreas": [],
+            "title": "Gerätturnen (Turn10): Körperspannung, Basis-Elemente & Helfen",
+            "subtitle": "Sicheres, selbstbewusstes Turnen an Boden, Kasten & Reck mit klaren Aufgaben",
+            "category": "turnen",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Ganzkörperspannung aufbauen, sichere Hilfestellung anwenden und 2 Turn10-Elemente verbessern",
+            "phases": {
+                  "warmup": "hq_tu1_w",
+                  "main1": "hq_tu1_m1",
+                  "main2": "hq_tu1_m2",
+                  "cool": "hq_tu1_c"
+            }
+      },
+      {
+            "id": "ql_parkour_flow",
+            "areaId": "parkour",
+            "extraAreas": [],
+            "title": "Parkour: Sicheres Landen, Vaults & Urban-Flow-Parcours",
+            "subtitle": "Kreatives, effizientes Überwinden von Hallengeräten mit Sicherheitsfokus",
+            "category": "turnen",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Gelenkschonendes Landen, sicherer Speed-/Lazy-Vault und eigener Bewegungsfluss",
+            "phases": {
+                  "warmup": "hq_pk1_w",
+                  "main1": "hq_pk1_m1",
+                  "main2": "hq_pk1_m2",
+                  "cool": "hq_pk1_c"
+            }
+      },
+      {
+            "id": "ql_akrobatik_pyramiden",
+            "areaId": "akrobatik",
+            "extraAreas": [
+                  "kooperation"
+            ],
+            "title": "Partner- & Gruppenakrobatik: Vertrauen, Spannung & Pyramiden",
+            "subtitle": "Sichere Belastungszonen (Schulter/Becken) und kreative Fotostopps",
+            "category": "turnen",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Verantwortungsbewusstes Sichern, sichere Belastungspunkte und Team-Choreografie",
+            "phases": {
+                  "warmup": "hq_ak1_w",
+                  "main1": "hq_ak1_m1",
+                  "main2": "hq_ak1_m2",
+                  "cool": "hq_ak1_c"
+            }
+      },
+      {
+            "id": "ql_kampf_ringen",
+            "areaId": "kampf",
+            "extraAreas": [],
+            "title": "Ringen & Raufen: Faire Regeln, Stopp-Signal & Mattenduelle",
+            "subtitle": "Sicheres Kräftemessen mit Respekt, Ritualen und null Verletzungsrisiko",
+            "category": "kampfklettern",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Regeln einhalten, eigenes Stopp-Signal achten und Gleichgewicht im Zweikampf steuern",
+            "phases": {
+                  "warmup": "hq_ka1_w",
+                  "main1": "hq_ka1_m1",
+                  "main2": "hq_ka1_m2",
+                  "cool": "hq_ka1_c"
+            }
+      },
+      {
+            "id": "ql_klettern_bouldern",
+            "areaId": "klettern",
+            "extraAreas": [],
+            "title": "Bouldern & Hallenklettern: Fußtechnik, Schwerpunkt & Traversen",
+            "subtitle": "Auch an Sprossenwand oder Boulderwand sofort umsetzbar",
+            "category": "kampfklettern",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Kraftsparendes Steigen aus den Beinen, ruhiges Treten und sicheres Abspringen",
+            "phases": {
+                  "warmup": "hq_kl1_w",
+                  "main1": "hq_kl1_m1",
+                  "main2": "hq_kl1_m2",
+                  "cool": "hq_kl1_c"
+            }
+      },
+      {
+            "id": "ql_koordination_5f",
+            "areaId": "koordination",
+            "extraAreas": [
+                  "parkour"
+            ],
+            "title": "Koordination (5 Fähigkeiten): Rhythmus, Balance & Reaktion",
+            "subtitle": "Abwechslungsreicher Lernparcours nach Warwitz & Hirtz",
+            "category": "motorik",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Gleichgewicht, Differenzierung, Orientierung, Rhythmus und Reaktion vielseitig schulen",
+            "phases": {
+                  "warmup": "hq_ko1_w",
+                  "main1": "hq_ko1_m1",
+                  "main2": "hq_ko1_m2",
+                  "cool": "hq_ko1_c"
+            }
+      },
+      {
+            "id": "ql_zirkel_hyrox",
+            "areaId": "zirkel",
+            "extraAreas": [
+                  "high_intensity"
+            ],
+            "title": "Functional Fitness & Hyrox-Teens Team-Challenge",
+            "subtitle": "Motivierendes Ganzkörper-Workout im Zweier-Team ohne Frust",
+            "category": "fitness",
+            "ageGroup": "alle",
+            "duration": 45,
+            "goal": "Kraftausdauer, saubere Grundübungen (Rücken gerade!) und Team-Motivation",
+            "phases": {
+                  "warmup": "hq_fi1_w",
+                  "main1": "hq_fi1_m1",
+                  "main2": "hq_fi1_m2",
+                  "cool": "hq_fi1_c"
+            }
+      },
+      {
+            "id": "ql_burner_klasse1",
+            "areaId": "burnergames",
+            "extraAreas": [
+                  "neu_1klasse",
+                  "insta_hit",
+                  "fangen",
+                  "abwurf"
+            ],
+            "title": "Instant-Hits (1. Klasse): Maximale Spielzeit, 0 Frust & 100% Action",
+            "subtitle": "Schnell erklärt, koedukativ bärenstark und sofort volle Begeisterung",
+            "category": "spiele",
+            "ageGroup": "unterstufe",
+            "duration": 45,
+            "goal": "Maximale Bewegungszeit für alle (kein Ausscheiden!), Fairness und Kennenlernen",
+            "phases": {
+                  "warmup": "hq_bg1_w",
+                  "main1": "hq_bg1_m1",
+                  "main2": "hq_bg1_m2",
+                  "cool": "hq_bg1_c"
+            }
+      }
 ];
 
     /* =====================================================================
@@ -12014,6 +14401,7 @@
         title: 'Schnellwahl',
         items: [
           { id: 'all', label: 'Alle Übungen', parentCat: null, match: () => true },
+          { id: 'quality_lessons', label: 'Fertige Stunden', parentCat: null, alwaysShow: true, isLessonView: true, match: () => false },
           { id: 'favorites', label: 'Merkliste', parentCat: null, alwaysShow: true, match: (ex) => FAVORITE_IDS.has(ex.id) },
           { id: 'insta_hit', label: 'Instagram & Trends', parentCat: null, match: (ex) => (ex.tags || []).includes('insta_hit') || (ex.ref || '').toLowerCase().includes('instagram') || (ex.ref || '').toLowerCase().includes('tiktok') },
           { id: 'neu_1klasse', label: '1. Klasse Gym', parentCat: 'spiele', match: (ex) => (ex.tags || []).includes('neu_1klasse') },
@@ -12097,7 +14485,7 @@
       let html = '';
       IDEA_GROUPS.forEach(group => {
         const validItems = group.items.filter(it => {
-          if (it.id === 'favorites') return false;
+          if (it.id === 'favorites' || it.id === 'quality_lessons') return false;
           if (it.id === 'all') return true;
           return EXERCISE_DATABASE.some(ex => it.match(ex));
         });
@@ -12269,8 +14657,87 @@
       showToast('Neue Stunde gewürfelt');
     }
 
+
+    let _qlCycleIndex = 0;
+
+    function getQualityLessonsForArea(areaId) {
+      if (typeof QUALITY_LESSONS === 'undefined') return [];
+      if (!areaId || areaId === 'all' || areaId === 'quality_lessons') return QUALITY_LESSONS.slice();
+      return QUALITY_LESSONS.filter(l => l.areaId === areaId || (l.extraAreas && l.extraAreas.includes(areaId)));
+    }
+
+    function openQualityLesson(lessonId) {
+      if (typeof QUALITY_LESSONS === 'undefined') return;
+      const ql = QUALITY_LESSONS.find(l => l.id === lessonId);
+      if (!ql) return;
+      const findEx = (id) => EXERCISE_DATABASE.find(e => e.id === id);
+      const durEl = document.getElementById('dyn-duration');
+      const duration = durEl ? (parseInt(durEl.value, 10) || ql.duration || 45) : (ql.duration || 45);
+      CURRENT_LESSON.meta.dauer = duration;
+      CURRENT_LESSON.meta.thema = ql.title;
+      CURRENT_LESSON.meta.ziel = ql.goal || '';
+      CURRENT_LESSON.meta.cloudRef = 'Qualitätsstunde / ' + (CAT_DISPLAY_NAMES[ql.category] || ql.category);
+      CURRENT_LESSON.phases = {
+        warmup: findEx(ql.phases.warmup),
+        main1: findEx(ql.phases.main1),
+        main2: findEx(ql.phases.main2),
+        cool: findEx(ql.phases.cool)
+      };
+      const dirEl = document.getElementById('dyn-direction');
+      if (dirEl && ql.areaId) {
+        const exists = Array.from(dirEl.options).some(o => o.value === ql.areaId);
+        if (exists) dirEl.value = ql.areaId;
+      }
+      renderCurrentLessonToUI();
+      triggerAutoSave();
+      switchTab('editor');
+      showToast('Fertige Stunde geladen: ' + ql.title);
+    }
+
+    function loadQualityLessonForDirection() {
+      const dirEl = document.getElementById('dyn-direction');
+      const dir = dirEl ? dirEl.value : 'all';
+      let pool = getQualityLessonsForArea(dir);
+      if (pool.length === 0) pool = QUALITY_LESSONS.slice();
+      if (pool.length === 0) return;
+      const picked = pool[_qlCycleIndex % pool.length];
+      _qlCycleIndex += 1;
+      openQualityLesson(picked.id);
+    }
+
+    function formatAgeLabel(age) {
+      if (age === 'unterstufe') return 'Unterstufe';
+      if (age === 'oberstufe') return 'Oberstufe';
+      return 'Unter- & Oberstufe';
+    }
+
+    function buildQualityLessonCardHtml(ql) {
+      const getTitle = (id) => {
+        const e = EXERCISE_DATABASE.find(x => x.id === id);
+        return e ? e.title : '';
+      };
+      return `
+        <div class="ql-card">
+          <div>
+            <div class="ql-card-title">${ql.title}</div>
+            <div class="ql-card-sub">${ql.subtitle || ''}</div>
+            <ul class="ql-phase-list">
+              <li><strong>1.</strong> ${getTitle(ql.phases.warmup)}</li>
+              <li><strong>2.</strong> ${getTitle(ql.phases.main1)}</li>
+              <li><strong>3.</strong> ${getTitle(ql.phases.main2)}</li>
+              <li><strong>4.</strong> ${getTitle(ql.phases.cool)}</li>
+            </ul>
+          </div>
+          <div class="ql-card-footer">
+            <span class="ql-meta">${formatAgeLabel(ql.ageGroup)} &bull; 45/90 min</span>
+            <button type="button" class="btn btn-accent btn-sm" onclick="openQualityLesson('${ql.id}')">Stunde öffnen</button>
+          </div>
+        </div>
+      `;
+    }
+
     function rollLessonFromActiveArea() {
-      const targetDir = (currentAreaId && currentAreaId !== 'favorites') ? currentAreaId : 'all';
+      const targetDir = (currentAreaId && currentAreaId !== 'favorites' && currentAreaId !== 'quality_lessons') ? currentAreaId : 'all';
       const dirEl = document.getElementById('dyn-direction');
       if (dirEl) {
         const exists = Array.from(dirEl.options).some(o => o.value === targetDir);
@@ -12465,7 +14932,9 @@
         group.items.forEach(item => {
           const count = item.id === 'all'
             ? EXERCISE_DATABASE.length
-            : (item.id === 'favorites' ? FAVORITE_IDS.size : EXERCISE_DATABASE.filter(ex => item.match(ex)).length);
+            : (item.id === 'quality_lessons'
+                ? (typeof QUALITY_LESSONS !== 'undefined' ? QUALITY_LESSONS.length : 0)
+                : (item.id === 'favorites' ? FAVORITE_IDS.size : EXERCISE_DATABASE.filter(ex => item.match(ex)).length));
           if (count === 0 && !item.alwaysShow) return;
           const activeClass = (currentAreaId === item.id) ? ' active' : '';
           groupHtml += `
@@ -12652,6 +15121,51 @@
         headingEl.textContent = q
           ? (currentAreaId === 'all' ? `Suche: „${q}“` : `${areaObj ? areaObj.label : 'Ideen'} – „${q}“`)
           : (areaObj ? areaObj.label : 'Alle Übungen');
+      }
+
+      const qlBox = document.getElementById('quality-lessons-box');
+      const subfiltersEl = document.querySelector('.ideas-subfilters');
+
+      if (currentAreaId === 'quality_lessons') {
+        if (subfiltersEl) subfiltersEl.style.display = 'none';
+        if (qlBox) { qlBox.style.display = 'none'; qlBox.innerHTML = ''; }
+        const ageEl = document.getElementById('db-age-select');
+        const age = ageEl ? ageEl.value : 'all';
+        const qLower = q.toLowerCase();
+        const qlList = (typeof QUALITY_LESSONS !== 'undefined' ? QUALITY_LESSONS : []).filter(l => {
+          if (age !== 'all' && l.ageGroup !== 'alle' && l.ageGroup !== age) return false;
+          if (!qLower) return true;
+          const phaseTitles = ['warmup', 'main1', 'main2', 'cool'].map(k => {
+            const e = EXERCISE_DATABASE.find(x => x.id === l.phases[k]);
+            return e ? e.title : '';
+          }).join(' ');
+          return `${l.title} ${l.subtitle || ''} ${l.goal || ''} ${l.areaId} ${phaseTitles}`.toLowerCase().includes(qLower);
+        });
+        if (countBadge) countBadge.innerText = String(qlList.length);
+        container.classList.add('table-mode');
+        if (qlList.length === 0) {
+          container.innerHTML = '<div style="padding:2rem; text-align:center; color:#64748b; background:#fff; border-radius:12px; border:1px dashed #cbd5e1;">Keine fertigen Stunden für diese Suche gefunden.</div>';
+        } else {
+          container.innerHTML = `<div class="ql-grid">${qlList.map(buildQualityLessonCardHtml).join('')}</div>`;
+        }
+        return;
+      }
+
+      if (subfiltersEl) subfiltersEl.style.display = '';
+      if (qlBox) {
+        if (currentAreaId !== 'all' && !q) {
+          const matchedQl = getQualityLessonsForArea(currentAreaId);
+          if (matchedQl.length > 0) {
+            qlBox.style.display = 'block';
+            qlBox.innerHTML = `<div class="ql-section-title">Fertige Stunden (${matchedQl.length})</div><div class="ql-grid">${matchedQl.map(buildQualityLessonCardHtml).join('')}</div>`;
+          } else {
+            qlBox.style.display = 'none';
+            qlBox.innerHTML = '';
+          }
+        } else {
+          qlBox.style.display = 'none';
+          qlBox.innerHTML = '';
+        }
       }
 
       const filtered = getFilteredExercises();
